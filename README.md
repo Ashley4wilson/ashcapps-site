@@ -17,4 +17,5 @@ Every change is saved in the history, so any edit can be undone.
 - start-a-nonprofit.html: nonprofit setup page
 - government-contracts.html: government contract readiness page
 - research.html: research library
+- reporting-guide.html: Why Reporting Matters guide
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
