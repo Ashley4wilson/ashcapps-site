@@ -817,7 +817,7 @@ body{background:var(--sx-paper)}
       e.preventDefault();
       const b = form.querySelector('button');
       b.disabled = true; b.textContent = 'Sending...';
-      const data = new FormData(form); const out = new URLSearchParams();
+      let data = new FormData(form); if (cfg.compose) data = cfg.compose(data); const out = new URLSearchParams();
       for (const [field, entry] of Object.entries(cfg.fields)) { if (entry && data.get(field)) out.append(entry, data.get(field)); }
       try {
         await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out });
@@ -828,9 +828,11 @@ body{background:var(--sx-paper)}
       }
     });
   }
+  // Report requests go to the same Google Form as the homepage contact form
   const REPORT_FORM = {
-    action: '',
-    fields: { name: '', email: '', organization: '', report: '', message: '' }
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLScQkx5gJIOJENOWJBxOelIBAI-RqY-AOWsKB_1UanYLN8VmpQ/formResponse',
+    fields: { name: 'entry.565261261', email: 'entry.499727767', organization: 'entry.817613761', need: 'entry.1653100456', message: 'entry.436190529' },
+    compose: d => { const use = d.get('message'); d.set('need', 'Something else'); d.set('message', 'Report request: ' + d.get('report') + (use ? '\nWhat it is for: ' + use : '')); return d; }
   };
   hookForm(document.getElementById('reportForm'), REPORT_FORM, '<div class="thanks">Thank you. Your request is in.<small>We reply within one business day.</small></div>');
 </script>
