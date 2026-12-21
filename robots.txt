@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks-toolkit.html
+Disallow: /thanks-launchpad.html
+
+Sitemap: https://ashcapps.co/sitemap.xml
