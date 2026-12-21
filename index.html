@@ -169,6 +169,13 @@
   .result p { font-size: 16px; }
   .result:first-child p { color: rgba(245,240,232,.86); font-size: 17px; max-width: 30em; }
   .result a { color: var(--terra-ink); font-weight: 600; }
+  .serve { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 40px; }
+  .serve h3 { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); }
+  .serve ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+  .serve b { display: block; font-weight: 600; font-size: 17px; margin-bottom: 6px; }
+  .serve span { display: block; font-size: 16px; color: var(--slate); }
+  @media (max-width: 900px) { .serve { grid-template-columns: 1fr; gap: 24px; } .serve ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .serve ul { grid-template-columns: 1fr; } }
   .quotes { columns: 3; column-gap: 16px; margin-top: 16px; }
   .quotes figure { break-inside: avoid; margin: 0 0 16px; padding: 28px 28px 22px; border-radius: var(--r); background: var(--sand); border: 1px solid var(--line); }
   .quotes figure:nth-child(2) { background: #EFE6D9; }
@@ -666,6 +673,17 @@
       </article>
 
     </div>
+    <div class="serve">
+      <h3>Who we work with</h3>
+      <ul>
+        <li><b>People starting a nonprofit</b><span>From the first state filing to IRS approval.</span></li>
+        <li><b>Food pantries and small charities</b><span>Grants, deadlines and the reports funders ask for.</span></li>
+        <li><b>Small businesses bidding on federal work</b><span>SAM.gov setup, certifications and contract searches.</span></li>
+        <li><b>Foundations and businesses</b><span>A plain-language check before you fund or partner with a nonprofit.</span></li>
+        <li><b>Organizations with news to share</b><span>Press releases, reporter pitches and crisis plans.</span></li>
+        <li><b>Boards and staff</b><span>Workshops on tax returns, grants and board basics.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -693,6 +711,18 @@
       </article>
     </div>
     <div class="quotes">
+      <figure>
+        <blockquote>Your support and guidance have made a huge difference.</blockquote>
+        <figcaption>Founder of a new health nonprofit</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Congratulations. All due to your knowledge and experience.</blockquote>
+        <figcaption>Food pantry director, after a $20,000 foundation grant</figcaption>
+      </figure>
+      <figure>
+        <blockquote>This is so incredibly helpful as always.</blockquote>
+        <figcaption>Founder of a nonprofit for mothers who run businesses</figcaption>
+      </figure>
       <figure>
         <blockquote>I was surprised when the boards said that I was one of the only candidates who read the 990 and mentioned it in the interview.</blockquote>
         <figcaption>Nonprofit executive candidate</figcaption>
