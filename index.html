@@ -219,6 +219,16 @@
   .f-r li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
   .press-list { display: flex; flex-wrap: wrap; gap: 8px 26px; font: 400 22px var(--serif); }
   .press-list a { text-decoration-color: var(--terra); text-underline-offset: 4px; }
+  .press-groups { display: grid; gap: 30px; margin-top: 6px; }
+  .press-groups h5 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 600 14px var(--sans); color: var(--terra-ink); }
+  .press-groups ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+  .f-r .press-groups li { display: grid; align-content: start; gap: 3px; padding: 0; border-top: 0; }
+  .press-groups b { font: 400 20px/1.2 var(--serif); }
+  .press-groups a { font-size: 15px; line-height: 1.45; color: inherit; text-decoration-color: var(--terra); text-underline-offset: 3px; }
+  .press-groups a:hover { color: var(--terra-ink); }
+  .press-more { margin-top: 26px; font-size: 15px; }
+  .press-more a { font-weight: 600; color: var(--terra-ink); white-space: nowrap; }
+  @media (max-width: 560px) { .press-groups ul { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .f-l, .f-r { padding: 80px 32px; } .f-r { border-left: 0; border-top: 1px solid var(--line); } }
 
   /* Contact */
@@ -521,8 +531,13 @@
       <li>Citizen Archivist, U.S. National Archives</li>
       <li>Volunteer, Martin County Library System</li>
     </ul>
-    <h4>Work featured in <a href="press.html" style="font-weight:600;color:var(--terra-ink);margin-left:8px">See all press</a></h4>
-    <div class="press-list"><span>NPR</span><span>Forbes</span><span>LA Times</span><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">HuffPost</a><span>Reader's Digest</span><span>The Times of London</span><span>The Daily Mail</span><span>Palm Beach Post</span><span>Palm Beach Illustrated</span></div>
+    <h4>Work featured in</h4>
+    <div class="press-groups">
+      <div><h5>Creators and social media</h5><ul><li><b>HuffPost</b><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Engagement Farming</a></li><li><b>AOL</b><a href="https://www.aol.com/articles/aura-farming-why-millions-watching-161318000.html" target="_blank" rel="noopener">Aura Farming</a></li></ul></div>
+      <div><h5>Public art</h5><ul><li><b>Palm Beach Illustrated</b><a href="https://www.palmbeachillustrated.com/a-guide-to-the-murals-of-rosemary-square/" target="_blank" rel="noopener">A Guide to the Murals of Rosemary Square</a></li><li><b>Palm Beach Post</b><a href="https://www.palmbeachpost.com/story/news/2020/08/14/lsquoa-win-win-for-artistsrsquo-affordable-studio-space-opens-at-legacy-place/42210815/" target="_blank" rel="noopener">A win-win for artists: affordable studio space opens at Legacy Place</a></li></ul></div>
+      <div><h5>Nonprofits and culture</h5><ul><li><b>Tampa Bay Times</b><a href="https://www.tampabay.com/news/humaninterest/adoptee-speaks-at-heart-gallery-gala/2180926/" target="_blank" rel="noopener">Adoptee speaks at Heart Gallery gala</a></li><li><b>Forbes</b><a href="https://www.forbes.com/sites/forbestravelguide/2017/06/16/5-reasons-palm-beach-is-a-cultural-destination/" target="_blank" rel="noopener">5 Reasons Palm Beach Is A Cultural Destination</a></li></ul></div>
+    </div>
+    <p class="press-more">Also in NPR, the LA Times, The Times of London and The Daily Mail. <a href="press.html">See all press</a></p>
   </div>
 </section>
 
