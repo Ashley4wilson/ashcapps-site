@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,189 +25,240 @@
 </script>
 <style>
   :root {
-    --terracotta: #C97C5B;
-    --terra: #B55A3A;
-    --cocoa: #1A2E40;
-    --rust: #4A6475;
-    --bone: #F5F0E8;
+    --navy: #1A2E40;
+    --navy-2: #22394E;
+    --sand: #F5F0E8;
+    --paper: #FBF8F3;
+    --terra: #C97C5B;
+    --terra-ink: #B55A3A;
+    --slate: #4A6475;
     --ink: #15232F;
-    --line: rgba(26,46,64,0.15);
-    --sans: 'Inter', -apple-system, Helvetica, Arial, sans-serif;
+    --line: rgba(26,46,64,0.14);
+    --line-d: rgba(245,240,232,0.18);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter Tight', -apple-system, Helvetica, Arial, sans-serif;
+    --r: 6px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { font-family: var(--sans); background: var(--bone); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { font-family: var(--sans); background: var(--sand); color: var(--ink); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  :focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; }
+  h2 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 300; }
+  h2 em, h1 em { font-style: italic; color: var(--terra); }
 
-  /* Header */
-  header { position: sticky; top: 0; z-index: 50; background: rgba(245,240,232,0.97); border-bottom: 1px solid var(--line); }
-  .head { display: flex; align-items: center; gap: 24px; padding: 12px 28px; max-width: 1160px; margin: 0 auto; position: relative; }
-  .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cocoa); margin-right: auto; }
-  .lockup svg { width: 42px; height: 45px; fill: var(--terracotta); flex: none; }
-  .lockup b { display: block; font-weight: 800; font-size: 19px; letter-spacing: 0.1em; line-height: 1.1; }
-  .lockup small { display: block; font-weight: 500; font-size: 11px; letter-spacing: 0.62em; line-height: 1.6; }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15.5px var(--sans); padding: 14px 24px; border-radius: 999px; border: 0; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+  .btn-terra { background: var(--terra-ink); color: #fff; }
+  .btn-terra:hover { background: #9A4A2F; }
+  .btn-sand { background: var(--sand); color: var(--navy); }
+  .btn-sand:hover { background: #fff; }
+  .btn-ghost { color: var(--sand); box-shadow: inset 0 0 0 1.5px rgba(245,240,232,.55); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--sand); }
+  .btn-navy { background: var(--navy); color: var(--sand); }
+  .btn-navy:hover { background: var(--navy-2); }
+
+  /* Sticky navigation: sits on the navy hero, turns sand once you scroll */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 60; transition: background .25s, box-shadow .25s; }
+  .top .bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--sand); margin-right: auto; }
+  .lockup svg { width: 38px; height: 41px; fill: var(--terra); flex: none; }
+  .lockup b { display: block; font: 700 18px var(--sans); letter-spacing: .1em; line-height: 1.1; }
+  .lockup small { display: block; font: 500 10.5px var(--sans); letter-spacing: .6em; line-height: 1.6; }
   .menu { list-style: none; display: flex; gap: 26px; }
-  .menu a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--cocoa); }
-  .menu a:hover { color: var(--terra); }
-  .btn { display: inline-block; text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 2px; border: 0; cursor: pointer; transition: background 0.2s, color 0.2s; }
-  .btn-terra { background: var(--terra); color: #fff; }
-  .btn-terra:hover { background: var(--cocoa); }
-  .btn-cocoa { background: var(--cocoa); color: #fff; }
-  .btn-cocoa:hover { background: var(--terra); }
-  .btn-bone { background: var(--bone); color: var(--cocoa); }
-  .btn-bone:hover { background: #fff; }
-  .btn-line { background: transparent; color: var(--cocoa); box-shadow: inset 0 0 0 1.5px var(--cocoa); }
-  .btn-line:hover { background: var(--cocoa); color: #fff; }
-  .menu-btn { display: none; background: none; border: 1.5px solid var(--cocoa); border-radius: 2px; width: 46px; height: 42px; cursor: pointer; color: var(--cocoa); }
-  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 20px; height: 2px; background: currentColor; margin: 0 auto; position: relative; content: ""; }
-  .menu-btn span::before { position: absolute; top: -6px; }
-  .menu-btn span::after { position: absolute; top: 6px; }
-  @media (max-width: 920px) {
-    .menu-btn { display: block; }
-    .head .btn { padding: 11px 14px; font-size: 14px; }
-    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bone); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(26,46,64,0.12); }
-    nav.open { display: block; }
-    .menu { flex-direction: column; gap: 0; padding: 8px 28px 16px; }
-    .menu a { display: block; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; }
-    .menu li:first-child a { border-top: 0; }
-  }
-  @media (max-width: 420px) { .lockup b { font-size: 16px; } .lockup small { font-size: 10px; } .head { gap: 10px; padding: 10px 18px; } }
+  .menu a { text-decoration: none; font-weight: 500; font-size: 15.5px; color: var(--sand); opacity: .9; }
+  .menu a:hover { opacity: 1; color: var(--terra); }
+  .top.solid { background: rgba(245,240,232,.97); box-shadow: 0 1px 0 var(--line), 0 10px 30px -20px rgba(26,46,64,.4); }
+  .top.solid .lockup, .top.solid .menu a { color: var(--navy); }
+  .menu-btn { display: none; width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: var(--sand); cursor: pointer; }
+  .top.solid .menu-btn { color: var(--navy); }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 2px; background: currentColor; margin: 0 auto; position: relative; content: ""; }
+  .menu-btn span::before { position: absolute; top: -6px; } .menu-btn span::after { position: absolute; top: 6px; }
 
-  /* Hero */
-  .hero { padding: 84px 0 72px; }
-  .eyebrow { font-size: 15px; font-weight: 600; color: var(--rust); margin-bottom: 20px; }
-  h1 { font-weight: 800; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: var(--cocoa); max-width: 1000px; }
-  h1 span { color: var(--terra); }
-  .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 760px; margin-top: 26px; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-  .proof { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 2px solid var(--cocoa); }
-  .proof div { padding: 18px 20px 0 0; }
-  .proof div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-  .proof b { display: block; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1.1; }
-  .proof span { font-size: 15px; }
-  @media (max-width: 760px) { .proof { grid-template-columns: 1fr; } .proof div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .proof div { padding-bottom: 16px; } }
+  /* Drawer (side panel) for small screens */
+  .scrim { position: fixed; inset: 0; background: rgba(21,35,47,.5); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 70; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(86vw, 360px); background: var(--navy); color: var(--sand); z-index: 80; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); padding: 24px 28px; display: flex; flex-direction: column; }
+  .drawer.open { transform: none; } .drawer.open ~ .scrim, .scrim.on { opacity: 1; pointer-events: auto; }
+  .drawer .close { align-self: flex-end; background: none; border: 1.5px solid var(--line-d); color: var(--sand); width: 44px; height: 44px; border-radius: 999px; font-size: 22px; cursor: pointer; }
+  .drawer ul { list-style: none; margin-top: 24px; }
+  .drawer li a { display: block; padding: 16px 0; border-top: 1px solid var(--line-d); text-decoration: none; font: 400 26px var(--serif); }
+  .drawer .btn { margin-top: auto; justify-content: center; }
+
+  @media (max-width: 960px) { .top nav, .top .bar > .btn { display: none; } .menu-btn { display: block; } }
+
+  /* Hero: split, asymmetric, with the ring from the logo bleeding off the edge */
+  .hero { position: relative; background: var(--navy); color: var(--sand); overflow: hidden; padding: 150px 0 0; }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--terra); }
+  .ring { position: absolute; right: -14vw; top: 6%; width: min(64vw, 820px); aspect-ratio: 1; pointer-events: none; }
+  .ring circle { fill: none; stroke: rgba(245,240,232,.07); stroke-width: 60; stroke-dasharray: 1700 400; stroke-dashoffset: -60; transform-origin: center; transform: rotate(18deg); }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, .9fr); gap: 56px; align-items: end; }
+  .kicker { font: 600 13.5px var(--sans); letter-spacing: .2em; color: var(--terra); margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 84px); font-weight: 300; line-height: 1.02; letter-spacing: -0.02em; }
+  .hero h1 em { display: block; font-weight: 300; }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; max-width: 34em; margin-top: 30px; color: rgba(245,240,232,.88); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .proof { display: grid; gap: 0; border-left: 1px solid var(--line-d); padding-left: 32px; margin-bottom: 8px; }
+  .proof div { padding: 20px 0; border-top: 1px solid var(--line-d); }
+  .proof div:first-child { border-top: 0; }
+  .proof b { display: block; font: 300 clamp(40px, 4vw, 58px)/1 var(--serif); letter-spacing: -0.02em; color: var(--sand); }
+  .proof span { font-size: 15px; color: rgba(245,240,232,.72); }
+  .hero-foot { position: relative; z-index: 1; margin-top: 80px; padding: 22px 0 36px; border-top: 1px solid var(--line-d); display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; color: rgba(245,240,232,.75); }
+  .hero-foot a { color: var(--sand); font-weight: 600; text-decoration-color: var(--terra); text-underline-offset: 4px; }
+  @media (max-width: 960px) { .hero { padding-top: 120px; } .hero-grid { grid-template-columns: 1fr; gap: 36px; } .proof { grid-template-columns: repeat(3, 1fr); border-left: 0; padding-left: 0; border-top: 1px solid var(--line-d); } .proof div { border-top: 0; padding: 18px 12px 0 0; } .proof div + div { border-left: 1px solid var(--line-d); padding-left: 14px; } .ring { width: 110vw; right: -60vw; top: 2%; } }
+  @media (max-width: 560px) { .proof b { font-size: 32px; } .proof span { font-size: 13.5px; } .hero-foot { margin-top: 48px; } }
 
   /* Sections */
-  .section { padding: 96px 0; }
-  h2 { font-weight: 800; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; color: var(--cocoa); max-width: 820px; }
-  h2 span { color: var(--terra); }
-  .intro { font-size: 18px; max-width: 700px; margin: 16px 0 44px; }
+  .sec { padding: 112px 0; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+  .sec-head p { font-size: 18px; color: var(--slate); max-width: 32em; }
+  @media (max-width: 860px) { .sec { padding: 80px 0; } .sec-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 32px; } }
 
-  /* Offers */
-  .offers { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .offer { color: #fff; padding: 40px 32px 36px; display: flex; flex-direction: column; }
-  .offer.terra { background: var(--terra); }
-  .offer.cocoa { background: var(--cocoa); }
-  .offer svg.ico { width: 54px; height: 54px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; }
-  .offer .who { font-size: 14px; font-weight: 600; opacity: 0.9; margin-bottom: 8px; }
-  .offer h3 { font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
-  .offer p { font-size: 16px; }
-  .offer ul { list-style: none; margin: 18px 0 24px; }
-  .offer li { font-size: 15.5px; padding: 8px 0 8px 18px; border-top: 1px solid rgba(255,255,255,0.22); position: relative; }
-  .offer li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: #fff; }
-  .offer .stat { margin-top: auto; padding: 18px 0; border-top: 2px solid rgba(255,255,255,0.6); }
-  .offer .stat b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  .offer .stat span { font-size: 14.5px; }
-  .offer .stat b.words { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .offer .btn { align-self: flex-start; margin-top: 6px; }
-  .also { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .also p { font-size: 17px; max-width: 760px; }
-  .also a { font-weight: 700; color: var(--terra); text-decoration: none; border-bottom: 2px solid currentColor; }
-  @media (max-width: 1100px) { .offers { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .offers { grid-template-columns: 1fr; } }
-  .offer ul { margin-bottom: 28px; }
-  .offer .btn { margin-top: auto; }
-  /* Shop */
-  .shop { padding-top: 0; }
-  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .product { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terra); padding: 32px; display: flex; flex-direction: column; }
-  .product h3 { font-size: 24px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; margin-bottom: 8px; }
-  .product p { font-size: 17px; }
-  .product ul { list-style: none; margin: 16px 0 26px; }
-  .product li { font-size: 16px; padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
-  .product li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: var(--terra); }
-  .product .buy { margin-top: auto; display: flex; align-items: center; gap: 18px; }
-  .product .buy b { font-size: 32px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; }
-  .press-list a { color: inherit; }
-  @media (max-width: 760px) { .products { grid-template-columns: 1fr; } }
+  /* Bento grid of services */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: 16px; }
+  .tile { border-radius: var(--r); padding: 30px 30px 26px; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); position: relative; }
+  .tile .who { font-size: 14px; font-weight: 600; color: var(--slate); margin-bottom: 10px; }
+  .tile h3 { font-size: clamp(26px, 2.4vw, 32px); margin-bottom: 12px; }
+  .tile > p { font-size: 16.5px; max-width: 30em; }
+  .tile details { margin-top: 18px; border-top: 1px solid var(--line); }
+  .tile summary { list-style: none; cursor: pointer; padding: 14px 0 4px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .tile summary::-webkit-details-marker { display: none; }
+  .tile summary::after { content: "+"; font: 300 26px/1 var(--serif); transition: transform .2s; }
+  .tile details[open] summary::after { transform: rotate(45deg); }
+  .tile ul { list-style: none; padding: 6px 0 4px; }
+  .tile li { font-size: 15.5px; padding: 7px 0 7px 18px; position: relative; }
+  .tile li::before { content: ""; position: absolute; left: 0; top: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+  .tile .act { margin-top: auto; padding-top: 22px; }
+  .tile .act a { font-weight: 700; font-size: 15.5px; color: var(--terra-ink); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+  .t-big { grid-column: span 6; grid-row: span 2; background: var(--navy); color: var(--sand); border: 0; padding: 40px 40px 34px; overflow: hidden; }
+  .t-big h3 { font-size: clamp(34px, 3.6vw, 50px); font-weight: 300; }
+  .t-big .who { color: var(--terra); }
+  .t-big > p { font-size: 18px; color: rgba(245,240,232,.88); }
+  .t-big .steps-mini { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: s; }
+  .t-big .steps-mini li { counter-increment: s; padding: 12px 0 12px 44px; border-top: 1px solid var(--line-d); font-size: 16px; }
+  .t-big .steps-mini li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--terra); color: var(--navy); display: grid; place-items: center; font: 700 13px var(--sans); }
+  .t-big .act a { color: var(--sand); }
+  .t-terra { grid-column: span 6; background: var(--terra-ink); color: #fff; border: 0; }
+  .t-terra .who { color: rgba(255,255,255,.85); } .t-terra details { border-color: rgba(255,255,255,.3); } .t-terra li::before { background: #fff; } .t-terra .act a { color: #fff; }
+  .t-third { grid-column: span 3; }
+  .t-third h3 { font-size: clamp(24px, 2vw, 27px); }
+  .t-wide { grid-column: span 4; }
+  .t-band { grid-column: span 8; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; align-items: center; background: transparent; border: 1.5px dashed rgba(26,46,64,.28); }
+  .t-band h3 { margin: 0; }
+  .t-band ol { list-style: none; counter-reset: k; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .t-band ol li { counter-increment: k; font-size: 15px; padding: 0; }
+  .t-band ol li::before { content: counter(k); position: static; display: block; width: auto; height: auto; background: none; font: 300 34px/1 var(--serif); color: var(--terra-ink); margin-bottom: 6px; }
+  .t-band ol b { display: block; font-size: 15.5px; }
+  .tile .howlist { list-style: none; counter-reset: k; margin-top: 6px; }
+  .tile .howlist li { counter-increment: k; padding: 10px 0 10px 40px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .tile .howlist li::before { content: counter(k); top: 9px; width: 26px; height: 26px; background: var(--navy); color: var(--sand); display: grid; place-items: center; font: 700 12.5px var(--sans); }
+  @media (max-width: 1060px) { .t-big, .t-terra { grid-column: span 12; grid-row: auto; } .t-third { grid-column: span 6; } .t-wide { grid-column: span 12; } .t-band { grid-column: span 12; } }
+  @media (max-width: 640px) { .t-third { grid-column: span 12; } .t-band { grid-template-columns: 1fr; } .t-band ol { grid-template-columns: 1fr; } .tile, .t-big { padding: 26px 22px 22px; } }
 
-  /* Recent work */
-  .work { background: #fff; }
-  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .case { border-top: 3px solid var(--terra); padding-top: 20px; }
-  .case b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1; margin-bottom: 10px; }
-  .case h3 { font-size: 18px; font-weight: 700; color: var(--cocoa); margin-bottom: 8px; }
-  .case p { font-size: 16px; }
-  .case a { font-weight: 600; color: var(--terra); }
-  .case b.words { font-size: 30px; letter-spacing: -0.02em; }
-  .quotes-head { font-size: 22px; font-weight: 800; color: var(--cocoa); margin: 64px 0 20px; letter-spacing: -0.01em; }
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .quotes figure { background: var(--bone); padding: 26px 26px 22px; border-left: 4px solid var(--terra); margin: 0; }
-  .quotes blockquote { font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; }
+  /* Toolkits: split screen */
+  .shop { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .split-l { position: sticky; top: 120px; }
+  .split-l p { font-size: 18px; color: var(--slate); margin-top: 18px; max-width: 26em; }
+  .products { display: grid; gap: 18px; }
+  .product { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; padding: 30px; background: var(--sand); border-radius: var(--r); border: 1px solid var(--line); }
+  .product h3 { font-size: 28px; }
+  .product p { grid-column: 1; font-size: 16.5px; color: var(--slate); }
+  .product ul { grid-column: 1; list-style: none; margin-top: 10px; columns: 2; column-gap: 24px; }
+  .product li { font-size: 15px; padding: 5px 0 5px 16px; position: relative; break-inside: avoid; }
+  .product li::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--terra); }
+  .product .buy { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 18px; text-align: right; }
+  .product .buy b { font: 300 54px/1 var(--serif); color: var(--navy); }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 28px; } .split-l { position: static; } .product { grid-template-columns: 1fr; } .product .buy { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; } .product ul { columns: 1; } }
+
+  /* Recent work: asymmetric with a masonry of quotes */
+  .results { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+  .result { padding: 30px; border-radius: var(--r); background: var(--paper); border: 1px solid var(--line); }
+  .result:first-child { grid-row: span 2; background: var(--navy); color: var(--sand); border: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; }
+  .result .big { font: 300 clamp(34px, 3.4vw, 48px)/1.05 var(--serif); margin-bottom: 14px; }
+  .result:first-child .big { color: var(--sand); font-size: clamp(40px, 4.4vw, 64px); }
+  .result h3 { font: 600 17px var(--sans); margin-bottom: 8px; }
+  .result p { font-size: 16px; }
+  .result:first-child p { color: rgba(245,240,232,.86); font-size: 17px; max-width: 30em; }
+  .result a { color: var(--terra-ink); font-weight: 600; }
+  .quotes { columns: 3; column-gap: 16px; margin-top: 16px; }
+  .quotes figure { break-inside: avoid; margin: 0 0 16px; padding: 28px 28px 22px; border-radius: var(--r); background: var(--sand); border: 1px solid var(--line); }
+  .quotes figure:nth-child(2) { background: #EFE6D9; }
+  .quotes blockquote { font: 400 20px/1.4 var(--serif); margin-bottom: 14px; }
   .quotes blockquote::before { content: "\201C"; } .quotes blockquote::after { content: "\201D"; }
-  .quotes figcaption { font-size: 14px; font-weight: 700; color: var(--rust); }
-  @media (max-width: 860px) { .cases, .quotes { grid-template-columns: 1fr; } }
+  .quotes figcaption { font-size: 14px; font-weight: 600; color: var(--slate); }
+  @media (max-width: 900px) { .results { grid-template-columns: 1fr; } .result:first-child { grid-row: auto; min-height: 0; } .quotes { columns: 1; } }
 
-  /* Approach */
-  .approach-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
-  .approach p { font-size: 18px; margin-top: 16px; }
-  .steps { list-style: none; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
-  .steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--cocoa); color: var(--bone); display: grid; place-items: center; font-weight: 800; }
-  .steps b { font-size: 18px; color: var(--cocoa); }
-  .steps span { font-size: 16px; }
-  @media (max-width: 860px) { .approach-grid { grid-template-columns: 1fr; gap: 24px; } }
+  /* Research: navy band, asymmetric */
+  .research { background: var(--navy); color: var(--sand); position: relative; overflow: hidden; }
+  .research .sec-head p { color: rgba(245,240,232,.78); }
+  .r-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+  .r-card { display: block; text-decoration: none; padding: 30px; border-radius: var(--r); background: var(--navy-2); border: 1px solid var(--line-d); transition: border-color .2s; }
+  .r-card:hover { border-color: var(--terra); }
+  .r-card .t { font-size: 14px; font-weight: 600; color: var(--terra); margin-bottom: 12px; }
+  .r-card h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 300; margin-bottom: 12px; }
+  .r-card p { font-size: 16px; color: rgba(245,240,232,.8); }
+  .r-feature { grid-row: span 2; background: var(--sand); color: var(--navy); border: 0; display: flex; flex-direction: column; }
+  .r-feature h3 { font-size: clamp(32px, 3.4vw, 46px); }
+  .r-feature p { color: var(--slate); font-size: 17px; }
+  .r-feature .t { color: var(--terra-ink); }
+  .r-feature .go { margin-top: auto; padding-top: 28px; font-weight: 700; color: var(--terra-ink); }
+  .r-more { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 16px; color: rgba(245,240,232,.8); }
+  @media (max-width: 860px) { .r-grid { grid-template-columns: 1fr; } .r-feature { grid-row: auto; } }
 
-  /* Founder */
-  .founder { background: var(--cocoa); color: var(--bone); }
-  .founder-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
-  .founder h2 { color: var(--bone); }
-  .founder .role { font-size: 16px; font-weight: 600; color: #E9B79F; margin: 8px 0 22px; }
-  .founder p { font-size: 18px; margin-bottom: 16px; color: rgba(245,240,232,0.92); }
-  .founder h4 { font-size: 15px; font-weight: 700; color: #E9B79F; margin-bottom: 10px; }
-  .founder ul { list-style: none; }
-  .founder li { font-size: 16px; padding: 10px 0; border-top: 1px solid rgba(245,240,232,0.2); }
-  .press { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(245,240,232,0.25); }
-  .press h4 { margin-bottom: 14px; }
-  .press-list { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 19px; font-weight: 600; }
-  @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 36px; } }
+  /* Founder: split screen */
+  .founder { display: grid; grid-template-columns: 1fr 1fr; }
+  .f-l { padding: 112px 64px 112px max(32px, calc((100vw - 1200px) / 2 + 32px)); }
+  .f-l .role { font-weight: 600; color: var(--terra-ink); margin: 12px 0 26px; }
+  .f-l p { font-size: 18px; margin-bottom: 16px; max-width: 34em; }
+  .f-r { background: var(--paper); border-left: 1px solid var(--line); padding: 112px max(32px, calc((100vw - 1200px) / 2 + 32px)) 112px 64px; }
+  .f-r h4 { font: 600 15px var(--sans); color: var(--slate); margin-bottom: 10px; }
+  .f-r ul { list-style: none; margin-bottom: 44px; }
+  .f-r li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .press-list { display: flex; flex-wrap: wrap; gap: 8px 26px; font: 400 22px var(--serif); }
+  .press-list a { text-decoration-color: var(--terra); text-underline-offset: 4px; }
+  @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .f-l, .f-r { padding: 80px 32px; } .f-r { border-left: 0; border-top: 1px solid var(--line); } }
 
   /* Contact */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .contact p { font-size: 18px; margin: 16px 0 26px; }
-  form { display: flex; flex-direction: column; gap: 14px; background: #fff; padding: 32px; border: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .contact-grid > div > p { font-size: 18px; margin: 18px 0 28px; max-width: 28em; }
+  form, .form-fallback { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 32px; }
+  form { display: flex; flex-direction: column; gap: 16px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label { font-size: 14px; font-weight: 700; color: var(--cocoa); display: block; margin-bottom: 6px; }
-  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bone); border: 1px solid rgba(26,46,64,0.3); border-radius: 2px; padding: 12px 14px; }
+  label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid rgba(26,46,64,.25); border-radius: 4px; padding: 12px 14px; }
   textarea { min-height: 120px; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--terra); outline-offset: 1px; }
-  .hp { position: absolute; left: -9999px; }
-  .thanks { font-size: 21px; font-weight: 700; color: var(--cocoa); }
-  .thanks small { display: block; font-size: 16px; font-weight: 400; margin-top: 8px; }
-  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } .row2 { grid-template-columns: 1fr; } }
+  .thanks { font: 400 26px var(--serif); }
+  .thanks small { display: block; font: 400 16px var(--sans); margin-top: 8px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } .row2 { grid-template-columns: 1fr; } }
 
-  footer { background: var(--cocoa); color: var(--bone); padding: 36px 0; font-size: 14.5px; border-top: 1px solid rgba(245,240,232,0.15); }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-  .foot .lockup { color: var(--bone); margin-right: 0; }
-  .foot .lockup svg { fill: var(--bone); }
-  .foot nav { display: block; position: static; box-shadow: none; border: 0; background: none; }
-  .foot a.l { text-decoration: none; margin-left: 20px; }
-  .foot a.l:hover { color: #E9B79F; }
-  .fine { width: 100%; font-size: 13px; opacity: 0.85; }
+  footer { background: var(--navy); color: var(--sand); padding: 44px 0; font-size: 14.5px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+  .foot .lockup { margin-right: 0; }
+  .foot nav a { text-decoration: none; margin-left: 20px; }
+  .foot nav a:hover { color: var(--terra); }
+  .fine { width: 100%; font-size: 13px; opacity: .75; }
+
+  /* Floating action button: shows once the hero is out of view, on phones */
+  .fab { position: fixed; right: 18px; bottom: 18px; z-index: 55; box-shadow: 0 14px 30px -10px rgba(21,35,47,.55); transform: translateY(140%); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .fab.show { transform: none; }
+  @media (min-width: 961px) { .fab { display: none; } }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ac-mark" viewBox="136 553 72 77"><path d="M 173.625 554.984375 C 172.839844 555 172.054688 555.042969 171.269531 555.109375 C 170.488281 555.175781 169.707031 555.269531 168.929688 555.386719 C 168.152344 555.503906 167.378906 555.648438 166.609375 555.816406 C 165.839844 555.984375 165.078125 556.179688 164.324219 556.398438 C 163.566406 556.617188 162.820312 556.859375 162.078125 557.125 C 161.339844 557.394531 160.609375 557.683594 159.886719 558 C 159.164062 558.316406 158.453125 558.652344 157.753906 559.015625 C 157.054688 559.375 156.367188 559.757812 155.691406 560.164062 C 155.015625 560.574219 154.351562 561 153.707031 561.449219 C 153.058594 561.898438 152.425781 562.371094 151.808594 562.859375 C 151.1875 563.351562 150.585938 563.863281 150.003906 564.390625 C 149.417969 564.921875 148.851562 565.46875 148.300781 566.039062 C 147.75 566.605469 147.21875 567.1875 146.707031 567.792969 C 146.195312 568.394531 145.703125 569.011719 145.230469 569.644531 C 144.757812 570.277344 144.304688 570.929688 143.875 571.589844 C 143.445312 572.253906 143.035156 572.933594 142.648438 573.621094 C 142.257812 574.3125 141.894531 575.015625 141.550781 575.726562 C 141.210938 576.441406 140.890625 577.167969 140.59375 577.902344 C 140.296875 578.636719 140.027344 579.378906 139.777344 580.132812 C 139.527344 580.886719 139.304688 581.644531 139.105469 582.414062 C 138.90625 583.179688 138.730469 583.953125 138.582031 584.734375 C 138.429688 585.511719 138.304688 586.292969 138.207031 587.082031 C 138.105469 587.867188 138.03125 588.65625 137.984375 589.449219 C 137.933594 590.242188 137.910156 591.035156 137.914062 591.828125 C 137.914062 592.621094 137.941406 593.414062 137.996094 594.203125 C 138.046875 594.996094 138.125 595.785156 138.226562 596.570312 C 138.332031 597.355469 138.460938 598.140625 138.613281 598.917969 C 138.765625 599.695312 138.945312 600.46875 139.148438 601.234375 C 139.351562 602 139.578125 602.757812 139.832031 603.511719 C 140.082031 604.261719 140.359375 605.003906 140.65625 605.738281 C 140.957031 606.472656 141.277344 607.195312 141.625 607.90625 C 141.96875 608.621094 142.339844 609.320312 142.730469 610.007812 C 143.121094 610.699219 143.53125 611.371094 143.964844 612.035156 C 144.398438 612.695312 144.855469 613.34375 145.332031 613.972656 C 145.804688 614.605469 146.300781 615.222656 146.816406 615.820312 C 147.332031 616.421875 147.863281 617.003906 148.417969 617.566406 C 148.96875 618.132812 149.539062 618.679688 150.125 619.207031 C 150.714844 619.734375 151.316406 620.242188 151.9375 620.730469 C 152.558594 621.214844 153.191406 621.683594 153.84375 622.128906 C 154.492188 622.578125 155.15625 623 155.832031 623.40625 C 156.511719 623.808594 157.199219 624.1875 157.902344 624.546875 C 158.601562 624.90625 159.316406 625.238281 160.039062 625.550781 C 160.761719 625.863281 161.496094 626.152344 162.234375 626.414062 C 162.976562 626.679688 163.726562 626.917969 164.484375 627.132812 C 165.242188 627.347656 166.003906 627.539062 166.773438 627.703125 C 167.542969 627.867188 168.316406 628.007812 169.09375 628.121094 C 169.871094 628.238281 170.652344 628.324219 171.4375 628.390625 C 172.21875 628.453125 173.003906 628.492188 173.792969 628.503906 C 174.578125 628.515625 175.363281 628.503906 176.148438 628.464844 C 176.933594 628.425781 177.71875 628.359375 178.5 628.269531 C 179.28125 628.179688 180.058594 628.0625 180.832031 627.921875 C 181.605469 627.78125 182.375 627.617188 183.136719 627.425781 C 183.898438 627.234375 184.65625 627.015625 185.40625 626.777344 C 186.15625 626.535156 186.894531 626.269531 187.628906 625.980469 C 188.359375 625.695312 189.082031 625.382812 189.796875 625.042969 C 190.507812 624.707031 191.207031 624.351562 191.898438 623.96875 C 192.585938 623.585938 193.261719 623.183594 193.925781 622.757812 C 194.589844 622.328125 195.238281 621.882812 195.875 621.414062 C 196.507812 620.945312 197.125 620.457031 197.730469 619.949219 C 198.332031 619.441406 198.917969 618.910156 199.488281 618.363281 C 200.058594 617.816406 200.609375 617.253906 201.144531 616.667969 C 201.675781 616.085938 202.191406 615.484375 202.683594 614.871094 C 203.179688 614.253906 203.652344 613.621094 204.109375 612.972656 C 204.5625 612.324219 204.996094 611.664062 205.40625 610.988281 L 196.929688 606.285156 C 196.621094 606.785156 196.292969 607.273438 195.953125 607.753906 C 195.609375 608.230469 195.253906 608.699219 194.878906 609.152344 C 194.507812 609.609375 194.121094 610.050781 193.722656 610.480469 C 193.320312 610.914062 192.90625 611.328125 192.480469 611.730469 C 192.050781 612.136719 191.613281 612.523438 191.160156 612.898438 C 190.707031 613.273438 190.246094 613.632812 189.769531 613.976562 C 189.292969 614.320312 188.808594 614.648438 188.3125 614.960938 C 187.816406 615.273438 187.308594 615.570312 186.792969 615.847656 C 186.277344 616.128906 185.753906 616.390625 185.222656 616.636719 C 184.691406 616.878906 184.152344 617.109375 183.605469 617.316406 C 183.058594 617.527344 182.503906 617.71875 181.945312 617.894531 C 181.386719 618.066406 180.824219 618.222656 180.253906 618.359375 C 179.683594 618.496094 179.113281 618.617188 178.535156 618.714844 C 177.960938 618.816406 177.378906 618.894531 176.796875 618.957031 C 176.214844 619.019531 175.632812 619.0625 175.050781 619.085938 C 174.464844 619.109375 173.878906 619.113281 173.296875 619.101562 C 172.710938 619.085938 172.125 619.050781 171.542969 619 C 170.960938 618.945312 170.382812 618.875 169.804688 618.785156 C 169.226562 618.695312 168.648438 618.585938 168.078125 618.457031 C 167.507812 618.328125 166.941406 618.183594 166.378906 618.019531 C 165.816406 617.855469 165.261719 617.671875 164.710938 617.46875 C 164.164062 617.269531 163.621094 617.050781 163.082031 616.8125 C 162.546875 616.578125 162.019531 616.324219 161.5 616.050781 C 160.980469 615.78125 160.46875 615.492188 159.96875 615.1875 C 159.46875 614.882812 158.976562 614.5625 158.496094 614.226562 C 158.015625 613.890625 157.546875 613.539062 157.089844 613.171875 C 156.628906 612.804688 156.183594 612.421875 155.75 612.027344 C 155.316406 611.632812 154.898438 611.222656 154.488281 610.796875 C 154.082031 610.375 153.6875 609.9375 153.308594 609.488281 C 152.929688 609.039062 152.566406 608.578125 152.214844 608.105469 C 151.867188 607.632812 151.53125 607.148438 151.214844 606.652344 C 150.894531 606.15625 150.59375 605.652344 150.304688 605.136719 C 150.019531 604.625 149.75 604.101562 149.496094 603.566406 C 149.246094 603.035156 149.007812 602.496094 148.792969 601.949219 C 148.574219 601.402344 148.371094 600.847656 148.191406 600.285156 C 148.007812 599.726562 147.84375 599.160156 147.695312 598.585938 C 147.550781 598.015625 147.421875 597.441406 147.3125 596.859375 C 147.203125 596.28125 147.113281 595.699219 147.042969 595.113281 C 146.96875 594.527344 146.917969 593.941406 146.882812 593.351562 C 146.847656 592.761719 146.832031 592.171875 146.835938 591.582031 C 146.839844 590.992188 146.863281 590.402344 146.902344 589.8125 C 146.945312 589.222656 147.003906 588.636719 147.085938 588.054688 C 147.164062 587.46875 147.261719 586.886719 147.378906 586.308594 C 147.492188 585.730469 147.628906 585.15625 147.78125 584.585938 C 147.933594 584.015625 148.105469 583.453125 148.296875 582.894531 C 148.484375 582.335938 148.691406 581.785156 148.917969 581.238281 C 149.140625 580.695312 149.382812 580.15625 149.640625 579.628906 C 149.902344 579.097656 150.175781 578.578125 150.46875 578.066406 C 150.761719 577.558594 151.070312 577.054688 151.394531 576.566406 C 151.71875 576.074219 152.058594 575.59375 152.414062 575.125 C 152.769531 574.65625 153.140625 574.199219 153.523438 573.753906 C 153.910156 573.3125 154.308594 572.878906 154.71875 572.460938 C 155.132812 572.042969 155.558594 571.636719 155.996094 571.246094 C 156.433594 570.855469 156.886719 570.480469 157.347656 570.117188 C 157.808594 569.757812 158.285156 569.410156 158.769531 569.082031 C 159.253906 568.75 159.746094 568.4375 160.253906 568.136719 C 160.757812 567.839844 161.269531 567.558594 161.792969 567.292969 C 162.316406 567.027344 162.847656 566.78125 163.386719 566.550781 C 163.925781 566.320312 164.472656 566.109375 165.023438 565.914062 C 165.574219 565.71875 166.132812 565.542969 166.695312 565.386719 C 167.261719 565.226562 167.828125 565.089844 168.402344 564.96875 C 168.972656 564.847656 169.550781 564.746094 170.128906 564.660156 C 170.707031 564.578125 171.289062 564.515625 171.871094 564.46875 C 172.457031 564.421875 173.039062 564.398438 173.625 564.390625 Z M 173.625 554.984375 "/><path d="M 157.523438 615.691406 L 171.929688 574.648438 C 173.058594 571.800781 174.191406 571.800781 175.320312 574.648438 L 189.726562 615.691406 L 182.101562 615.691406 L 178.710938 605.429688 L 168.539062 605.429688 L 165.148438 615.691406 Z M 170.660156 598.589844 L 176.589844 598.589844 L 173.625 588.328125 Z M 170.660156 598.589844 "/></symbol></svg>
 
-<header>
-  <div class="head">
+<header class="top" id="topbar">
+  <div class="wrap bar">
     <a class="lockup" href="#top" aria-label="AshCapps Media, back to top">
       <svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg>
       <span><b>ASHCAPPS</b><small>MEDIA</small></span>
     </a>
-    <nav id="site-nav" aria-label="Main">
+    <nav aria-label="Main">
       <ul class="menu">
         <li><a href="#services">Services</a></li>
         <li><a href="#shop">Toolkits</a></li>
@@ -218,123 +269,149 @@
       </ul>
     </nav>
     <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
-    <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span></button>
   </div>
 </header>
+
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <button class="close" type="button" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#shop">Toolkits</a></li>
+    <li><a href="#work">Recent work</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
+</aside>
+<div class="scrim" id="scrim"></div>
 
 <main id="top">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">AshCapps Media &middot; Small consulting firm &middot; Jupiter, FL</div>
-    <h1>Nonprofits, government contracts, <span>and the communications to win both.</span></h1>
-    <p class="lede">Ashley Capps has raised $22M+ for nonprofits and has run events that raised $2M in a single night. AshCapps Media handles nonprofit formation, funding, government contract readiness and press.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn btn-line" href="#services">See how we help</a>
+  <svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="260"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">ASHCAPPS MEDIA &nbsp;|&nbsp; JUPITER, FL</div>
+      <h1>Nonprofits, government contracts, <em>and the communications to win both.</em></h1>
+      <p class="lede">Ashley Capps has raised $22M+ for nonprofits and has run events that raised $2M in a single night. AshCapps Media handles nonprofit formation, funding, government contract readiness and press.</p>
+      <div class="ctas">
+        <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="#services">See how we help</a>
+      </div>
     </div>
     <div class="proof">
       <div><b>$22M+</b><span>raised for nonprofits</span></div>
-      <div><b>Over 25 years</b><span>working in nonprofits</span></div>
+      <div><b>Over 25</b><span>years working in nonprofits</span></div>
       <div><b>100+</b><span>nonprofits helped</span></div>
     </div>
   </div>
+  <div class="wrap"><div class="hero-foot"><span>New:</span><a href="government-contracts.html">The 14 steps to get ready for government contracts</a><a href="reporting-guide.html">Why Reporting Matters, a free guide</a></div></div>
 </section>
 
-<section class="section" id="services" style="padding-top:24px">
+<section class="sec" id="services">
   <div class="wrap">
-    <h2>How we help</h2>
-    <p class="intro">Every engagement starts with a discovery call and a written proposal: fixed scope, fixed price.</p>
-    <div class="offers">
+    <div class="sec-head">
+      <h2>How we help</h2>
+      <p>Every engagement starts with a discovery call and a written proposal: fixed scope, fixed price.</p>
+    </div>
+    <div class="bento">
 
-      <div class="offer terra">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M16 6h24l10 10v42H16z"/><path d="M40 6v10h10"/><path d="M23 30h20M23 38h20M23 46h12"/></svg>
-        <div class="who">For nonprofits</div>
-        <h3>Get funded</h3>
-        <p>We find grants that fit your work and write the applications.</p>
-        <ul>
-          <li>Finding the right grants</li>
-          <li>Writing the applications</li>
-          <li>Tracking deadlines and reports</li>
-        </ul>
-        <a class="btn btn-bone" href="#contact" data-need="Grants or fundraising">Get a grant plan</a>
-      </div>
-
-      <div class="offer cocoa">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M8 56h48"/><path d="M12 56V28l20-14 20 14v28"/><path d="M20 56V34M28 56V34M36 56V34M44 56V34"/></svg>
+      <article class="tile t-big">
         <div class="who">For founders and boards</div>
         <h3>Start a nonprofit</h3>
         <p>We file the paperwork and give your board the documents to run it.</p>
-        <ul>
+        <ol class="steps-mini">
           <li>State filing and tax ID number</li>
           <li>IRS tax-exempt application</li>
           <li>Bylaws and a board handbook</li>
-        </ul>
-        <a class="btn btn-bone" href="start-a-nonprofit.html">See what's included</a>
-      </div>
+        </ol>
+        <div class="act"><a href="start-a-nonprofit.html">See what's included</a></div>
+      </article>
 
-      <div class="offer terra">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M6 20h52v34H6z"/><path d="M24 20v-8h16v8"/><path d="M6 34h52"/><path d="M28 34v6h8v-6"/></svg>
+      <article class="tile t-terra">
         <div class="who">For small businesses and nonprofits</div>
         <h3>Get ready for government contracts</h3>
         <p>We get you registered so agencies can find you and pay you. Then we help you find contracts that fit.</p>
-        <ul>
+        <details><summary>What's included</summary><ul>
           <li>SAM.gov registration, UEI and CAGE code</li>
           <li>Small business certifications through the SBA</li>
           <li>Finding open contracts that fit your work</li>
-        </ul>
-        <a class="btn btn-bone" href="government-contracts.html">See the 14 steps</a>
-      </div>
+        </ul></details>
+        <div class="act"><a href="government-contracts.html">See the 14 steps</a></div>
+      </article>
 
-      <div class="offer cocoa">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M8 26v12h10l20 12V14L18 26z"/><path d="M46 24c3 2 4 5 4 8s-1 6-4 8"/></svg>
+      <article class="tile t-third">
+        <div class="who">For nonprofits</div>
+        <h3>Get funded</h3>
+        <p>We find grants that fit your work and write the applications.</p>
+        <details><summary>What's included</summary><ul>
+          <li>Finding the right grants</li>
+          <li>Writing the applications</li>
+          <li>Tracking deadlines and reports</li>
+        </ul></details>
+        <div class="act"><a href="#contact" data-need="Grants or fundraising">Get a grant plan</a></div>
+      </article>
+
+      <article class="tile t-third">
         <div class="who">For nonprofits and businesses</div>
         <h3>Communications and PR</h3>
         <p>We help you tell people what you do, and plan what to say when something goes wrong.</p>
-        <ul>
+        <details><summary>What's included</summary><ul>
           <li>Press releases and pitches to reporters</li>
           <li>Social media posts and content plans</li>
           <li>A plan for responding in a crisis</li>
-        </ul>
-        <a class="btn btn-bone" href="#contact" data-need="Communications or PR">Plan your communications</a>
-      </div>
+        </ul></details>
+        <div class="act"><a href="#contact" data-need="Communications or PR">Plan your communications</a></div>
+      </article>
 
-      <div class="offer terra">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z"/><path d="M22 32l7 7 13-14"/></svg>
+      <article class="tile t-wide">
         <div class="who">For foundations and businesses</div>
         <h3>Check out a nonprofit</h3>
         <p>We read its tax filings and tell you what they show.</p>
-        <ul>
+        <details><summary>What's included</summary><ul>
           <li>Who runs it and what they are paid</li>
           <li>Where the money goes</li>
           <li>Checks on partners and vendors</li>
-        </ul>
-        <a class="btn btn-bone" href="#contact" data-need="Checking out a nonprofit">Check a nonprofit</a>
-      </div>
+        </ul></details>
+        <div class="act"><a href="#contact" data-need="Checking out a nonprofit">Check a nonprofit</a></div>
+      </article>
 
-      <div class="offer cocoa">
-        <svg class="ico" viewBox="0 0 64 64"><path d="M6 14h52v32H6z"/><path d="M22 56h20M32 46v10"/><path d="M16 26h20M16 34h14"/></svg>
+      <article class="tile t-wide">
         <div class="who">For boards, staff and community groups</div>
         <h3>Training</h3>
         <p>We teach your team to find and read the records that matter to them.</p>
-        <ul>
+        <details><summary>What's included</summary><ul>
           <li>Reading a nonprofit's tax return</li>
           <li>Finding grants and public data</li>
           <li>What every board member should know</li>
-        </ul>
-        <a class="btn btn-bone" href="#contact" data-need="Training or workshop">Plan a training</a>
-      </div>
+        </ul></details>
+        <div class="act"><a href="#contact" data-need="Training or workshop">Plan a training</a></div>
+      </article>
+
+      <article class="tile t-wide" id="how">
+        <div class="who">How it works</div>
+        <h3>Three steps</h3>
+        <ol class="howlist">
+          <li><b>Discovery call.</b> A short call about what you need and whether we are a good fit.</li>
+          <li><b>Written proposal.</b> What we will do and what it will cost, in writing, before any work starts.</li>
+          <li><b>Work begins.</b> Once you say yes, we get started and keep you posted at every step.</li>
+        </ol>
+      </article>
 
     </div>
   </div>
 </section>
 
-<section class="section shop" id="shop">
-  <div class="wrap">
-    <h2>Do it yourself</h2>
-    <p class="intro">Ready-to-use guides and templates from our client work. Instant download after checkout.</p>
+<section class="sec shop" id="shop">
+  <div class="wrap split">
+    <div class="split-l">
+      <h2>Do it <em>yourself</em></h2>
+      <p>Ready-to-use guides and templates from our client work. Delivered after checkout.</p>
+    </div>
     <div class="products">
-      <div class="product">
+      <article class="product">
         <h3>The Nonprofit Operator's Toolkit</h3>
         <p>A working handbook for running the money, the board and the corporation.</p>
         <ul>
@@ -343,9 +420,9 @@
           <li>A year-round fundraising calendar</li>
           <li>Grant writing chapter and a plain-English glossary</li>
         </ul>
-        <div class="buy"><b>$67</b><a class="btn btn-terra" href="https://buy.stripe.com/8x25kD5HEbSvaTk7r84AU0x">Buy the Toolkit</a></div>
-      </div>
-      <div class="product">
+        <div class="buy"><b>$67</b><a class="btn btn-navy" href="https://buy.stripe.com/8x25kD5HEbSvaTk7r84AU0x">Buy the Toolkit</a></div>
+      </article>
+      <article class="product">
         <h3>The Grant Writer's Launchpad</h3>
         <p>From blank page to funded proposal, for first-time grant writers.</p>
         <ul>
@@ -354,34 +431,35 @@
           <li>Preparing, submitting and following up</li>
           <li>What to do after a yes, and after a no</li>
         </ul>
-        <div class="buy"><b>$37</b><a class="btn btn-terra" href="https://buy.stripe.com/5kQ3cv8TQ6yb4uW12K4AU0y">Buy the Launchpad</a></div>
-      </div>
+        <div class="buy"><b>$37</b><a class="btn btn-navy" href="https://buy.stripe.com/5kQ3cv8TQ6yb4uW12K4AU0y">Buy the Launchpad</a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section work" id="work">
+<section class="sec" id="work">
   <div class="wrap">
-    <h2>Recent work</h2>
-    <p class="intro">A few results from client and community projects. Client names kept private.</p>
-    <div class="cases">
-      <div class="case">
-        <b class="words">First grant secured</b>
+    <div class="sec-head">
+      <h2>Recent work</h2>
+      <p>A few results from client and community projects. Client names kept private.</p>
+    </div>
+    <div class="results">
+      <article class="result">
+        <div class="big">First grant secured</div>
         <h3>A new grant for an all-volunteer food pantry</h3>
         <p>This Central Florida food pantry is run entirely by volunteers. We found the right grants and wrote the applications. In November 2026 it won a Duke Energy Foundation grant to buy fresh food for families.</p>
-      </div>
-      <div class="case">
-        <b class="words">Used by HuffPost</b>
+      </article>
+      <article class="result">
+        <div class="big">Used by HuffPost</div>
         <h3>Research on paid social media campaigns</h3>
         <p>Ashley documented two paid testimonial campaigns from public evidence. HuffPost used her research as a source in its August 2026 story. <a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read the story</a>.</p>
-      </div>
-      <div class="case">
-        <b>40+</b>
+      </article>
+      <article class="result">
+        <div class="big">40+</div>
         <h3>Public art projects in Palm Beach County</h3>
         <p>We managed each project from start to finish, including murals featured in <a href="https://www.palmbeachillustrated.com/a-guide-to-the-murals-of-rosemary-square/" target="_blank" rel="noopener">Palm Beach Illustrated's guide to the murals of Rosemary Square</a>.</p>
-      </div>
+      </article>
     </div>
-    <h3 class="quotes-head">What people tell us</h3>
     <div class="quotes">
       <figure>
         <blockquote>I was surprised when the boards said that I was one of the only candidates who read the 990 and mentioned it in the interview.</blockquote>
@@ -399,78 +477,64 @@
   </div>
 </section>
 
-<section class="section" id="research">
-  <div class="wrap">
-    <h2>Research</h2>
-    <p class="intro">Ashley also writes independent research from public filings and government records. White papers live on this site. Short guides go out on her Substack, The Civic Toolkit.</p>
-    <div class="cases">
-      <div class="case">
-        <b class="words">Charity finances</b>
+<section class="sec research" id="research">
+  <svg class="ring" viewBox="0 0 600 600" aria-hidden="true" style="right:auto;left:-22vw;top:10%;width:min(50vw,640px)"><circle cx="300" cy="300" r="260"/></svg>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head">
+      <h2>Research</h2>
+      <p>Ashley also writes independent research from public filings and government records. White papers live on this site. Short guides go out on her Substack, The Civic Toolkit.</p>
+    </div>
+    <div class="r-grid">
+      <a class="r-card r-feature" href="reporting-guide.html">
+        <div class="t">Free guide</div>
+        <h3>Why Reporting Matters: A Citizen's Guide to Civic Power</h3>
+        <p>Why filing a report creates a record the government counts, why you don't have to be the victim to file, and a directory of 28 federal complaint channels.</p>
+        <span class="go">Read the guide</span>
+      </a>
+      <a class="r-card" href="research.html">
+        <div class="t">Charity finances</div>
         <h3>Where the money goes</h3>
-        <p>Reports on how large charities, zoos and a university foundation raise and spend money, built from their tax filings.</p>
-      </div>
-      <div class="case">
-        <b class="words">Government records</b>
+        <p>How large charities, zoos and a university foundation raise and spend money, built from their tax filings.</p>
+      </a>
+      <a class="r-card" href="research.html">
+        <div class="t">Government records</div>
         <h3>What agencies report</h3>
         <p>Seasonal worker visas, military surplus equipment at a sheriff's office and wastewater reports from Florida utilities.</p>
-      </div>
-      <div class="case">
-        <b class="words">Platforms and media</b>
-        <h3>Paid campaigns, documented</h3>
-        <p>The research on paid testimonial campaigns that HuffPost used as a source in August 2026.</p>
-      </div>
+      </a>
     </div>
-    <div class="also" style="margin-top:36px;border-top:1px solid var(--line)"><p>Thirteen reports, guides and projects, with sources listed for each.</p><a href="research.html">See all research</a></div>
+    <div class="r-more"><span>Thirteen reports, guides and projects, with sources listed for each.</span><a class="btn btn-sand" href="research.html">See all research</a></div>
   </div>
 </section>
 
-<section class="section approach" id="how">
-  <div class="wrap approach-grid">
-    <div>
-      <h2>How it works</h2>
-    </div>
-    <ol class="steps">
-      <li><b>Discovery call</b><span>A short call about what you need and whether we are a good fit.</span></li>
-      <li><b>Written proposal</b><span>What we will do and what it will cost, in writing, before any work starts.</span></li>
-      <li><b>Work begins</b><span>Once you say yes, we get started and keep you posted at every step.</span></li>
-    </ol>
+<section class="founder" id="founder">
+  <div class="f-l">
+    <h2>Ashley Capps</h2>
+    <div class="role">Founder and Principal, AshCapps Media</div>
+    <p>Ashley Capps founded AshCapps Media LLC, a small consulting firm for nonprofit formation and grants, government contract readiness, and communications and PR. She also writes independently about public filings, government records and platform policy.</p>
+    <p>She has spent over 25 years inside nonprofits as a fundraiser, interim executive director, database consultant and planner. Her projects include a statewide database for tracking human trafficking cases and seven published reports. She works on every project herself.</p>
+  </div>
+  <div class="f-r">
+    <h4>Boards and public service</h4>
+    <ul>
+      <li>Secretary, Board of Directors, Head Above Water Foundation</li>
+      <li>Citizen Archivist, National Archives</li>
+      <li>Town of Jupiter Art Committee, 2018 to 2021</li>
+      <li>AmeriCorps VISTA, Charlotte County Homeless Coalition</li>
+    </ul>
+    <h4>Work featured in</h4>
+    <div class="press-list"><span>NPR</span><span>Forbes</span><span>LA Times</span><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">HuffPost</a><span>Reader's Digest</span><span>The Times of London</span><span>The Daily Mail</span><span>Palm Beach Post</span><span>Palm Beach Illustrated</span></div>
   </div>
 </section>
 
-<section class="section founder" id="founder">
-  <div class="wrap">
-    <div class="founder-grid">
-      <div>
-        <h2>Ashley Capps</h2>
-        <div class="role">Founder and Principal, AshCapps Media</div>
-        <p>Ashley Capps founded AshCapps Media LLC, a small consulting firm for nonprofit formation and grants, government contract readiness, and communications and PR. She also writes independently about public filings, government records and platform policy.</p>
-        <p>She has spent over 25 years inside nonprofits as a fundraiser, interim executive director, database consultant and planner. Her projects include a statewide database for tracking human trafficking cases and seven published reports. She works on every project herself.</p>
-      </div>
-      <div>
-        <h4>Boards and public service</h4>
-        <ul>
-          <li>Secretary, Board of Directors, Head Above Water Foundation</li>
-          <li>Citizen Archivist, National Archives</li>
-          <li>Town of Jupiter Art Committee, 2018 to 2021</li>
-          <li>AmeriCorps VISTA, Charlotte County Homeless Coalition</li>
-        </ul>
-      </div>
-    </div>
-    <div class="press">
-      <h4>Work featured in</h4>
-      <div class="press-list"><span>NPR</span><span>Forbes</span><span>LA Times</span><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">HuffPost</a><span>Reader's Digest</span><span>The Times of London</span><span>The Daily Mail</span><span>Palm Beach Post</span><span>Palm Beach Illustrated</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section contact" id="contact">
+<section class="sec" id="contact" style="border-top:1px solid var(--line)">
   <div class="wrap contact-grid">
     <div>
-      <h2>Tell us what <span>you need.</span></h2>
+      <h2>Tell us what <em>you need.</em></h2>
       <p>Book a call, or send a note and we will reply within one business day. After the call, you get a written proposal.</p>
       <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
     </div>
-    <div class="form-fallback" id="contactFormFallback" style="display:none;background:#fff;padding:32px;border:1px solid var(--line)"><p style="font-size:18px;margin:0 0 18px">The quickest way to reach us is a short call. Pick a time that works for you.</p><a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
+    <div>
+    <div class="form-fallback" id="contactFormFallback" style="display:none"><p style="font-size:18px;margin:0 0 18px">The quickest way to reach us is a short call. Pick a time that works for you.</p><a class="btn btn-navy" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
     <form id="contactForm">
       <div class="row2">
         <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
@@ -491,8 +555,9 @@
         </select>
       </div>
       <div><label for="cf-message">About your project</label><textarea id="cf-message" name="message" required placeholder="Tell us a little about what you're working on."></textarea></div>
-      <button class="btn btn-cocoa" type="submit">Send message</button>
+      <button class="btn btn-navy" type="submit">Send message</button>
     </form>
+    </div>
   </div>
 </section>
 
@@ -504,51 +569,57 @@
       <svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg>
       <span><b>ASHCAPPS</b><small>MEDIA</small></span>
     </a>
-    <div><a class="l" href="#services">Services</a><a class="l" href="start-a-nonprofit.html">Start a nonprofit</a><a class="l" href="government-contracts.html">Government contracts</a><a class="l" href="research.html">Research</a><a class="l" href="#contact">Contact</a><a class="l" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="research.html">Research</a><a href="#contact">Contact</a></nav>
     <div class="fine">&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</div>
   </div>
 </footer>
 
+<a class="btn btn-navy fab" id="fab" style="box-shadow:0 0 0 2px var(--sand),0 14px 30px -10px rgba(21,35,47,.55)" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
+
 <script>
-  // Mobile menu
-  const btn = document.querySelector('.menu-btn');
-  const nav = document.getElementById('site-nav');
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.setAttribute('aria-label', 'Open menu');
+  // Sticky navigation turns solid once you scroll past the top of the hero
+  const topbar = document.getElementById('topbar');
+  const hero = document.querySelector('.hero');
+  const fab = document.getElementById('fab');
+  const onScroll = () => {
+    const y = window.scrollY;
+    topbar.classList.toggle('solid', y > 40);
+    fab.classList.toggle('show', y > hero.offsetHeight - 200);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Drawer
+  const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim'), mb = document.querySelector('.menu-btn');
+  const setDrawer = (open) => {
+    drawer.classList.toggle('open', open); scrim.classList.toggle('on', open);
+    drawer.setAttribute('aria-hidden', !open); mb.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) drawer.querySelector('.close').focus();
+  };
+  mb.addEventListener('click', () => setDrawer(true));
+  drawer.querySelector('.close').addEventListener('click', () => setDrawer(false));
+  scrim.addEventListener('click', () => setDrawer(false));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+
+  // Service links preselect the matching option in the form
+  document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => {
+    const sel = document.getElementById('cf-need');
+    [...sel.options].forEach(o => { if (o.text === a.dataset.need) sel.value = o.value; });
   }));
-
-  // Service buttons preselect the matching option in the form
-  document.querySelectorAll('[data-need]').forEach(a => {
-    a.addEventListener('click', () => {
-      const sel = document.getElementById('cf-need');
-      [...sel.options].forEach(o => { if (o.text === a.dataset.need) sel.value = o.value; });
-    });
-  });
-
 
   // Google Forms connection. Fill in the form's formResponse address and each question's entry number.
   // Until "action" is filled in, the form is hidden and a booking link shows instead.
   function hookForm(form, cfg, okHtml) {
     const fallback = document.getElementById(form.id + 'Fallback');
     if (!cfg.action) { form.style.display = 'none'; fallback.style.display = 'block'; return; }
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const b = form.querySelector('button');
-      b.disabled = true; b.textContent = 'Sending...';
       const data = new FormData(form); const out = new URLSearchParams();
       for (const [field, entry] of Object.entries(cfg.fields)) { if (entry && data.get(field)) out.append(entry, data.get(field)); }
-      try {
-        await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out });
-        form.innerHTML = okHtml;
-      } catch (err) {
-        b.disabled = false; b.textContent = 'Try again';
-        alert('Something went wrong sending your message. Please try again in a moment.');
-      }
+      // Show the thank-you right away; the message sends in the background
+      fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out }).catch(() => {});
+      form.innerHTML = okHtml;
     });
   }
   const CONTACT_FORM = {

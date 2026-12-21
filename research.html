@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --terracotta: #C97C5B;
@@ -235,6 +235,25 @@
   .sub h2 { color: #fff; }
   .sub p { font-size: 18px; margin-top: 14px; }
   @media (max-width: 860px) { .sub-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Shared type and shape (matches the homepage) */
+body{font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif !important}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif !important;font-weight:400 !important;letter-spacing:-.01em !important}
+h1{font-weight:300 !important}
+h1 span,h2 span{font-style:italic}
+.btn{border-radius:999px !important}
+:focus-visible{outline:3px solid #C97C5B;outline-offset:3px}
+
+.r-search{display:flex;gap:10px;align-items:center;margin:0 0 18px;max-width:560px}
+.r-search input{flex:1;font:inherit;font-size:17px;padding:14px 18px;border-radius:999px;border:1.5px solid rgba(26,46,64,.3);background:#fff;color:#15232F}
+.r-search input:focus{outline:3px solid #C97C5B;outline-offset:2px}
+.library{display:block !important;columns:3;column-gap:22px}
+.library .r{break-inside:avoid;margin-bottom:22px;border-radius:6px;border-top-width:4px}
+.r .foot-r{margin-top:20px !important}
+.chip{border-radius:999px}
+.feature{border-radius:6px;overflow:hidden}
+@media(max-width:1000px){.library{columns:2}}
+@media(max-width:680px){.library{columns:1}}
 </style>
 </head>
 <body>
@@ -290,6 +309,7 @@
     <h2>Research library</h2>
     <p class="intro">Long reports are white papers. Short how-to pieces live on The Civic Toolkit, Ashley's newsletter on Substack. Pick a topic or a format.</p>
 
+    <div class="r-search"><label for="q" class="hp">Search research</label><input id="q" type="search" list="titles" placeholder="Search the research, like zoo, visa or 990" autocomplete="off"><datalist id="titles"></datalist></div>
     <div class="filters" role="group" aria-label="Filter research">
       <div class="group" data-filter="topic">
         <span class="label">Topic</span>
@@ -414,7 +434,7 @@
       </article>
 
     </div>
-    <p class="empty" id="empty">Nothing matches that pair yet. Try another topic or format.</p>
+    <p class="empty" id="empty">Nothing matches yet. Try another word, topic or format.</p>
   </div>
 </section>
 
@@ -500,21 +520,26 @@
     nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.setAttribute('aria-label', 'Open menu');
   }));
 
-  // Filters
-  const state = { topic: 'all', type: 'all' };
+  // Filters: topic, format and a search box. Typing waits a moment before filtering (debounce).
+  const state = { topic: 'all', type: 'all', q: '' };
+  const cards = [...document.querySelectorAll('.r')];
+  document.getElementById('titles').innerHTML = cards.map(r => '<option value="' + r.querySelector('h3').textContent.replace(/"/g, '&quot;') + '">').join('');
+  function apply() {
+    let shown = 0; const q = state.q.trim().toLowerCase();
+    cards.forEach(r => {
+      const ok = (state.topic === 'all' || r.dataset.topic === state.topic) && (state.type === 'all' || r.dataset.type === state.type) && (!q || r.textContent.toLowerCase().includes(q));
+      r.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
   document.querySelectorAll('.filters .group').forEach(g => {
     g.addEventListener('click', e => {
       const c = e.target.closest('.chip'); if (!c) return;
       g.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-      state[g.dataset.filter] = c.dataset.value;
-      let shown = 0;
-      document.querySelectorAll('.r').forEach(r => {
-        const ok = (state.topic === 'all' || r.dataset.topic === state.topic) && (state.type === 'all' || r.dataset.type === state.type);
-        r.hidden = !ok; if (ok) shown++;
-      });
-      document.getElementById('empty').style.display = shown ? 'none' : 'block';
+      state[g.dataset.filter] = c.dataset.value; apply();
     });
   });
+  let t; document.getElementById('q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; apply(); }, 180); });
 
   // Request links preselect the report
   document.querySelectorAll('[data-report]').forEach(a => a.addEventListener('click', () => {
