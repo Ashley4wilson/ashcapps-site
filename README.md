@@ -1,1 +1,19 @@
-# ashcapps-site
+# AshCapps Media website
+
+The website for AshCapps Media LLC, hosted on GitHub Pages.
+
+## How to edit a page
+
+1. Click the page you want to change (index.html is the home page).
+2. Click the pencil icon at the top right.
+3. Change the words between the tags. Leave anything inside < > alone.
+4. Click "Commit changes". The site updates in about a minute.
+
+Every change is saved in the history, so any edit can be undone.
+
+## Pages
+
+- index.html: home page
+- start-a-nonprofit.html: nonprofit setup page
+- research.html: research library
+- thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout

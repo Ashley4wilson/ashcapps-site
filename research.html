@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research | AshCapps Media</title>
+<meta name="description" content="Independent research by Ashley Capps, founder of AshCapps Media, built from public filings and government records: charity finances, seasonal worker visas, public agencies and paid social media campaigns.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C16644;
+    --terra: #A9502F;
+    --cocoa: #3D2418;
+    --rust: #6D3926;
+    --bone: #F7EEDF;
+    --ink: #2A1A12;
+    --line: rgba(61,36,24,0.15);
+    --sans: 'Inter', -apple-system, Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: var(--sans); background: var(--bone); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(247,238,223,0.97); border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 24px; padding: 12px 28px; max-width: 1160px; margin: 0 auto; position: relative; }
+  .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cocoa); margin-right: auto; }
+  .lockup svg { width: 42px; height: 45px; fill: var(--terracotta); flex: none; }
+  .lockup b { display: block; font-weight: 800; font-size: 19px; letter-spacing: 0.1em; line-height: 1.1; }
+  .lockup small { display: block; font-weight: 500; font-size: 11px; letter-spacing: 0.62em; line-height: 1.6; }
+  .menu { list-style: none; display: flex; gap: 26px; }
+  .menu a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--cocoa); }
+  .menu a:hover { color: var(--terra); }
+  .btn { display: inline-block; text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 2px; border: 0; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .btn-terra { background: var(--terra); color: #fff; }
+  .btn-terra:hover { background: var(--cocoa); }
+  .btn-cocoa { background: var(--cocoa); color: #fff; }
+  .btn-cocoa:hover { background: var(--terra); }
+  .btn-bone { background: var(--bone); color: var(--cocoa); }
+  .btn-bone:hover { background: #fff; }
+  .btn-line { background: transparent; color: var(--cocoa); box-shadow: inset 0 0 0 1.5px var(--cocoa); }
+  .btn-line:hover { background: var(--cocoa); color: #fff; }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--cocoa); border-radius: 2px; width: 46px; height: 42px; cursor: pointer; color: var(--cocoa); }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 20px; height: 2px; background: currentColor; margin: 0 auto; position: relative; content: ""; }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  @media (max-width: 920px) {
+    .menu-btn { display: block; }
+    .head .btn { padding: 11px 14px; font-size: 14px; }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bone); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(61,36,24,0.12); }
+    nav.open { display: block; }
+    .menu { flex-direction: column; gap: 0; padding: 8px 28px 16px; }
+    .menu a { display: block; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; }
+    .menu li:first-child a { border-top: 0; }
+  }
+  @media (max-width: 420px) { .lockup b { font-size: 16px; } .lockup small { font-size: 10px; } .head { gap: 10px; padding: 10px 18px; } }
+
+  /* Hero */
+  .hero { padding: 84px 0 72px; }
+  .eyebrow { font-size: 15px; font-weight: 600; color: var(--rust); margin-bottom: 20px; }
+  h1 { font-weight: 800; font-size: clamp(40px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; color: var(--cocoa); max-width: 1000px; }
+  h1 span { color: var(--terra); }
+  .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 760px; margin-top: 26px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 2px solid var(--cocoa); }
+  .proof div { padding: 18px 20px 0 0; }
+  .proof div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .proof b { display: block; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1.1; }
+  .proof span { font-size: 15px; }
+  @media (max-width: 760px) { .proof { grid-template-columns: 1fr; } .proof div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .proof div { padding-bottom: 16px; } }
+
+  /* Sections */
+  .section { padding: 96px 0; }
+  h2 { font-weight: 800; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; color: var(--cocoa); max-width: 820px; }
+  h2 span { color: var(--terra); }
+  .intro { font-size: 18px; max-width: 700px; margin: 16px 0 44px; }
+
+  /* Offers */
+  .offers { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .offer { color: #fff; padding: 40px 32px 36px; display: flex; flex-direction: column; }
+  .offer.terra { background: var(--terra); }
+  .offer.cocoa { background: var(--cocoa); }
+  .offer svg.ico { width: 54px; height: 54px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; }
+  .offer .who { font-size: 14px; font-weight: 600; opacity: 0.9; margin-bottom: 8px; }
+  .offer h3 { font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .offer p { font-size: 16px; }
+  .offer ul { list-style: none; margin: 18px 0 24px; }
+  .offer li { font-size: 15.5px; padding: 8px 0 8px 18px; border-top: 1px solid rgba(255,255,255,0.22); position: relative; }
+  .offer li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: #fff; }
+  .offer .stat { margin-top: auto; padding: 18px 0; border-top: 2px solid rgba(255,255,255,0.6); }
+  .offer .stat b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .offer .stat span { font-size: 14.5px; }
+  .offer .stat b.words { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .offer .btn { align-self: flex-start; margin-top: 6px; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .also p { font-size: 17px; max-width: 760px; }
+  .also a { font-weight: 700; color: var(--terra); text-decoration: none; border-bottom: 2px solid currentColor; }
+  @media (max-width: 1100px) { .offers { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .offers { grid-template-columns: 1fr; } }
+  .offer ul { margin-bottom: 28px; }
+  .offer .btn { margin-top: auto; }
+  /* Shop */
+  .shop { padding-top: 0; }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .product { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terra); padding: 32px; display: flex; flex-direction: column; }
+  .product h3 { font-size: 24px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; margin-bottom: 8px; }
+  .product p { font-size: 17px; }
+  .product ul { list-style: none; margin: 16px 0 26px; }
+  .product li { font-size: 16px; padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
+  .product li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: var(--terra); }
+  .product .buy { margin-top: auto; display: flex; align-items: center; gap: 18px; }
+  .product .buy b { font-size: 32px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; }
+  .press-list a { color: inherit; }
+  @media (max-width: 760px) { .products { grid-template-columns: 1fr; } }
+
+  /* Recent work */
+  .work { background: #fff; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .case { border-top: 3px solid var(--terra); padding-top: 20px; }
+  .case b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1; margin-bottom: 10px; }
+  .case h3 { font-size: 18px; font-weight: 700; color: var(--cocoa); margin-bottom: 8px; }
+  .case p { font-size: 16px; }
+  .case a { font-weight: 600; color: var(--terra); }
+  .case b.words { font-size: 30px; letter-spacing: -0.02em; }
+  .quotes-head { font-size: 22px; font-weight: 800; color: var(--cocoa); margin: 64px 0 20px; letter-spacing: -0.01em; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .quotes figure { background: var(--bone); padding: 26px 26px 22px; border-left: 4px solid var(--terra); margin: 0; }
+  .quotes blockquote { font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; }
+  .quotes blockquote::before { content: "\201C"; } .quotes blockquote::after { content: "\201D"; }
+  .quotes figcaption { font-size: 14px; font-weight: 700; color: var(--rust); }
+  @media (max-width: 860px) { .cases, .quotes { grid-template-columns: 1fr; } }
+
+  /* Approach */
+  .approach-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+  .approach p { font-size: 18px; margin-top: 16px; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--cocoa); color: var(--bone); display: grid; place-items: center; font-weight: 800; }
+  .steps b { font-size: 18px; color: var(--cocoa); }
+  .steps span { font-size: 16px; }
+  @media (max-width: 860px) { .approach-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Founder */
+  .founder { background: var(--cocoa); color: var(--bone); }
+  .founder-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .founder h2 { color: var(--bone); }
+  .founder .role { font-size: 16px; font-weight: 600; color: #E9B79F; margin: 8px 0 22px; }
+  .founder p { font-size: 18px; margin-bottom: 16px; color: rgba(247,238,223,0.92); }
+  .founder h4 { font-size: 15px; font-weight: 700; color: #E9B79F; margin-bottom: 10px; }
+  .founder ul { list-style: none; }
+  .founder li { font-size: 16px; padding: 10px 0; border-top: 1px solid rgba(247,238,223,0.2); }
+  .press { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(247,238,223,0.25); }
+  .press h4 { margin-bottom: 14px; }
+  .press-list { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 19px; font-weight: 600; }
+  @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact p { font-size: 18px; margin: 16px 0 26px; }
+  form { display: flex; flex-direction: column; gap: 14px; background: #fff; padding: 32px; border: 1px solid var(--line); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { font-size: 14px; font-weight: 700; color: var(--cocoa); display: block; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bone); border: 1px solid rgba(61,36,24,0.3); border-radius: 2px; padding: 12px 14px; }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--terra); outline-offset: 1px; }
+  .hp { position: absolute; left: -9999px; }
+  .thanks { font-size: 21px; font-weight: 700; color: var(--cocoa); }
+  .thanks small { display: block; font-size: 16px; font-weight: 400; margin-top: 8px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } .row2 { grid-template-columns: 1fr; } }
+
+  footer { background: var(--cocoa); color: var(--bone); padding: 36px 0; font-size: 14.5px; border-top: 1px solid rgba(247,238,223,0.15); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .foot .lockup { color: var(--bone); margin-right: 0; }
+  .foot .lockup svg { fill: var(--bone); }
+  .foot nav { display: block; position: static; box-shadow: none; border: 0; background: none; }
+  .foot a.l { text-decoration: none; margin-left: 20px; }
+  .foot a.l:hover { color: #E9B79F; }
+  .fine { width: 100%; font-size: 13px; opacity: 0.85; }
+</style>
+<style>
+  .r-hero { padding: 80px 0 56px; border-bottom: 1px solid var(--line); }
+  .r-hero h1 { font-size: clamp(40px, 5.6vw, 72px); }
+  .r-hero .lede { max-width: 780px; }
+  .r-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; font-size: 15px; font-weight: 600; color: var(--rust); }
+  .r-facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--terra); margin-right: 10px; vertical-align: middle; }
+
+  .feature { display: grid; grid-template-columns: 1.3fr 1fr; background: var(--cocoa); color: var(--bone); margin-top: 56px; }
+  .feature .txt { padding: 44px 44px 40px; }
+  .feature .kicker { font-size: 14px; font-weight: 700; color: #E9B79F; margin-bottom: 12px; }
+  .feature h2 { color: var(--bone); font-size: clamp(28px, 3.2vw, 40px); }
+  .feature p { font-size: 18px; margin-top: 16px; color: rgba(247,238,223,0.92); }
+  .feature .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .feature .side { background: var(--terra); padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .feature .side b { font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #fff; }
+  .feature .side span { margin-top: 12px; font-size: 16px; color: #fff; }
+  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .feature .txt, .feature .side { padding: 32px 26px; } }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; }
+  .filters .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .filters .label { font-size: 14px; font-weight: 700; color: var(--cocoa); margin-right: 4px; }
+  .chip { font: inherit; font-size: 14.5px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--cocoa); background: transparent; color: var(--cocoa); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--cocoa); color: var(--bone); }
+  .chip:hover { border-color: var(--terra); }
+
+  .library { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .r { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terra); padding: 26px 26px 22px; display: flex; flex-direction: column; }
+  .r[hidden] { display: none; }
+  .r .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: 13px; font-weight: 700; }
+  .r .meta span { padding: 3px 10px; background: var(--bone); color: var(--rust); border-radius: 2px; }
+  .r .meta span.type { background: var(--cocoa); color: var(--bone); }
+  .r h3 { font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--cocoa); letter-spacing: -0.01em; margin-bottom: 10px; }
+  .r p { font-size: 16px; }
+  .r .src { font-size: 14px; color: var(--rust); margin-top: 12px; }
+  .r .foot-r { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); margin-top: 20px; }
+  .r .status { font-size: 13.5px; font-weight: 600; }
+  .r .foot-r a { font-size: 15px; font-weight: 700; color: var(--terra); text-decoration: none; border-bottom: 2px solid currentColor; white-space: nowrap; }
+  .empty { display: none; font-size: 17px; padding: 24px 0; }
+  @media (max-width: 1000px) { .library { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .library { grid-template-columns: 1fr; } }
+
+  .method { background: #fff; }
+  .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+  .method-grid div { border-top: 3px solid var(--terra); padding-top: 18px; }
+  .method-grid h3 { font-size: 19px; font-weight: 800; color: var(--cocoa); margin-bottom: 8px; }
+  .method-grid p { font-size: 16px; }
+  @media (max-width: 860px) { .method-grid { grid-template-columns: 1fr; } }
+
+  .sub { background: var(--terra); color: #fff; }
+  .sub-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .sub h2 { color: #fff; }
+  .sub p { font-size: 18px; margin-top: 14px; }
+  @media (max-width: 860px) { .sub-grid { grid-template-columns: 1fr; gap: 24px; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ac-mark" viewBox="136 553 72 77"><path d="M 173.625 554.984375 C 172.839844 555 172.054688 555.042969 171.269531 555.109375 C 170.488281 555.175781 169.707031 555.269531 168.929688 555.386719 C 168.152344 555.503906 167.378906 555.648438 166.609375 555.816406 C 165.839844 555.984375 165.078125 556.179688 164.324219 556.398438 C 163.566406 556.617188 162.820312 556.859375 162.078125 557.125 C 161.339844 557.394531 160.609375 557.683594 159.886719 558 C 159.164062 558.316406 158.453125 558.652344 157.753906 559.015625 C 157.054688 559.375 156.367188 559.757812 155.691406 560.164062 C 155.015625 560.574219 154.351562 561 153.707031 561.449219 C 153.058594 561.898438 152.425781 562.371094 151.808594 562.859375 C 151.1875 563.351562 150.585938 563.863281 150.003906 564.390625 C 149.417969 564.921875 148.851562 565.46875 148.300781 566.039062 C 147.75 566.605469 147.21875 567.1875 146.707031 567.792969 C 146.195312 568.394531 145.703125 569.011719 145.230469 569.644531 C 144.757812 570.277344 144.304688 570.929688 143.875 571.589844 C 143.445312 572.253906 143.035156 572.933594 142.648438 573.621094 C 142.257812 574.3125 141.894531 575.015625 141.550781 575.726562 C 141.210938 576.441406 140.890625 577.167969 140.59375 577.902344 C 140.296875 578.636719 140.027344 579.378906 139.777344 580.132812 C 139.527344 580.886719 139.304688 581.644531 139.105469 582.414062 C 138.90625 583.179688 138.730469 583.953125 138.582031 584.734375 C 138.429688 585.511719 138.304688 586.292969 138.207031 587.082031 C 138.105469 587.867188 138.03125 588.65625 137.984375 589.449219 C 137.933594 590.242188 137.910156 591.035156 137.914062 591.828125 C 137.914062 592.621094 137.941406 593.414062 137.996094 594.203125 C 138.046875 594.996094 138.125 595.785156 138.226562 596.570312 C 138.332031 597.355469 138.460938 598.140625 138.613281 598.917969 C 138.765625 599.695312 138.945312 600.46875 139.148438 601.234375 C 139.351562 602 139.578125 602.757812 139.832031 603.511719 C 140.082031 604.261719 140.359375 605.003906 140.65625 605.738281 C 140.957031 606.472656 141.277344 607.195312 141.625 607.90625 C 141.96875 608.621094 142.339844 609.320312 142.730469 610.007812 C 143.121094 610.699219 143.53125 611.371094 143.964844 612.035156 C 144.398438 612.695312 144.855469 613.34375 145.332031 613.972656 C 145.804688 614.605469 146.300781 615.222656 146.816406 615.820312 C 147.332031 616.421875 147.863281 617.003906 148.417969 617.566406 C 148.96875 618.132812 149.539062 618.679688 150.125 619.207031 C 150.714844 619.734375 151.316406 620.242188 151.9375 620.730469 C 152.558594 621.214844 153.191406 621.683594 153.84375 622.128906 C 154.492188 622.578125 155.15625 623 155.832031 623.40625 C 156.511719 623.808594 157.199219 624.1875 157.902344 624.546875 C 158.601562 624.90625 159.316406 625.238281 160.039062 625.550781 C 160.761719 625.863281 161.496094 626.152344 162.234375 626.414062 C 162.976562 626.679688 163.726562 626.917969 164.484375 627.132812 C 165.242188 627.347656 166.003906 627.539062 166.773438 627.703125 C 167.542969 627.867188 168.316406 628.007812 169.09375 628.121094 C 169.871094 628.238281 170.652344 628.324219 171.4375 628.390625 C 172.21875 628.453125 173.003906 628.492188 173.792969 628.503906 C 174.578125 628.515625 175.363281 628.503906 176.148438 628.464844 C 176.933594 628.425781 177.71875 628.359375 178.5 628.269531 C 179.28125 628.179688 180.058594 628.0625 180.832031 627.921875 C 181.605469 627.78125 182.375 627.617188 183.136719 627.425781 C 183.898438 627.234375 184.65625 627.015625 185.40625 626.777344 C 186.15625 626.535156 186.894531 626.269531 187.628906 625.980469 C 188.359375 625.695312 189.082031 625.382812 189.796875 625.042969 C 190.507812 624.707031 191.207031 624.351562 191.898438 623.96875 C 192.585938 623.585938 193.261719 623.183594 193.925781 622.757812 C 194.589844 622.328125 195.238281 621.882812 195.875 621.414062 C 196.507812 620.945312 197.125 620.457031 197.730469 619.949219 C 198.332031 619.441406 198.917969 618.910156 199.488281 618.363281 C 200.058594 617.816406 200.609375 617.253906 201.144531 616.667969 C 201.675781 616.085938 202.191406 615.484375 202.683594 614.871094 C 203.179688 614.253906 203.652344 613.621094 204.109375 612.972656 C 204.5625 612.324219 204.996094 611.664062 205.40625 610.988281 L 196.929688 606.285156 C 196.621094 606.785156 196.292969 607.273438 195.953125 607.753906 C 195.609375 608.230469 195.253906 608.699219 194.878906 609.152344 C 194.507812 609.609375 194.121094 610.050781 193.722656 610.480469 C 193.320312 610.914062 192.90625 611.328125 192.480469 611.730469 C 192.050781 612.136719 191.613281 612.523438 191.160156 612.898438 C 190.707031 613.273438 190.246094 613.632812 189.769531 613.976562 C 189.292969 614.320312 188.808594 614.648438 188.3125 614.960938 C 187.816406 615.273438 187.308594 615.570312 186.792969 615.847656 C 186.277344 616.128906 185.753906 616.390625 185.222656 616.636719 C 184.691406 616.878906 184.152344 617.109375 183.605469 617.316406 C 183.058594 617.527344 182.503906 617.71875 181.945312 617.894531 C 181.386719 618.066406 180.824219 618.222656 180.253906 618.359375 C 179.683594 618.496094 179.113281 618.617188 178.535156 618.714844 C 177.960938 618.816406 177.378906 618.894531 176.796875 618.957031 C 176.214844 619.019531 175.632812 619.0625 175.050781 619.085938 C 174.464844 619.109375 173.878906 619.113281 173.296875 619.101562 C 172.710938 619.085938 172.125 619.050781 171.542969 619 C 170.960938 618.945312 170.382812 618.875 169.804688 618.785156 C 169.226562 618.695312 168.648438 618.585938 168.078125 618.457031 C 167.507812 618.328125 166.941406 618.183594 166.378906 618.019531 C 165.816406 617.855469 165.261719 617.671875 164.710938 617.46875 C 164.164062 617.269531 163.621094 617.050781 163.082031 616.8125 C 162.546875 616.578125 162.019531 616.324219 161.5 616.050781 C 160.980469 615.78125 160.46875 615.492188 159.96875 615.1875 C 159.46875 614.882812 158.976562 614.5625 158.496094 614.226562 C 158.015625 613.890625 157.546875 613.539062 157.089844 613.171875 C 156.628906 612.804688 156.183594 612.421875 155.75 612.027344 C 155.316406 611.632812 154.898438 611.222656 154.488281 610.796875 C 154.082031 610.375 153.6875 609.9375 153.308594 609.488281 C 152.929688 609.039062 152.566406 608.578125 152.214844 608.105469 C 151.867188 607.632812 151.53125 607.148438 151.214844 606.652344 C 150.894531 606.15625 150.59375 605.652344 150.304688 605.136719 C 150.019531 604.625 149.75 604.101562 149.496094 603.566406 C 149.246094 603.035156 149.007812 602.496094 148.792969 601.949219 C 148.574219 601.402344 148.371094 600.847656 148.191406 600.285156 C 148.007812 599.726562 147.84375 599.160156 147.695312 598.585938 C 147.550781 598.015625 147.421875 597.441406 147.3125 596.859375 C 147.203125 596.28125 147.113281 595.699219 147.042969 595.113281 C 146.96875 594.527344 146.917969 593.941406 146.882812 593.351562 C 146.847656 592.761719 146.832031 592.171875 146.835938 591.582031 C 146.839844 590.992188 146.863281 590.402344 146.902344 589.8125 C 146.945312 589.222656 147.003906 588.636719 147.085938 588.054688 C 147.164062 587.46875 147.261719 586.886719 147.378906 586.308594 C 147.492188 585.730469 147.628906 585.15625 147.78125 584.585938 C 147.933594 584.015625 148.105469 583.453125 148.296875 582.894531 C 148.484375 582.335938 148.691406 581.785156 148.917969 581.238281 C 149.140625 580.695312 149.382812 580.15625 149.640625 579.628906 C 149.902344 579.097656 150.175781 578.578125 150.46875 578.066406 C 150.761719 577.558594 151.070312 577.054688 151.394531 576.566406 C 151.71875 576.074219 152.058594 575.59375 152.414062 575.125 C 152.769531 574.65625 153.140625 574.199219 153.523438 573.753906 C 153.910156 573.3125 154.308594 572.878906 154.71875 572.460938 C 155.132812 572.042969 155.558594 571.636719 155.996094 571.246094 C 156.433594 570.855469 156.886719 570.480469 157.347656 570.117188 C 157.808594 569.757812 158.285156 569.410156 158.769531 569.082031 C 159.253906 568.75 159.746094 568.4375 160.253906 568.136719 C 160.757812 567.839844 161.269531 567.558594 161.792969 567.292969 C 162.316406 567.027344 162.847656 566.78125 163.386719 566.550781 C 163.925781 566.320312 164.472656 566.109375 165.023438 565.914062 C 165.574219 565.71875 166.132812 565.542969 166.695312 565.386719 C 167.261719 565.226562 167.828125 565.089844 168.402344 564.96875 C 168.972656 564.847656 169.550781 564.746094 170.128906 564.660156 C 170.707031 564.578125 171.289062 564.515625 171.871094 564.46875 C 172.457031 564.421875 173.039062 564.398438 173.625 564.390625 Z M 173.625 554.984375 "/><path d="M 157.523438 615.691406 L 171.929688 574.648438 C 173.058594 571.800781 174.191406 571.800781 175.320312 574.648438 L 189.726562 615.691406 L 182.101562 615.691406 L 178.710938 605.429688 L 168.539062 605.429688 L 165.148438 615.691406 Z M 170.660156 598.589844 L 176.589844 598.589844 L 173.625 588.328125 Z M 170.660156 598.589844 "/></symbol></svg>
+
+<header>
+  <div class="head">
+    <a class="lockup" href="index.html" aria-label="AshCapps Media home">
+      <svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg>
+      <span><b>ASHCAPPS</b><small>MEDIA</small></span>
+    </a>
+    <nav id="site-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#shop">Toolkits</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="index.html#founder">Founder</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="r-hero">
+  <div class="wrap">
+    <div class="eyebrow">Research &middot; Independent work by Ashley Capps</div>
+    <h1>What the public record <span>shows.</span></h1>
+    <p class="lede">Ashley Capps reads tax filings, government data and public records, then writes up what she finds in plain language. Some of it is long reports. Some of it is short guides on how to check the records yourself. All of it is here.</p>
+    <div class="r-facts"><span>Public records only</span><span>Sources listed in every report</span><span>Separate from client work</span></div>
+
+    <div class="feature">
+      <div class="txt">
+        <div class="kicker">Featured &middot; Platforms and media</div>
+        <h2>Paid testimonial campaigns on social media</h2>
+        <p>Ashley documented two paid testimonial campaigns using only public evidence. HuffPost used her research as a source in its August 2026 story.</p>
+        <div class="ctas">
+          <a class="btn btn-bone" href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read the HuffPost story</a>
+          <a class="btn btn-line" style="color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone)" href="#request" data-report="Paid testimonial campaigns on social media">Request the full report</a>
+        </div>
+      </div>
+      <div class="side"><b>Used by HuffPost</b><span>August 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="library">
+  <div class="wrap">
+    <h2>Research library</h2>
+    <p class="intro">Long reports are white papers. Short how-to pieces live on The Civic Toolkit, Ashley's newsletter on Substack. Pick a topic or a format.</p>
+
+    <div class="filters" role="group" aria-label="Filter research">
+      <div class="group" data-filter="topic">
+        <span class="label">Topic</span>
+        <button class="chip" type="button" data-value="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-value="charity" aria-pressed="false">Charity finances</button>
+        <button class="chip" type="button" data-value="gov" aria-pressed="false">Government records</button>
+        <button class="chip" type="button" data-value="platforms" aria-pressed="false">Platforms and media</button>
+      </div>
+      <div class="group" data-filter="type">
+        <span class="label">Format</span>
+        <button class="chip" type="button" data-value="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-value="paper" aria-pressed="false">White papers</button>
+        <button class="chip" type="button" data-value="guide" aria-pressed="false">Guides</button>
+        <button class="chip" type="button" data-value="audio" aria-pressed="false">Podcast</button>
+      </div>
+    </div>
+
+    <div class="library">
+
+      <article class="r" data-topic="charity" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Charity finances</span></div>
+        <h3>How a national children's hospital charity raises and spends its money</h3>
+        <p>A close read of a national children's hospital and its separate fundraising organization: where donations go, how much fundraising costs and how the two organizations fit together.</p>
+        <div class="src">Sources: IRS Form 990 filings and other public records</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="A national children's hospital charity">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="charity" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Charity finances</span></div>
+        <h3>The finances of a Florida environmental group</h3>
+        <p>How a Florida environmental nonprofit is funded, what it spends on and what its tax filings say about its programs over time.</p>
+        <div class="src">Sources: IRS Form 990 filings</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="A Florida environmental group">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="charity" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Charity finances</span></div>
+        <h3>How three zoos pay for themselves</h3>
+        <p>Three zoos in the Southeast, side by side: ticket sales, donations, government support and what each spends on animals and staff.</p>
+        <div class="src">Sources: IRS Form 990 filings and other public records</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Three zoos compared">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="charity" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Charity finances</span></div>
+        <h3>University foundation funds for a volunteer gardening program</h3>
+        <p>How money raised for a university's volunteer gardening program is held and reported through the university's foundation.</p>
+        <div class="src">Sources: IRS Form 990 filings, public university records</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="University foundation funds for a volunteer program">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Government records</span></div>
+        <h3>Seasonal worker visas at resort companies</h3>
+        <p>Which resort and hotel companies hire seasonal workers through the H-2B visa program, how many and for what jobs, traced through federal hiring filings.</p>
+        <div class="src">Sources: U.S. Department of Labor H-2B disclosure data</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Seasonal worker visas at resort companies">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="paper">
+        <div class="meta"><span class="type">Data</span><span>Government records</span></div>
+        <h3>Where seasonal visa workers are, and where enforcement happens</h3>
+        <p>A county-by-county comparison of seasonal visa job counts and federal enforcement activity.</p>
+        <div class="src">Sources: U.S. Department of Labor disclosure and enforcement data</div>
+        <div class="foot-r"><span class="status">Data on request</span><a href="#request" data-report="Seasonal visas and enforcement data">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Government records</span></div>
+        <h3>Military surplus equipment at a Florida sheriff's office</h3>
+        <p>What one Florida sheriff's office received through the federal program that transfers surplus military equipment to local police, and what the records show about it.</p>
+        <div class="src">Sources: Defense Logistics Agency 1033 program records</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Military surplus equipment at a Florida sheriff's office">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Government records</span></div>
+        <h3>Wastewater permit reports from two Florida utilities</h3>
+        <p>What two local utilities report to state and federal regulators about the wastewater they release, and how to read those reports.</p>
+        <div class="src">Sources: EPA and Florida DEP permit and monitoring records</div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Wastewater permit reports from two Florida utilities">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="guide">
+        <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
+        <h3>How to read your water quality report</h3>
+        <p>Your water utility has to tell you what is in your tap water every year. This guide walks through the report line by line.</p>
+        <div class="src">Sources: EPA drinking water rules, utility reports</div>
+        <div class="foot-r"><span class="status">Coming soon</span><a href="#updates">Get updates</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="guide">
+        <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
+        <h3>The Civic Toolkit: how to read it, check it and take part</h3>
+        <p>Short guides to public records anyone can use: nonprofit tax filings, the Federal Register, public meetings and how to serve on an advisory committee.</p>
+        <div class="src">Over 200 free public record sources, organized by topic</div>
+        <div class="foot-r"><span class="status">On Substack</span><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Read on Substack</a></div>
+      </article>
+
+      <article class="r" data-topic="platforms" data-type="paper">
+        <div class="meta"><span class="type">White paper</span><span>Platforms and media</span></div>
+        <h3>Paid testimonial campaigns on social media</h3>
+        <p>The full research behind the HuffPost story: two campaigns, how they worked and the public evidence for each.</p>
+        <div class="src">Sources: public posts and public platform records</div>
+        <div class="foot-r"><span class="status">Used by HuffPost</span><a href="#request" data-report="Paid testimonial campaigns on social media">Request it</a></div>
+      </article>
+
+      <article class="r" data-topic="gov" data-type="audio">
+        <div class="meta"><span class="type">Podcast</span><span>Government records</span></div>
+        <h3>Notice and Comment</h3>
+        <p>A podcast about the public comment periods where anyone can weigh in on a federal rule before it takes effect, and how to take part.</p>
+        <div class="src">Sources: the Federal Register, Regulations.gov</div>
+        <div class="foot-r"><span class="status">Coming soon</span><a href="#updates">Get updates</a></div>
+      </article>
+
+    </div>
+    <p class="empty" id="empty">Nothing matches that pair yet. Try another topic or format.</p>
+  </div>
+</section>
+
+<section class="section method">
+  <div class="wrap">
+    <h2>How Ashley does the research</h2>
+    <div class="method-grid">
+      <div><h3>Public records only</h3><p>Every report is built from records anyone can request or download: tax filings, government data and public posts.</p></div>
+      <div><h3>Sources you can check</h3><p>Each report lists every record it uses and where to find it, so you can check the work yourself.</p></div>
+      <div><h3>Separate from client work</h3><p>This research is Ashley's own and is kept separate from client projects. Client names never appear in it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sub" id="updates">
+  <div class="wrap sub-grid">
+    <div>
+      <h2>Get new research by email</h2>
+      <p>New guides go out on The Civic Toolkit, Ashley's free newsletter on Substack. White papers are announced there first.</p>
+    </div>
+    <div><a class="btn btn-cocoa" href="https://ashcapps.substack.com" target="_blank" rel="noopener">Subscribe on Substack</a></div>
+  </div>
+</section>
+
+<section class="section contact" id="request">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Request a <span>report.</span></h2>
+      <p>Tell us which report you'd like and a little about why. We'll reply by email.</p>
+      <p>Need a nonprofit looked into before you fund it or sign with it? That's a paid service. <a href="index.html#contact" style="color:var(--terra);font-weight:700">Tell us about it here</a>.</p>
+    </div>
+    <div class="form-fallback" id="reportFormFallback" style="display:none;background:#fff;padding:32px;border:1px solid var(--line)"><p style="font-size:18px;margin:0 0 18px">Report requests are handled on a short call for now. Pick a time and tell us which report you want.</p><a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
+    <form id="reportForm">
+      <div class="row2">
+        <div><label for="rf-name">Name</label><input id="rf-name" name="name" autocomplete="name" required></div>
+        <div><label for="rf-email">Email</label><input id="rf-email" type="email" name="email" autocomplete="email" required></div>
+      </div>
+      <div><label for="rf-org">Organization or outlet (optional)</label><input id="rf-org" name="organization" autocomplete="organization"></div>
+      <div>
+        <label for="rf-report">Which report?</label>
+        <select id="rf-report" name="report" required>
+          <option value="" disabled selected>Select one</option>
+          <option>Paid testimonial campaigns on social media</option>
+          <option>A national children's hospital charity</option>
+          <option>A Florida environmental group</option>
+          <option>Three zoos compared</option>
+          <option>University foundation funds for a volunteer program</option>
+          <option>Seasonal worker visas at resort companies</option>
+          <option>Seasonal visas and enforcement data</option>
+          <option>Military surplus equipment at a Florida sheriff's office</option>
+          <option>Wastewater permit reports from two Florida utilities</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div><label for="rf-why">What will you use it for? (optional)</label><textarea id="rf-why" name="message" placeholder="A story, a grant decision, a class, your own reading."></textarea></div>
+      <button class="btn btn-cocoa" type="submit">Request the report</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="lockup" href="index.html" aria-label="AshCapps Media home">
+      <svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg>
+      <span><b>ASHCAPPS</b><small>MEDIA</small></span>
+    </a>
+    <div><a class="l" href="index.html#services">Services</a><a class="l" href="start-a-nonprofit.html">Start a nonprofit</a><a class="l" href="research.html">Research</a><a class="l" href="index.html#contact">Contact</a></div>
+    <div class="fine">&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally. Research on this page is the independent work of Ashley Capps.</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.setAttribute('aria-label', 'Open menu');
+  }));
+
+  // Filters
+  const state = { topic: 'all', type: 'all' };
+  document.querySelectorAll('.filters .group').forEach(g => {
+    g.addEventListener('click', e => {
+      const c = e.target.closest('.chip'); if (!c) return;
+      g.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+      state[g.dataset.filter] = c.dataset.value;
+      let shown = 0;
+      document.querySelectorAll('.r').forEach(r => {
+        const ok = (state.topic === 'all' || r.dataset.topic === state.topic) && (state.type === 'all' || r.dataset.type === state.type);
+        r.hidden = !ok; if (ok) shown++;
+      });
+      document.getElementById('empty').style.display = shown ? 'none' : 'block';
+    });
+  });
+
+  // Request links preselect the report
+  document.querySelectorAll('[data-report]').forEach(a => a.addEventListener('click', () => {
+    const sel = document.getElementById('rf-report');
+    [...sel.options].forEach(o => { if (o.text === a.dataset.report) sel.value = o.value; });
+  }));
+
+
+  // Google Forms connection. Fill in the form's formResponse address and each question's entry number.
+  // Until "action" is filled in, the form is hidden and a booking link shows instead.
+  function hookForm(form, cfg, okHtml) {
+    const fallback = document.getElementById(form.id + 'Fallback');
+    if (!cfg.action) { form.style.display = 'none'; fallback.style.display = 'block'; return; }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const b = form.querySelector('button');
+      b.disabled = true; b.textContent = 'Sending...';
+      const data = new FormData(form); const out = new URLSearchParams();
+      for (const [field, entry] of Object.entries(cfg.fields)) { if (entry && data.get(field)) out.append(entry, data.get(field)); }
+      try {
+        await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out });
+        form.innerHTML = okHtml;
+      } catch (err) {
+        b.disabled = false; b.textContent = 'Try again';
+        alert('Something went wrong sending your message. Please try again in a moment.');
+      }
+    });
+  }
+  const REPORT_FORM = {
+    action: '',
+    fields: { name: '', email: '', organization: '', report: '', message: '' }
+  };
+  hookForm(document.getElementById('reportForm'), REPORT_FORM, '<div class="thanks">Thank you. Your request is in.<small>We reply within one business day.</small></div>');
+</script>
+</body>
+</html>
