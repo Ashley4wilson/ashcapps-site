@@ -28,6 +28,19 @@ h1{font-weight:300 !important}
 h1 span,h2 span{font-style:italic}
 .btn{border-radius:999px !important}
 :focus-visible{outline:3px solid #C97C5B;outline-offset:3px}
+
+/* Navy thank-you page with a gentle entrance */
+body{background:#1A2E40 !important;color:#F5F0E8 !important;min-height:100vh;position:relative;overflow-x:hidden}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:14px;background:#C97C5B}
+.lockup{color:#F5F0E8 !important}
+h1{color:#F5F0E8}
+.small{color:rgba(245,240,232,.72) !important}
+a{color:#E9B79F}
+.box{padding-top:96px !important}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.box>*{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.box>*:nth-child(2){animation-delay:.12s}.box>*:nth-child(3){animation-delay:.24s}.box>*:nth-child(4){animation-delay:.36s}.box>*:nth-child(5){animation-delay:.48s}
+@media(prefers-reduced-motion:reduce){.box>*{animation:none}}
 </style>
 </head>
 <body>

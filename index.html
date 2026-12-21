@@ -272,6 +272,13 @@
   .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }
   .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .progress, .hero .spot { display: none; } .rv { opacity: 1; transform: none; } }
+
+  /* Until the contact form is connected: one message, one button */
+  #contact.no-form .contact-grid { grid-template-columns: 1fr; gap: 0; max-width: 760px; }
+  #contact.no-form .when-form { display: none; }
+  #contact .form-fallback { background: none !important; border: 0 !important; padding: 0 !important; }
+  #contact .form-fallback p { font-size: 19px; margin: 18px 0 30px; max-width: 34em; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } .foot nav a { margin-left: 0; }
 </style>
 </head>
 <body>
@@ -554,15 +561,15 @@
   </div>
 </section>
 
-<section class="sec" id="contact" style="border-top:1px solid var(--line)">
+<section class="sec" id="contact" style="border-top:1px solid var(--line)" data-book-zone>
   <div class="wrap contact-grid">
     <div>
       <h2>Tell us what <em>you need.</em></h2>
-      <p>Book a call, or send a note and we will reply within one business day. After the call, you get a written proposal.</p>
-      <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
+      <p class="when-form">Book a call, or send a note and we will reply within one business day. After the call, you get a written proposal.</p>
+      <a class="btn btn-terra when-form" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a>
     </div>
     <div>
-    <div class="form-fallback" id="contactFormFallback" style="display:none"><p style="font-size:18px;margin:0 0 18px">The quickest way to reach us is a short call. Pick a time that works for you.</p><a class="btn btn-navy" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
+    <div class="form-fallback" id="contactFormFallback" style="display:none"><p>The quickest way to reach us is a short call. Pick a time that works for you. After the call, you get a written proposal.</p><a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a call</a></div>
     <form id="contactForm">
       <div class="row2">
         <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
@@ -612,7 +619,8 @@
   const onScroll = () => {
     const y = window.scrollY;
     topbar.classList.toggle('solid', y > 40);
-    fab.classList.toggle('show', y > hero.offsetHeight - 200);
+    const busy = [...document.querySelectorAll('[data-book-zone], footer')].some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+    fab.classList.toggle('show', y > hero.offsetHeight - 200 && !busy);
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -640,7 +648,7 @@
   // Until "action" is filled in, the form is hidden and a booking link shows instead.
   function hookForm(form, cfg, okHtml) {
     const fallback = document.getElementById(form.id + 'Fallback');
-    if (!cfg.action) { form.style.display = 'none'; fallback.style.display = 'block'; return; }
+    if (!cfg.action) { form.style.display = 'none'; fallback.style.display = 'block'; form.closest('section').classList.add('no-form'); return; }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form); const out = new URLSearchParams();
