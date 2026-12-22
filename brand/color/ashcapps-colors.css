@@ -1,0 +1,20 @@
+:root {
+  --ac-navy: #1A2E40;
+  --ac-terracotta: #C97C5B;
+  --ac-terracotta-dark: #B55A3A;
+  --ac-sand: #F5F0E8;
+  --ac-paper: #FBF8F3;
+  --ac-slate: #4A6475;
+  --ac-mist: #C5D0D6;
+  --ac-navy-light: #22394E;
+  --ac-rust: #9A4A2F;
+  --ac-blush: #E9B79F;
+  --ac-ink: #15232F;
+  --ac-chart-1: #B55A3A;
+  --ac-chart-2: #2F78A8;
+  --ac-chart-3: #C99A2E;
+  --ac-chart-4: #2A9169;
+  --ac-chart-5: #8A5FA0;
+  --ac-display: 'Fraunces', Georgia, serif;
+  --ac-text: 'Inter Tight', Helvetica, Arial, sans-serif;
+}

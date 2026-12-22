@@ -1,0 +1,12 @@
+Name,HEX,R,G,B,C,M,Y,K,Use
+Navy,#1A2E40,26,46,64,92,75,52,70,"Main brand color. Dark backgrounds, headlines and logo words on light."
+Terracotta,#C97C5B,201,124,91,18,61,74,3,"The logo mark, the ring and the base band. Large type on navy only."
+Dark Terracotta,#B55A3A,181,90,58,22,79,98,11,"Buttons, links and accents. Small text on white only."
+Sand,#F5F0E8,245,240,232,2,4,7,0,"Main light background. Text on navy."
+Paper,#FBF8F3,251,248,243,1,2,4,0,"Second light background and cards."
+Slate,#4A6475,74,100,117,79,56,42,20,"Captions and secondary text on light."
+Mist,#C5D0D6,197,208,214,22,13,12,0,"Cool background for product covers and tables."
+Navy Light,#22394E,34,57,78,100,79,45,52,"Cards and rings on navy."
+Rust,#9A4A2F,154,74,47,27,83,100,24,"Button hover. Small accent text on Sand and Paper."
+Blush,#E9B79F,233,183,159,7,32,36,0,"Small accent text on navy."
+Ink,#15232F,21,35,47,83,70,60,81,"Body text on light."
