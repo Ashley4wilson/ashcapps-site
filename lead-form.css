@@ -1,0 +1,17 @@
+/* Lead form on the service pages */
+#contact .lead-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+#contact .lead-grid a.sx-btn{margin-top:28px}
+.lead-form{background:#FBF8F3;color:#15232F;border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:16px;font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+.lead-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead-form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.lead-form input,.lead-form textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:#15232F;background:#fff;border:1px solid rgba(26,46,64,.45);border-radius:4px;padding:12px 14px}
+.lead-form textarea{min-height:120px;resize:vertical}
+.lead-form input:focus,.lead-form textarea:focus{outline:2px solid #B55A3A;outline-offset:1px}
+#contact .lead-grid .lead-form button{margin-top:0;align-self:flex-start;box-shadow:none}
+.lead-form button:disabled{opacity:.6;cursor:default}
+#contact .lead-form .lead-status{margin:0;font-size:16px;color:#15232F}
+#contact .lead-form .lead-status:empty{display:none}
+#contact .lead-form .lead-done{margin:0;font:400 26px/1.25 'Fraunces',Georgia,serif;color:#15232F}
+#contact .lead-form .lead-done small{display:block;font:400 16px/1.5 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;margin-top:8px}
+@media(max-width:860px){#contact .lead-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:560px){.lead-form{padding:24px 20px}.lead-form .row2{grid-template-columns:1fr;gap:16px}}
