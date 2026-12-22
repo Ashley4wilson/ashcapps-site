@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AshCapps Media | Nonprofits, Government Contracts and Communications</title>
-<meta name="description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. Over 25 years in nonprofits, $22M+ raised.">
+<meta name="description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. We do the paperwork, research and writing with you.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,21 +80,22 @@
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--terra); }
   .ring { position: absolute; right: -14vw; top: 6%; width: min(64vw, 820px); aspect-ratio: 1; pointer-events: none; }
   .ring circle { fill: none; stroke: rgba(245,240,232,.07); stroke-width: 60; stroke-dasharray: 1700 400; stroke-dashoffset: -60; transform-origin: center; transform: rotate(18deg); }
-  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, .9fr); gap: 56px; align-items: end; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 56px; align-items: end; }
   .kicker { font: 600 13.5px var(--sans); letter-spacing: .2em; color: var(--terra); margin-bottom: 26px; }
   .hero h1 { font-size: clamp(42px, 5.6vw, 84px); font-weight: 300; line-height: 1.02; letter-spacing: -0.02em; }
   .hero h1 em { display: block; font-weight: 300; }
   .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; max-width: 34em; margin-top: 30px; color: rgba(245,240,232,.88); }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-  .proof { display: grid; gap: 0; border-left: 1px solid var(--line-d); padding-left: 32px; margin-bottom: 8px; }
-  .proof div { padding: 20px 0; border-top: 1px solid var(--line-d); }
-  .proof div:first-child { border-top: 0; }
-  .proof b { display: block; font: 300 clamp(40px, 4vw, 58px)/1 var(--serif); letter-spacing: -0.02em; color: var(--sand); }
-  .proof span { font-size: 15px; color: rgba(245,240,232,.72); }
+  .asks { display: grid; border-left: 1px solid var(--line-d); padding-left: 32px; margin-bottom: 8px; }
+  .asks a { display: block; padding: 18px 0; border-top: 1px solid var(--line-d); text-decoration: none; color: inherit; }
+  .asks a:first-child { border-top: 0; }
+  .asks b { display: block; font: 400 21px/1.25 var(--serif); color: var(--sand); }
+  .asks span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: rgba(245,240,232,.78); }
+  .asks a:hover b { text-decoration: underline; text-decoration-color: var(--terra); text-underline-offset: 4px; }
   .hero-foot { position: relative; z-index: 1; margin-top: 80px; padding: 22px 0 36px; border-top: 1px solid var(--line-d); display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; color: rgba(245,240,232,.75); }
   .hero-foot a { color: var(--sand); font-weight: 600; text-decoration-color: var(--terra); text-underline-offset: 4px; }
-  @media (max-width: 960px) { .hero { padding-top: 120px; } .hero-grid { grid-template-columns: 1fr; gap: 36px; } .proof { grid-template-columns: repeat(3, 1fr); border-left: 0; padding-left: 0; border-top: 1px solid var(--line-d); } .proof div { border-top: 0; padding: 18px 12px 0 0; } .proof div + div { border-left: 1px solid var(--line-d); padding-left: 14px; } .ring { width: 110vw; right: -60vw; top: 2%; } }
-  @media (max-width: 560px) { .proof b { font-size: 32px; } .proof span { font-size: 13.5px; } .hero-foot { margin-top: 48px; } }
+  @media (max-width: 960px) { .hero { padding-top: 120px; } .hero-grid { grid-template-columns: 1fr; gap: 36px; } .asks { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-d); } .ring { width: 110vw; right: -60vw; top: 2%; } }
+  @media (max-width: 560px) { .hero-foot { margin-top: 48px; } }
 
   /* Sections */
   .sec { padding: 112px 0; }
@@ -260,13 +261,12 @@
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
   @keyframes draw { from { stroke-dashoffset: 2100; } to { stroke-dashoffset: -60; } }
   .ring.draw circle { animation: draw 2.2s cubic-bezier(.22,1,.36,1) .1s both; }
-  .hero .kicker, .hero h1 > span, .hero h1 em, .hero .lede, .hero .ctas, .hero .proof > div { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+  .hero .kicker, .hero h1 > span, .hero h1 em, .hero .lede, .hero .ctas, .hero .asks > a { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
   .hero h1 > span { display: block; animation-delay: .12s; }
   .hero h1 em { animation-delay: .26s; }
   .hero .lede { animation-delay: .42s; }
   .hero .ctas { animation-delay: .54s; }
-  .hero .proof > div:nth-child(1) { animation-delay: .6s; } .hero .proof > div:nth-child(2) { animation-delay: .72s; } .hero .proof > div:nth-child(3) { animation-delay: .84s; }
-  .proof b { font-variant-numeric: tabular-nums; }
+  .hero .asks > a:nth-child(1) { animation-delay: .6s; } .hero .asks > a:nth-child(2) { animation-delay: .7s; } .hero .asks > a:nth-child(3) { animation-delay: .8s; } .hero .asks > a:nth-child(4) { animation-delay: .9s; }
   .btn { will-change: transform; }
   .btn-terra { box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 24px -10px rgba(201,124,91,.7); }
   @media (hover: hover) and (pointer: fine) {
@@ -291,7 +291,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AshCapps Media | Nonprofits, Government Contracts and Communications">
-<meta property="og:description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. Over 25 years in nonprofits, $22M+ raised.">
+<meta property="og:description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. We do the paperwork, research and writing with you.">
 <meta property="og:url" content="https://ashcapps.co/">
 <meta property="og:image" content="https://ashcapps.co/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -299,7 +299,7 @@
 <meta property="og:image:alt" content="AshCapps Media: nonprofit setup, grants, government contracts and communications. Jupiter, Florida.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AshCapps Media | Nonprofits, Government Contracts and Communications">
-<meta name="twitter:description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. Over 25 years in nonprofits, $22M+ raised.">
+<meta name="twitter:description" content="AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. We do the paperwork, research and writing with you.">
 <meta name="twitter:image" content="https://ashcapps.co/img/og-card.png">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -428,7 +428,7 @@
    "@id": "https://ashcapps.co/#webpage",
    "url": "https://ashcapps.co/",
    "name": "AshCapps Media | Nonprofits, Government Contracts and Communications",
-   "description": "AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. Over 25 years in nonprofits, $22M+ raised.",
+   "description": "AshCapps Media, Jupiter, FL: nonprofit setup, grants, government contract readiness, and communications and PR. We do the paperwork, research and writing with you.",
    "isPartOf": {
     "@id": "https://ashcapps.co/#website"
    },
@@ -572,18 +572,19 @@
   <svg class="ring draw" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="260"/></svg>
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker">ASHCAPPS MEDIA &nbsp;|&nbsp; JUPITER, FL</div>
+      <div class="kicker">ASHCAPPS MEDIA</div>
       <h1><span>Nonprofits, government contracts,</span> <em>and the communications to win both.</em></h1>
-      <p class="lede">Ashley Capps has raised $22M+ for nonprofits and helped grow a foundation's signature benefit from $500,000 to <a href="case-studies.html#gala" style="color:inherit;text-decoration-color:var(--terra);text-underline-offset:4px">$2 million</a>. AshCapps Media handles nonprofit formation, funding, government contract readiness and press.</p>
+      <p class="lede">Start a nonprofit, find grants, get ready for government contracts, or get your story to reporters. We do the paperwork, research and writing with you.</p>
       <div class="ctas">
         <a class="btn btn-terra" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>
         <a class="btn btn-ghost" href="#services">See how we help</a>
       </div>
     </div>
-    <div class="proof">
-      <div><b data-count="22" data-pre="$" data-suf="M+">$22M+</b><span>raised for nonprofits</span></div>
-      <div><b data-count="25" data-pre="Over ">Over 25</b><span>years working in nonprofits</span></div>
-      <div><b data-count="100" data-suf="+">100+</b><span>nonprofits helped</span></div>
+    <div class="asks">
+      <a href="start-a-nonprofit.html"><b>&ldquo;I want to start a nonprofit. What do I file?&rdquo;</b><span>State filing, tax ID, IRS application and bylaws</span></a>
+      <a href="get-funded.html"><b>&ldquo;We need money. Who do we ask?&rdquo;</b><span>Funder research, grant applications and deadlines</span></a>
+      <a href="government-contracts.html"><b>&ldquo;SAM.gov makes no sense to me.&rdquo;</b><span>Registration, ID numbers and your first contract search</span></a>
+      <a href="communications-pr.html"><b>&ldquo;Nobody knows what we do.&rdquo;</b><span>Press releases, reporter pitches and a plan for bad news</span></a>
     </div>
   </div>
   <div class="wrap"><div class="hero-foot"><span>New:</span><a href="government-contracts.html">The 14 steps to get ready for government contracts</a><a href="reporting-guide.html">Why Reporting Matters, a free guide</a></div></div>
@@ -809,7 +810,7 @@
     <h2>Ashley Capps</h2>
     <div class="role">Founder and Principal, AshCapps Media</div>
     <p>Ashley Capps founded AshCapps Media LLC, a small consulting firm for nonprofit formation and grants, government contract readiness, and communications and PR. She also writes independently about public filings, government records and platform policy.</p>
-    <p>She has spent over 25 years inside nonprofits as a fundraiser, interim executive director, database consultant and planner. Her projects include a statewide database for tracking human trafficking cases and published research. She works on every project herself.</p>
+    <p>She has spent over 25 years inside nonprofits as a fundraiser, interim executive director, database consultant and planner. Her projects include a statewide database for tracking human trafficking cases and published research. She leads every project.</p>
     <p><a class="f-more" href="about.html">More about Ashley</a></p>
   </div>
   <div class="f-r">
@@ -947,16 +948,6 @@
       ticking = false;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); frame();
-
-    // Numbers count up once
-    document.querySelectorAll('.proof b[data-count]').forEach((b, i) => {
-      const end = +b.dataset.count, pre = b.dataset.pre || '', suf = b.dataset.suf || '';
-      const t0 = performance.now() + 650 + i * 120, dur = 1400;
-      b.textContent = pre + '0' + suf;
-      const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); const e = 1 - Math.pow(1 - k, 3);
-        b.textContent = pre + Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
 
     // Sections settle in as they come into view, in order within a group
     const groups = ['.bento > *', '.results > *', '.quotes > *', '.products > *', '#research .r-card'];
