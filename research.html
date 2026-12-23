@@ -181,6 +181,31 @@
   .foot a.l { text-decoration: none; margin-left: 20px; }
   .foot a.l:hover { color: #E9B79F; }
   .fine { width: 100%; font-size: 13px; opacity: 0.85; }
+
+.qbox{background:var(--bone);color:var(--ink);border-radius:0 10px 10px 10px;padding:24px 26px;margin-top:44px;max-width:640px;position:relative}
+.qbox::before{content:"One question, start to finish";position:absolute;left:0;bottom:100%;background:var(--terracotta);color:#15232F;font-weight:700;font-size:14px;padding:6px 16px;border-radius:8px 8px 0 0}
+.qbox .q{font:600 22px/1.25 var(--sx-serif);margin:0 0 10px;color:var(--cocoa)}
+.qbox p{font-size:16px;margin:0 0 10px;color:var(--ink)}
+.qbox ul{list-style:none;padding:0;margin:0 0 14px}
+.qbox li{background:#fff;border:1px solid #d9cfbf;padding:8px 12px;margin:0 0 -1px;font-size:15px}
+.qbox a{color:var(--terra);font-weight:700}
+.r .rq,.feature .fq{font-family:var(--sx-serif);font-style:italic;font-size:17px;line-height:1.35;margin:0 0 10px}
+.r .rq{color:var(--cocoa)}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
+.topics div{border-top:3px solid var(--terra);padding-top:18px}
+.topics h3{font-size:19px;font-weight:800;color:var(--cocoa);margin-bottom:8px}
+.topics p{font-size:16px}
+.clips{border-top:1px solid #d9cfbf;margin-top:28px}
+.clip{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 28px;padding:20px 0;border-bottom:1px solid #d9cfbf;align-items:start}
+.clip h3{font-size:18px;font-weight:800;color:var(--cocoa);margin:0 0 4px}.clip p{margin:0;font-size:16px}
+.clip span{color:var(--rust);font-size:15px}.clip a{color:var(--terra);font-weight:700}
+.hire{background:var(--cocoa);color:#fff}.hire h2,.hire h3{color:#fff}.hire p,.hire li{color:#f1ebe2}
+.hire .lead{font-size:19px;max-width:62ch;margin-top:12px}
+.hire-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:32px}
+.hire-grid h3{font-size:19px;font-weight:800;margin-bottom:10px}.hire ul{padding-left:1.2em;margin:0}.hire li{margin:.4em 0;font-size:16.5px}
+.hire .acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:32px}.hire .acts a:not(.btn){color:#fff;font-weight:600}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.hire-grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.topics{grid-template-columns:1fr}.clip{grid-template-columns:1fr}}
 </style>
 <style>
   .r-hero { padding: 80px 0 56px; border-bottom: 1px solid var(--line); }
@@ -554,9 +579,13 @@ body{background:var(--sx-paper)}
   <div class="wrap">
     <div class="eyebrow">Research &middot; Independent work by Ashley Capps</div>
     <h1>What the public record <span>shows.</span></h1>
-    <p class="lede">Ashley Capps reads tax filings, government data and public records, then writes up what she finds in plain language.</p>
-    <p style="margin-top:18px;font-size:16px;color:#E9B79F">In the news: <a href="https://techround.co.uk/news/google-says-lake-america-apple-says-lake-ontario-should-tech-companies-be-dictating-geography/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TechRound quoted Ashley on who controls the public map data taxpayers pay for</a>.</p>
+    <p class="lede">I read tax filings, government data and public records, then write down what they show in plain language. I list my sources so you can check them.</p>
+    <p style="margin-top:18px;font-size:16px;color:#E9B79F">In the news: <a href="https://techround.co.uk/news/google-says-lake-america-apple-says-lake-ontario-should-tech-companies-be-dictating-geography/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TechRound quoted me on who controls the public map data taxpayers pay for</a>.</p>
     <div class="r-facts"><span>Public records only</span><span>Sources listed in every report</span><span>Separate from client work</span></div>
+    <div class="qbox"><p class="q">Why does the swimming lagoon at Dubois Park keep getting bacteria advisories?</p>
+      <p>Six advisories in 2026 alone. Records I checked:</p>
+      <ul><li>Florida Department of Health readings</li><li>Federal permits (EPA)</li><li>River flow data (USGS)</li><li>Florida DEP and water district records</li></ul>
+      <a href="water-quality-dubois-park.html">Read the finished brief</a></div>
   </div>
 </section>
 <section class="r-feat"><div class="wrap">
@@ -564,13 +593,25 @@ body{background:var(--sx-paper)}
       <div class="txt">
         <div class="kicker">Featured &middot; Platforms and media</div>
         <h2>Engagement Farming</h2>
-        <p>Ashley documented two paid testimonial campaigns using only public evidence. HuffPost used her research as a source in its August 2026 story.</p>
+        <p>I documented two paid testimonial campaigns using only public evidence. HuffPost used my research as a source in its August 2026 story.</p>
         <div class="ctas">
           <a class="btn btn-bone" href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read the HuffPost story</a>
           <a class="btn btn-line" style="color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone)" href="#request" data-report="Engagement Farming">Request the full report</a>
         </div>
       </div>
       <div class="side"><b>Used by HuffPost</b><span>August 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="wrap">
+    <h2>What I write about</h2>
+    <div class="topics">
+      <div><h3>Nonprofit money</h3><p>What a charity's tax filings show about its income, spending, salaries and board.</p></div>
+      <div><h3>Opportunities</h3><p>Grants, free programs, open board seats and public comment periods that most people never hear about.</p></div>
+      <div><h3>Platform policy</h3><p>Paid testimonials, engagement farming and who controls public data once tech companies use it.</p></div>
+      <div><h3>Taking part in government</h3><p>The Federal Register, public comments, filing reports and getting a seat on a board.</p></div>
     </div>
   </div>
 </section>
@@ -601,6 +642,7 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="guide">
         <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
         <h3>How to Join a Government Board</h3>
+        <p class="rq">How do you find an open seat on a government board and apply for it?</p>
         <p>How to find open seats on county, city, state and federal boards, check whether you qualify, and apply. Includes a sample statement and a checklist.</p>
         <div class="src">Eight steps, with illustrations</div>
         <div class="foot-r"><span class="status">Free to read</span><a href="join-a-government-board.html">Read the guide</a></div>
@@ -609,6 +651,7 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="guide">
         <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
         <h3>Why Reporting Matters: A Citizen's Guide to Civic Power</h3>
+        <p class="rq">Why does filing a report with the government matter, even when nothing seems to happen?</p>
         <p>Why filing a report creates a record the government counts, why you don't have to be the victim to file, and a directory of every major federal complaint channel with direct links.</p>
         <div class="src">28 federal complaint channels in 13 categories</div>
         <div class="foot-r"><span class="status">Free to read</span><a href="reporting-guide.html">Read the guide</a></div>
@@ -617,13 +660,15 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="paper">
         <div class="meta"><span class="type">Evidence brief</span><span>Government records</span></div>
         <h3>Water quality at Dubois Park, Jupiter, Florida</h3>
-        <p>Why the swimming lagoon at Dubois Park keeps getting bacteria advisories, six in 2026 alone. Ashley checked health department readings, federal permit records and river flow data to see what is and isn't causing the spikes.</p>
+        <p class="rq">Why does the swimming lagoon at Dubois Park keep getting bacteria advisories?</p>
+        <p>Why the swimming lagoon at Dubois Park keeps getting bacteria advisories, six in 2026 alone. I checked health department readings, federal permit records and river flow data to see what is and isn't causing the spikes.</p>
         <div class="src">Sources: Florida Department of Health, EPA, USGS, Florida DEP and SFWMD records</div>
         <div class="foot-r"><span class="status">Free to read</span><a href="water-quality-dubois-park.html">Read the brief</a></div>
       </article>
       <article class="r" data-topic="gov" data-type="paper">
         <div class="meta"><span class="type">White paper</span><span>Government records</span></div>
         <h3>Seasonal worker visas at resort companies</h3>
+        <p class="rq">Which resort and hotel companies hire seasonal workers on H-2B visas, and for what jobs?</p>
         <p>Which resort and hotel companies hire seasonal workers through the H-2B visa program, how many and for what jobs, traced through federal hiring filings.</p>
         <div class="src">Sources: U.S. Department of Labor H-2B disclosure data</div>
         <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Seasonal worker visas at resort companies">Request it</a></div>
@@ -632,6 +677,7 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="guide">
         <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
         <h3>How to read your water quality report</h3>
+        <p class="rq">What does your water utility's yearly report actually say?</p>
         <p>Your water utility has to tell you what is in your tap water every year. This guide walks through the report line by line.</p>
         <div class="src">Sources: EPA drinking water rules, utility reports</div>
         <div class="foot-r"><span class="status">Coming soon</span><a href="#updates">Get updates</a></div>
@@ -640,6 +686,7 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="guide">
         <div class="meta"><span class="type">Guide</span><span>Government records</span></div>
         <h3>The Civic Toolkit: how to read it, check it and take part</h3>
+        <p class="rq">Where do you find the public record on a topic, and how do you read it?</p>
         <p>Short guides to public records anyone can use: nonprofit tax filings, the Federal Register, public meetings and how to serve on an advisory committee.</p>
         <div class="src">Over 200 free public record sources, organized by topic</div>
         <div class="foot-r"><span class="status">Coming soon</span></div>
@@ -648,6 +695,7 @@ body{background:var(--sx-paper)}
       <article class="r" data-topic="gov" data-type="audio">
         <div class="meta"><span class="type">Podcast</span><span>Government records</span></div>
         <h3>Notice and Comment</h3>
+        <p class="rq">How do you weigh in on a federal rule before it takes effect?</p>
         <p>A podcast about the public comment periods where anyone can weigh in on a federal rule before it takes effect, and how to take part.</p>
         <div class="src">Sources: the Federal Register, Regulations.gov</div>
         <div class="foot-r"><span class="status">Coming soon</span><a href="#updates">Get updates</a></div>
@@ -659,13 +707,48 @@ body{background:var(--sx-paper)}
   </div>
 </section>
 
+<section class="section" id="clips">
+  <div class="wrap">
+    <h2>Selected clips</h2>
+    <div class="clips">
+      <div class="clip"><span>August 2026</span><div><h3>HuffPost</h3><p>Used my research as a source for its story on engagement farming.</p></div><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read it</a></div>
+      <div class="clip"><span>September 2026</span><div><h3>TechRound</h3><p>Lake Ontario Or Lake America: Should Tech Companies Be Dictating Geography?</p></div><a href="https://techround.co.uk/news/google-says-lake-america-apple-says-lake-ontario-should-tech-companies-be-dictating-geography/" target="_blank" rel="noopener">Read it</a></div>
+      <div class="clip"><span>May 2024</span><div><h3>The Daily Dot</h3><p>Woman says putting this sticker on your license plate is a &lsquo;signal&rsquo; to police</p></div><a href="https://www.dailydot.com/news/police-support-license-plate-sticker/" target="_blank" rel="noopener">Read it</a></div>
+      <div class="clip"><span>March 2023</span><div><h3>NPR</h3><p>Named for rallying followers to write to members of Congress.</p></div><a href="https://www.npr.org/2023/03/22/1165272140/tiktok-ceo-congress-hearing-lobbyists-influencers-capitol-hill" target="_blank" rel="noopener">Read it</a></div>
+    </div>
+    <p style="margin-top:20px"><a href="press.html" style="color:var(--terra);font-weight:700">See all press</a></p>
+  </div>
+</section>
+
+<section class="section hire" id="hire">
+  <div class="wrap">
+    <h2>Need someone to find out what the record shows?</h2>
+    <p class="lead">Hire me for independent research. I work with businesses, corporations, nonprofits, private family foundations, government agencies, newsrooms, attorneys and individuals.</p>
+    <div class="hire-grid">
+      <div><h3>Questions I can research</h3><ul>
+        <li>Is this nonprofit sound enough to fund, join or partner with?</li>
+        <li>Who owns or runs this company, and what has it filed?</li>
+        <li>What does this proposed federal rule say, and when are comments due?</li>
+        <li>Which employers filed for seasonal worker visas, and at what pay?</li>
+        <li>Which public records exist on this issue, and how do I request the rest?</li></ul></div>
+      <div><h3>What you get</h3><ul>
+        <li>A written report in plain language</li>
+        <li>A source for every finding</li>
+        <li>A clear note on what the records don't show</li>
+        <li>One set price, in writing, before I start</li></ul>
+        <p style="margin-top:16px">You pay for the research, not for a particular answer. I use public records only, and I don't run background checks on private people.</p></div>
+    </div>
+    <div class="acts"><a class="btn btn-terra" href="index.html#contact">Tell me what you need to know</a><a href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+  </div>
+</section>
+
 <section class="section method">
   <div class="wrap">
-    <h2>How Ashley does the research</h2>
+    <h2>How I do the research</h2>
     <div class="method-grid">
       <div><h3>Public records only</h3><p>Every report is built from records anyone can request or download: tax filings, government data and public posts.</p></div>
       <div><h3>Sources you can check</h3><p>Each report lists every record it uses and where to find it, so you can check the work yourself.</p></div>
-      <div><h3>Separate from client work</h3><p>This research is Ashley's own and is kept separate from client projects. Client names never appear in it.</p></div>
+      <div><h3>Separate from client work</h3><p>This research is my own and is kept separate from client projects. Client names never appear in it.</p></div>
     </div>
   </div>
 </section>
@@ -674,9 +757,9 @@ body{background:var(--sx-paper)}
   <div class="wrap sub-grid">
     <div>
       <h2>Get new guides</h2>
-      <p>Want new guides when they come out? Send us a note through the contact form and we'll add you to the list.</p>
+      <p>Want new guides when they come out? Send me a note through the contact form and I'll add you to the list.</p>
     </div>
-    <div><a class="btn btn-cocoa" href="index.html#contact">Send us a note</a></div>
+    <div><a class="btn btn-cocoa" href="index.html#contact">Send me a note</a></div>
   </div>
 </section>
 
@@ -684,10 +767,10 @@ body{background:var(--sx-paper)}
   <div class="wrap contact-grid">
     <div>
       <h2>Request a <span>report.</span></h2>
-      <p class="when-form">Tell us which report you'd like and a little about why. We'll reply by email.</p>
+      <p class="when-form">Tell me which report you'd like and a little about why. I'll reply by email.</p>
       <p>Want your team to learn how to find grants and write them? <a href="training.html" style="color:var(--terra);font-weight:700">See our grant writing classes</a>.</p>
     </div>
-    <div class="form-fallback" id="reportFormFallback" style="display:none"><p style="font-size:18px;margin:0 0 18px">Report requests are handled on a short call for now. Pick a time and tell us which report you want.</p><a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+    <div class="form-fallback" id="reportFormFallback" style="display:none"><p style="font-size:18px;margin:0 0 18px">Report requests are handled on a short call for now. Pick a time and tell me which report you want.</p><a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
     <form id="reportForm">
       <div class="row2">
         <div><label for="rf-name">Name</label><input id="rf-name" name="name" autocomplete="name" required></div>
@@ -773,7 +856,7 @@ body{background:var(--sx-paper)}
     fields: { name: 'entry.565261261', email: 'entry.499727767', organization: 'entry.817613761', need: 'entry.1653100456', message: 'entry.436190529' },
     compose: d => { const use = d.get('message'); d.set('need', 'Something else'); d.set('message', 'Report request: ' + d.get('report') + (use ? '\nWhat it is for: ' + use : '')); return d; }
   };
-  hookForm(document.getElementById('reportForm'), REPORT_FORM, '<div class="thanks">Thank you. Your request is in.<small>We reply within one business day.</small></div>');
+  hookForm(document.getElementById('reportForm'), REPORT_FORM, '<div class="thanks">Thank you. Your request is in.<small>I reply within one business day.</small></div>');
 </script>
 <script>
 (() => {
