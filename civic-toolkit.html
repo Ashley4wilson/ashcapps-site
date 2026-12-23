@@ -364,7 +364,7 @@ main h2 span{color:var(--sx-ink);font-style:italic}
 .sx-menu a:hover,.sx-menu a[aria-current]{color:#E9B79F}
 .sx-top.solid .sx-menu a[aria-current],.sx-top.solid .sx-menu a:hover{color:#9A4A2F}
 
-@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);gap:56px}.side{position:static;max-height:none}.side ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.side a{min-height:48px;border-bottom:1px solid var(--line);border-radius:0}.abt .sx-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);gap:56px}.side{position:static;max-height:none}.hit .side{display:none}.side ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.side a{min-height:48px;border-bottom:1px solid var(--line);border-radius:0}.abt .sx-wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
   .k-hero{padding-top:108px !important;padding-bottom:58px !important}
   .k-hero .sx-wrap{grid-template-columns:minmax(0,1fr);gap:40px}.k-art{justify-self:center;max-width:300px}
@@ -640,7 +640,7 @@ main h2 span{color:var(--sx-ink);font-style:italic}
 (() => {
   const q = document.getElementById('q'), tp = document.getElementById('tp'), fl = document.getElementById('fl'), n = document.getElementById('n'), none = document.getElementById('none');
   const secs = [...document.querySelectorAll('.t')].map(el => ({ el, name: el.querySelector('h2').textContent, items: [...el.querySelectorAll('.s')].map(s => ({ s, text: (s.textContent + ' ' + s.dataset.k).toLowerCase() })) }));
-  const links = [...document.querySelectorAll('.side a')];
+  const links = [...document.querySelectorAll('.side a')], cols = document.querySelector('.cols');
   function apply() {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let total = 0;
     secs.forEach(({ el, items }) => {
@@ -649,13 +649,15 @@ main h2 span{color:var(--sx-ink);font-style:italic}
       el.hidden = !c; total += c;
       const m = el.querySelector('.tn'); m.firstChild.textContent = c; m.lastChild.textContent = c === 1 ? 'source' : 'sources';
     });
-    n.textContent = total + (total === 1 ? ' source' : ' sources'); none.hidden = total > 0;
+    n.textContent = total + (total === 1 ? ' source' : ' sources'); none.hidden = total > 0; cols.classList.toggle('hit', !!(words.length || tp.value || fl.checked));
   }
   function clear() { q.value = ''; tp.value = ''; fl.checked = false; apply(); }
   let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 150); });
   tp.addEventListener('change', apply); fl.addEventListener('change', apply);
   document.querySelectorAll('.k-try button').forEach(b => b.addEventListener('click', () => { clear(); q.value = b.textContent; apply(); }));
   document.getElementById('clr').addEventListener('click', () => { clear(); q.focus(); });
+  // Opened from the search box on the Research page
+  const asked = new URLSearchParams(location.search).get('q'); if (asked) { q.value = asked; apply(); }
   // A topic link always shows that topic, even after a search
   links.forEach(a => a.addEventListener('click', clear));
   // Mark the topic being read
