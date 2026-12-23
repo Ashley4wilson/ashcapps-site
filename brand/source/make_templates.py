@@ -146,7 +146,7 @@ def services():
     add(P,'Section',{0:'Results',1:'Three projects. Client names stay private.'})
     add(P,'Big number',{0:'$2M',1:'a year from a foundation\'s signature benefit, up from $500,000 over five years'},None)
     add(P,'Big number',{0:'$280K+',1:'raised at one sold-out Palm Beach benefit'},None)
-    add(P,'Big number',{0:'$20,000',1:'first foundation grant for an all-volunteer food pantry, to buy fresh food'},None)
+    add(P,'Big number',{0:'$20,000',1:'foundation grant for an all-volunteer food pantry, to buy fresh food'},None)
     add(P,'Text and picture',{0:'Start a *nonprofit*',1:['State filing, a tax ID number and the IRS application, plus bylaws and a board packet.','One set price: half when you sign, half when the IRS receives the application. Government fees are separate. Only the IRS decides on approval.'],13:IT['board-packet']},TD)
     add(P,'Text and picture',{0:'Get *funded*',1:['In about three weeks: a funding review, the first grant application, a ranked list of foundations and online giving set up.','After that, one piece of work a month. Only the funder decides, so no one can promise a yes.'],13:IT['grant-tracker']},TD)
     add(P,'Text and picture',{0:'Government *contracts*',1:['14 steps in four phases, from the first federal ID number to the first contract search.','Each person on your team gets their own role in SAM.gov and enters their own information.'],13:IT['step-by-step']},TD)
