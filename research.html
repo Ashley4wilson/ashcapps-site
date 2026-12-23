@@ -676,6 +676,27 @@ main .hire-grid h3,main .buy .opt h3{font-size:25px}
  ]
 }
 </script>
+<style>/* Footer with link columns */
+.af-foot{background:#1A2E40;color:#F5F0E8;padding:64px 0 28px;font:15px/1.5 'Inter Tight',Arial,sans-serif}
+.af-foot .af-in{max-width:1180px;margin:0 auto;padding:0 28px}
+.af-foot .af-top{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:40px 32px}
+.af-foot .af-brand p{margin:18px 0 22px;max-width:30ch;color:rgba(245,240,232,.78)}
+.af-foot .af-lockup{display:inline-flex;align-items:center;gap:12px;color:#F5F0E8;text-decoration:none}
+.af-foot .af-lockup svg{width:38px;height:40px;fill:#C97C5B}
+.af-foot .af-lockup b{display:block;font-weight:700;letter-spacing:.14em;font-size:17px;line-height:1}
+.af-foot .af-lockup small{display:block;letter-spacing:.42em;font-size:10.5px;margin-top:5px}
+.af-foot .af-btn{display:inline-block;background:#B55A3A;color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none}
+.af-foot .af-btn:hover{background:#9A4A2F}
+.af-foot h2{font:700 16px/1.3 'Inter Tight',Arial,sans-serif;color:#fff;margin:4px 0 18px;letter-spacing:0}
+.af-foot ul{list-style:none;margin:0;padding:0}
+.af-foot li{margin:0 0 14px}
+.af-foot li a{color:rgba(245,240,232,.85);text-decoration:none}
+.af-foot li a:hover,.af-foot li a:focus-visible{color:#E9B79F;text-decoration:underline;text-underline-offset:3px}
+.af-foot .af-fine{margin-top:44px;padding-top:22px;border-top:1px solid rgba(245,240,232,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:rgba(245,240,232,.7)}
+.af-foot .af-fine a{color:rgba(245,240,232,.7)}
+@media(max-width:980px){.af-foot .af-top{grid-template-columns:repeat(2,1fr)}.af-foot .af-brand{grid-column:1/-1}}
+@media(max-width:480px){.af-foot{padding-top:48px}.af-foot .af-top{gap:32px 20px}}
+</style>
 </head>
 <body data-reveal=".r|.method-grid > div|.feature|.topics > div" data-lift=".r">
 
@@ -898,11 +919,12 @@ main .hire-grid h3,main .buy .opt h3{font-size:25px}
 
 </main>
 
-<div class="sx-foot" role="contentinfo"><div class="sx-wrap">
-<a class="sx-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b><small>MEDIA</small></span></a>
-<div class="links" role="navigation" aria-label="Footer"><a href="index.html#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="get-funded.html">Grants</a><a href="communications-pr.html">Communications and PR</a><a href="training.html">Grant writing classes</a><a href="case-studies.html">Case studies</a><a href="research.html">Research</a><a href="shop.html">Guides and templates</a><a href="about.html">About</a><a href="press.html">Press</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div>
-<div class="fine">&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally &middot; Research on this page is the independent work of Ashley Capps</div>
-</div></div>
+<footer class="af-foot"><div class="af-in">
+<div class="af-top"><div class="af-brand"><a class="af-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b><small>MEDIA</small></span></a>
+<p>Boutique consulting firm for nonprofits, government contracts and communications.</p><a class="af-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+<div><h2>Services</h2><ul><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="get-funded.html">Grants</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="communications-pr.html">Communications and PR</a></li><li><a href="training.html">Grant writing classes</a></li><li><a href="research.html">Research</a></li></ul></div><div><h2>Free guides</h2><ul><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html">Why Reporting Matters</a></li><li><a href="civic-toolkit.html">Civic toolkit</a></li><li><a href="water-quality-dubois-park.html">Water quality at Dubois Park</a></li></ul></div><div><h2>Shop</h2><ul><li><a href="shop.html">Guides and templates</a></li><li><a href="grant-writing-course.html">Grant writing course</a></li></ul></div><div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="press.html">Press</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></div>
+<div class="af-fine"><span>&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</span><a href="privacy.html">Privacy</a></div>
+</div></footer>
 <a class="sx-btn navy sx-fab" id="sxFab" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>
 
 <script>
@@ -934,7 +956,7 @@ main .hire-grid h3,main .buy .opt h3{font-size:25px}
   const bar = document.getElementById('sxProgress'), ring = document.querySelector('.sx-ring');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   // Hide the floating button wherever a booking button is already on screen
-  const zones = [...document.querySelectorAll('[data-book-zone], .sx-foot')]; let inZone = false;
+  const zones = [...document.querySelectorAll('[data-book-zone], .sx-foot, .af-foot')]; let inZone = false;
   if (zones.length) { const zo = new IntersectionObserver(es => { inZone = zones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); frame(); }); zones.forEach(z => zo.observe(z)); }
   let ticking = false;
   function frame() {
