@@ -991,7 +991,7 @@ body{background:var(--sx-paper)}
   toc.querySelector('summary').addEventListener('click', e => { if (!small.matches) e.preventDefault(); });
   links.forEach(a => a.addEventListener('click', () => { if (small.matches) toc.open = false; }));
   let wait = false;
-  const mark = () => { wait = false; let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) k = i; }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) k = heads.length - 1; links.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
+  const mark = () => { wait = false; let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 230) k = i; }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) k = heads.length - 1; links.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
   addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true }); mark();
 })();
 </script>
