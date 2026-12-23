@@ -304,6 +304,7 @@
 .f-more{color:#9A4A2F}
 .press-groups h5{color:#9A4A2F}
 .press-more a{color:#9A4A2F}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 <link rel="stylesheet" href="products.css">
 <link rel="canonical" href="https://ashcapps.co/">
@@ -887,6 +888,7 @@
         </select>
       </div>
       <div><label for="cf-message">About your project</label><textarea id="cf-message" name="message" required placeholder="Tell us a little about what you're working on."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-navy" type="submit">Send message</button>
     </form>
     </div>
@@ -945,11 +947,23 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form); const out = new URLSearchParams();
+      // Spam check: bots fill the hidden field, send within seconds, or send random letters and bare numbers.
+      // Spam gets the same thank-you, but nothing is sent.
+      if (looksLikeSpam(data)) { form.innerHTML = okHtml; return; }
       for (const [field, entry] of Object.entries(cfg.fields)) { if (entry && data.get(field)) out.append(entry, data.get(field)); }
       // Show the thank-you right away; the message sends in the background
       fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out }).catch(() => {});
       form.innerHTML = okHtml;
     });
+  }
+  const loadedAt = Date.now();
+  function looksLikeSpam(data) {
+    const v = k => String(data.get(k) || '').trim();
+    if (v('website')) return true;
+    if (Date.now() - loadedAt < 4000) return true;
+    if (!/[a-z]{2}/i.test(v('message'))) return true;
+    const jumble = s => /^[A-Za-z]{12,}$/.test(s) && (s.slice(1).match(/[A-Z]/g) || []).length >= 3;
+    return jumble(v('name')) || jumble(v('organization').replace(/\s*(LLC|Inc\.?)$/i, ''));
   }
   const CONTACT_FORM = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLScQkx5gJIOJENOWJBxOelIBAI-RqY-AOWsKB_1UanYLN8VmpQ/formResponse',
