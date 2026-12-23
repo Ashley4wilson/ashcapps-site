@@ -125,7 +125,7 @@ let file;
 async function open(code) {
   $('msg').textContent = 'Opening your course. This takes a few seconds.';
   try {
-    if (!file) { const r = await fetch('lessons.bin?v=dbdb6790de'); if (!r.ok) throw 0; file = await r.arrayBuffer(); }
+    if (!file) { const r = await fetch('lessons.bin?v=a81a6a7c71'); if (!r.ok) throw 0; file = await r.arrayBuffer(); }
   } catch { return ask('The course did not load. Check your internet connection and try again.'); }
   let html;
   try {
