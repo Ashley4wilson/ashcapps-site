@@ -206,6 +206,12 @@
 .hire .acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:32px}.hire .acts a:not(.btn){color:#fff;font-weight:600}
 @media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.hire-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:640px){.topics{grid-template-columns:1fr}.clip{grid-template-columns:1fr}}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.buy .opt{background:#22394E;border:1px solid rgba(245,240,232,.18);border-radius:8px;padding:28px;display:flex;flex-direction:column}
+.buy .opt h3{font-size:20px;margin:0}.hire .buy .opt p.price{font:600 52px/1.1 var(--sx-serif) !important;color:#fff;margin:10px 0 12px}
+.buy .opt p{font-size:16px;margin-bottom:22px}.buy .opt .btn{margin-top:auto;align-self:flex-start}
+.hire .fine-print{font-size:15.5px;margin-top:20px;max-width:70ch}.hire .acts span{color:#f1ebe2}
+@media(max-width:760px){.buy{grid-template-columns:1fr}}
 </style>
 <style>
   .r-hero { padding: 80px 0 56px; border-bottom: 1px solid var(--line); }
@@ -382,9 +388,6 @@ body{background:var(--sx-paper)}
 .r-feat{padding:56px 0 0}.r-feat .feature{margin-top:0 !important}
 .sx-hero .eyebrow{font-weight:600}
 
-#request.no-form .contact-grid{grid-template-columns:1fr !important;max-width:760px}
-#request.no-form .when-form{display:none}
-#request .form-fallback p{font-size:19px !important;max-width:34em}
 </style>
 <link rel="canonical" href="https://ashcapps.co/research.html">
 <meta property="og:site_name" content="AshCapps Media">
@@ -579,7 +582,7 @@ body{background:var(--sx-paper)}
   <div class="wrap">
     <div class="eyebrow">Research &middot; Independent work by Ashley Capps</div>
     <h1>What the public record <span>shows.</span></h1>
-    <p class="lede">I read tax filings, government data and public records, then write down what they show in plain language. I list my sources so you can check them.</p>
+    <p class="lede">I read tax filings, government data and public records, then write down what they show in plain language. I list my sources so you can check them. I also teach people how to read the public record themselves, in <a href="training.html" style="color:inherit;text-decoration:underline">grant writing classes</a> and a <a href="grant-writing-course.html" style="color:inherit;text-decoration:underline">self-paced course</a>.</p>
     <p style="margin-top:18px;font-size:16px;color:#E9B79F">In the news: <a href="https://techround.co.uk/news/google-says-lake-america-apple-says-lake-ontario-should-tech-companies-be-dictating-geography/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TechRound quoted me on who controls the public map data taxpayers pay for</a>.</p>
     <div class="r-facts"><span>Public records only</span><span>Sources listed in every report</span><span>Separate from client work</span></div>
     <div class="qbox"><p class="q">Why does the swimming lagoon at Dubois Park keep getting bacteria advisories?</p>
@@ -596,7 +599,7 @@ body{background:var(--sx-paper)}
         <p>I documented two paid testimonial campaigns using only public evidence. HuffPost used my research as a source in its August 2026 story.</p>
         <div class="ctas">
           <a class="btn btn-bone" href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read the HuffPost story</a>
-          <a class="btn btn-line" style="color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone)" href="#request" data-report="Engagement Farming">Request the full report</a>
+          <a class="btn btn-line" style="color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone)" href="index.html#contact">Ask about the full report</a>
         </div>
       </div>
       <div class="side"><b>Used by HuffPost</b><span>August 2026</span></div>
@@ -671,7 +674,7 @@ body{background:var(--sx-paper)}
         <p class="rq">Which resort and hotel companies hire seasonal workers on H-2B visas, and for what jobs?</p>
         <p>Which resort and hotel companies hire seasonal workers through the H-2B visa program, how many and for what jobs, traced through federal hiring filings.</p>
         <div class="src">Sources: U.S. Department of Labor H-2B disclosure data</div>
-        <div class="foot-r"><span class="status">Full report on request</span><a href="#request" data-report="Seasonal worker visas at resort companies">Request it</a></div>
+        <div class="foot-r"><span class="status">Full report on request</span><a href="index.html#contact">Ask about it</a></div>
       </article>
 
       <article class="r" data-topic="gov" data-type="guide">
@@ -720,7 +723,7 @@ body{background:var(--sx-paper)}
   </div>
 </section>
 
-<section class="section hire" id="hire">
+<section class="section hire" id="hire" data-book-zone>
   <div class="wrap">
     <h2>Need someone to find out what the record shows?</h2>
     <p class="lead">Hire me for independent research. I work with businesses, corporations, nonprofits, private family foundations, government agencies, newsrooms, attorneys and individuals.</p>
@@ -735,10 +738,15 @@ body{background:var(--sx-paper)}
         <li>A written report in plain language</li>
         <li>A source for every finding</li>
         <li>A clear note on what the records don't show</li>
-        <li>One set price, in writing, before I start</li></ul>
+        <li>A set price, paid up front</li></ul>
         <p style="margin-top:16px">You pay for the research, not for a particular answer. I use public records only, and I don't run background checks on private people.</p></div>
     </div>
-    <div class="acts"><a class="btn btn-terra" href="index.html#contact">Tell me what you need to know</a><a href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+    <div class="buy" id="buy">
+      <div class="opt"><h3>Quick answer</h3><p class="price">$295</p><p>One question, a short written answer (about 2 pages) with every source, within 5 business days.</p><a class="btn btn-terra" href="https://buy.stripe.com/7sY28r8TQ5u75z0dPw4AU0D" target="_blank" rel="noopener">Buy a quick answer</a></div>
+      <div class="opt"><h3>Full research report</h3><p class="price">$750</p><p>One question, a full written report with every source and a note on what the records don't show, plus a 30-minute call to go over it, within 10 business days.</p><a class="btn btn-terra" href="https://buy.stripe.com/9B6eVd1rog8L2mObHo4AU0E" target="_blank" rel="noopener">Buy a full report</a></div>
+    </div>
+    <p class="fine-print">You type your question at checkout, and I confirm it by email within one business day. If your question isn't something public records can answer, I'll tell you before I start and refund you in full.</p>
+    <div class="acts"><span>Bigger than one question?</span><a href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call for a custom quote</a></div>
   </div>
 </section>
 
@@ -763,34 +771,6 @@ body{background:var(--sx-paper)}
   </div>
 </section>
 
-<section class="section contact" id="request" data-book-zone>
-  <div class="wrap contact-grid">
-    <div>
-      <h2>Request a <span>report.</span></h2>
-      <p class="when-form">Tell me which report you'd like and a little about why. I'll reply by email.</p>
-      <p>Want your team to learn how to find grants and write them? <a href="training.html" style="color:var(--terra);font-weight:700">See our grant writing classes</a>.</p>
-    </div>
-    <div class="form-fallback" id="reportFormFallback" style="display:none"><p style="font-size:18px;margin:0 0 18px">Report requests are handled on a short call for now. Pick a time and tell me which report you want.</p><a class="btn btn-cocoa" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
-    <form id="reportForm">
-      <div class="row2">
-        <div><label for="rf-name">Name</label><input id="rf-name" name="name" autocomplete="name" required></div>
-        <div><label for="rf-email">Email</label><input id="rf-email" type="email" name="email" autocomplete="email" required></div>
-      </div>
-      <div><label for="rf-org">Organization or outlet (optional)</label><input id="rf-org" name="organization" autocomplete="organization"></div>
-      <div>
-        <label for="rf-report">Which report?</label>
-        <select id="rf-report" name="report" required>
-          <option value="" disabled selected>Select one</option>
-          <option>Engagement Farming</option>
-          <option>Seasonal worker visas at resort companies</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div><label for="rf-why">What will you use it for? (optional)</label><textarea id="rf-why" name="message" placeholder="A story, a grant decision, a class, your own reading."></textarea></div>
-      <button class="btn btn-cocoa" type="submit">Request the report</button>
-    </form>
-  </div>
-</section>
 
 </main>
 
@@ -823,40 +803,6 @@ body{background:var(--sx-paper)}
   });
   let t; document.getElementById('q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; apply(); }, 180); });
 
-  // Request links preselect the report
-  document.querySelectorAll('[data-report]').forEach(a => a.addEventListener('click', () => {
-    const sel = document.getElementById('rf-report');
-    [...sel.options].forEach(o => { if (o.text === a.dataset.report) sel.value = o.value; });
-  }));
-
-
-  // Google Forms connection. Fill in the form's formResponse address and each question's entry number.
-  // Until "action" is filled in, the form is hidden and a booking link shows instead.
-  function hookForm(form, cfg, okHtml) {
-    const fallback = document.getElementById(form.id + 'Fallback');
-    if (!cfg.action) { form.style.display = 'none'; fallback.style.display = 'block'; form.closest('section').classList.add('no-form'); return; }
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const b = form.querySelector('button');
-      b.disabled = true; b.textContent = 'Sending...';
-      let data = new FormData(form); if (cfg.compose) data = cfg.compose(data); const out = new URLSearchParams();
-      for (const [field, entry] of Object.entries(cfg.fields)) { if (entry && data.get(field)) out.append(entry, data.get(field)); }
-      try {
-        await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: out });
-        form.innerHTML = okHtml;
-      } catch (err) {
-        b.disabled = false; b.textContent = 'Try again';
-        alert('Something went wrong sending your message. Please try again in a moment.');
-      }
-    });
-  }
-  // Report requests go to the same Google Form as the homepage contact form
-  const REPORT_FORM = {
-    action: 'https://docs.google.com/forms/d/e/1FAIpQLScQkx5gJIOJENOWJBxOelIBAI-RqY-AOWsKB_1UanYLN8VmpQ/formResponse',
-    fields: { name: 'entry.565261261', email: 'entry.499727767', organization: 'entry.817613761', need: 'entry.1653100456', message: 'entry.436190529' },
-    compose: d => { const use = d.get('message'); d.set('need', 'Something else'); d.set('message', 'Report request: ' + d.get('report') + (use ? '\nWhat it is for: ' + use : '')); return d; }
-  };
-  hookForm(document.getElementById('reportForm'), REPORT_FORM, '<div class="thanks">Thank you. Your request is in.<small>I reply within one business day.</small></div>');
 </script>
 <script>
 (() => {
