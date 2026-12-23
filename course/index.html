@@ -43,4 +43,5 @@ $('f').addEventListener('submit', e => { e.preventDefault(); const c = tidy($('c
 const h = tidy(location.hash), code = h.length >= 24 ? h : store.get();
 if (code) $('code').value = code, open(code); else ask('Paste the access code from your confirmation page.');
 }
-</script></body></html>
+</script><script src="../fi.js" defer></script>
+</body></html>

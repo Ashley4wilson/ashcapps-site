@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1A2E40;--sand:#F5F0E8;--paper:#FBF8F3;--terra:#C97C5B;--ink2:#B55A3A;--slate:#4A6475;--ink:#15232F;--line:rgba(26,46,64,.14)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -175,7 +175,7 @@ body{background:var(--sx-paper)}
 .asin span:first-child{padding-left:0}.asin span:last-child{border:0}
 .clips{list-style:none}
 .clips li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
-.clips .o{font-weight:600}
+.clips .o{font-weight:500}
 .clips a{color:var(--ink2);font-weight:500;text-underline-offset:3px}
 .clips small{color:var(--slate);font-size:14px}
 .grp+.grp{margin-top:44px}
@@ -194,6 +194,7 @@ body{background:var(--sx-paper)}
 /* Small text colors, brand book page 15: Rust on light, Blush on Navy */
 .clips a{color:#9A4A2F}
 .release .r{color:#9A4A2F}
+.release h2 .r,.release h3 .r,.release b .r{font-weight:inherit}
 .card a.more{color:#9A4A2F}
 </style>
 <link rel="canonical" href="https://ashcapps.co/press.html">
@@ -460,5 +461,6 @@ body{background:var(--sx-paper)}
   });
 })();
 </script>
+<script src="fi.js" defer></script>
 </body>
 </html>
