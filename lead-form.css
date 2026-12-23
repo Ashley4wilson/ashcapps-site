@@ -11,7 +11,7 @@
 .lead-form button:disabled{opacity:.6;cursor:default}
 #contact .lead-form .lead-status{margin:0;font-size:16px;color:#15232F}
 #contact .lead-form .lead-status:empty{display:none}
-#contact .lead-form .lead-done{margin:0;font:400 26px/1.25 'Fraunces',Georgia,serif;color:#15232F}
+#contact .lead-form .lead-done{margin:0;font:400 26px/1.25 'Newsreader',Georgia,serif;color:#15232F}
 #contact .lead-form .lead-done small{display:block;font:400 16px/1.5 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;margin-top:8px}
 @media(max-width:860px){#contact .lead-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media(max-width:560px){.lead-form{padding:24px 20px}.lead-form .row2{grid-template-columns:1fr;gap:16px}}
