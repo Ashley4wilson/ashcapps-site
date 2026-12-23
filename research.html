@@ -697,6 +697,20 @@ main .hire-grid h3,main .buy .opt h3{font-size:25px}
 @media(max-width:980px){.af-foot .af-top{grid-template-columns:repeat(2,1fr)}.af-foot .af-brand{grid-column:1/-1}}
 @media(max-width:480px){.af-foot{padding-top:48px}.af-foot .af-top{gap:32px 20px}}
 </style>
+<style>/* Newsletter signup */
+.nl{background:#F5F0E8;padding:72px 0;border-top:1px solid rgba(26,46,64,.12)}
+.nl-in{width:min(1136px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}
+.nl h2{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:#1A2E40;margin:0}
+.nl p{font:17px/1.6 'Inter Tight',sans-serif;color:#2c3c4a;margin:12px 0 0;max-width:30em}
+.nl .nl-form{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0}
+.nl .nl-form input{flex:1 1 220px;height:auto;min-height:0;width:auto;margin:0;line-height:1.2;font:16px 'Inter Tight',sans-serif;padding:14px 16px;border:1px solid rgba(26,46,64,.3);border-radius:999px;background:#fff;color:#15232F}
+.nl .nl-form button{flex:0 0 auto;width:auto;margin:0;font:600 16px/1 'Inter Tight',sans-serif;padding:15px 26px;border:0;border-radius:999px;background:#1A2E40;color:#F5F0E8;cursor:pointer}
+.nl .nl-form button:hover{background:#9A4A2F}
+.nl .nl-fine{font-size:14px;color:#4A6475;margin-top:10px}
+.nl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.nl{padding:56px 0}.nl-in{grid-template-columns:1fr}}
+@media print{.nl{display:none}}
+</style>
 </head>
 <body data-reveal=".r|.method-grid > div|.feature|.topics > div" data-lift=".r">
 
@@ -917,12 +931,17 @@ main .hire-grid h3,main .buy .opt h3{font-size:25px}
 </section>
 
 
+<section class="nl" id="newsletter" aria-labelledby="nl-h"><div class="nl-in">
+<div><h2 id="nl-h">Get the free newsletter</h2><p>Plain-language guides to grants, nonprofit paperwork and public records, every other week. Written by Ashley Capps on Substack.</p></div>
+<div><form class="nl-form" action="https://ashcapps.substack.com/subscribe" method="get" target="_blank" rel="noopener"><label class="vh" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required><button type="submit">Subscribe</button></form>
+<p class="nl-fine">Free to join. Paid posts are optional. You finish signing up on Substack.</p></div>
+</div></section>
 </main>
 
 <footer class="af-foot"><div class="af-in">
 <div class="af-top"><div class="af-brand"><a class="af-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b><small>MEDIA</small></span></a>
 <p>Boutique consulting firm for nonprofits, government contracts and communications.</p><a class="af-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
-<div><h2>Services</h2><ul><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="get-funded.html">Grants</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="communications-pr.html">Communications and PR</a></li><li><a href="training.html">Grant writing classes</a></li><li><a href="research.html">Research</a></li></ul></div><div><h2>Free guides</h2><ul><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html">Why Reporting Matters</a></li><li><a href="civic-toolkit.html">Civic toolkit</a></li><li><a href="water-quality-dubois-park.html">Water quality at Dubois Park</a></li><li><a href="grant-ready.html">Grant readiness check</a></li></ul></div><div><h2>Shop</h2><ul><li><a href="shop.html">Guides and templates</a></li><li><a href="grant-writing-course.html">Grant writing course</a></li><li><a href="fundraising-course.html">Fundraising and PR course</a></li></ul></div><div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="press.html">Press</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></div>
+<div><h2>Services</h2><ul><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="get-funded.html">Grants</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="communications-pr.html">Communications and PR</a></li><li><a href="training.html">Grant writing classes</a></li><li><a href="research.html">Research</a></li></ul></div><div><h2>Free guides</h2><ul><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html">Why Reporting Matters</a></li><li><a href="civic-toolkit.html">Civic toolkit</a></li><li><a href="water-quality-dubois-park.html">Water quality at Dubois Park</a></li><li><a href="grant-ready.html">Grant readiness check</a></li></ul></div><div><h2>Shop</h2><ul><li><a href="shop.html">Guides and templates</a></li><li><a href="grant-writing-course.html">Grant writing course</a></li><li><a href="fundraising-course.html">Fundraising and PR course</a></li></ul></div><div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="press.html">Press</a></li><li><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></div>
 <div class="af-fine"><span>&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</span><a href="privacy.html">Privacy</a></div>
 </div></footer>
 <a class="sx-btn navy sx-fab" id="sxFab" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>
