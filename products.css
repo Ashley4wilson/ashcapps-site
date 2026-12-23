@@ -2,17 +2,17 @@
 .gx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
 .gx-head h2{margin:0}
 .gx-head p{font-size:18px;color:#4A6475;max-width:32em;margin:0}
-.gx-head p a{color:#B55A3A;font-weight:600}
+.gx-head p a{color:#9A4A2F;font-weight:600}
 .gx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .gx-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .gx-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,46,64,.14);border-radius:8px;overflow:hidden;color:#15232F;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
 .gx-card:focus-visible{outline:3px solid #C97C5B;outline-offset:3px}
 .gx-card img{display:block;width:100%;height:auto}
 .gx-body{display:flex;flex-direction:column;flex:1;padding:24px 28px}
-.gx-tag{font-size:13.5px;font-weight:700;color:#B55A3A;margin-bottom:10px}
+.gx-tag{font-size:13.5px;font-weight:700;color:#9A4A2F;margin-bottom:10px}
 .gx-card h3{font:400 23px/1.15 'Fraunces',Georgia,serif;letter-spacing:-.01em;color:#15232F;margin:0 0 10px}
 .gx-card p{font-size:16px;line-height:1.6;color:#2c3c4a;margin:0}
-.gx-go{margin-top:auto;padding-top:18px;font-weight:700;font-size:15.5px;color:#B55A3A}
+.gx-go{margin-top:auto;padding-top:18px;font-weight:700;font-size:15.5px;color:#9A4A2F}
 .gx-go span{border-bottom:2px solid currentColor}
 .gx-grid.four .gx-body{padding:18px 20px 20px}
 .gx-grid.four h3{font-size:20px}

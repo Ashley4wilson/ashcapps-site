@@ -14,8 +14,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Inter,sans-serif;margin:0;letter-spacing:-.025em;text-wrap:balance;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Inter Tight',sans-serif;margin:0;letter-spacing:-.025em;text-wrap:balance;color:var(--ink)}
 h1{font-size:clamp(40px,6vw,66px);line-height:1.03;font-weight:800}
 h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;font-weight:800;margin-bottom:12px}
 h3{font-size:19px;line-height:1.3;font-weight:700;margin-bottom:6px}
@@ -32,7 +32,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .lockup small{display:block;font-size:10px;font-weight:600;letter-spacing:.42em;margin-top:4px}
 nav a.l{text-decoration:none;font-size:15px;font-weight:500;color:var(--soft)}
 nav a.l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:2px;background:var(--tc);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border:0;transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:2px;background:var(--tc);color:#fff;font:600 16px 'Inter Tight',sans-serif;text-decoration:none;border:0;transition:background .15s}
 .btn:hover{background:var(--tcd)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tc);outline-offset:3px}
 .link{font-weight:600;text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
@@ -46,11 +46,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:2px solid var(--ink)}
 .facts div{padding:18px 16px 0 0}
 .facts div+div{padding-left:18px;border-left:1px solid var(--line)}
-.facts b{display:block;font:800 clamp(24px,2.6vw,30px) Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.facts b{display:block;font:800 clamp(24px,2.6vw,30px) 'Inter Tight',sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .facts span{font-size:14px;color:var(--soft)}
 .track{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px;box-shadow:0 24px 48px -28px rgba(26,46,64,.35)}
 .track .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
-.track .top b{font:700 17px Inter,sans-serif}
+.track .top b{font:700 17px 'Inter Tight',sans-serif}
 .track .top span{font-size:13px;color:var(--soft);white-space:nowrap}
 .bar{height:6px;border-radius:6px;background:var(--tint);margin:12px 0 18px;overflow:hidden}
 .bar i{display:block;height:100%;width:80%;background:var(--tc);border-radius:6px}
@@ -74,17 +74,17 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .packet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .packet ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .packet li{counter-increment:d;display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
-.packet li::before{content:counter(d,decimal-leading-zero);font:700 14px Inter,sans-serif;color:var(--tc);padding-top:2px;flex:none}
+.packet li::before{content:counter(d,decimal-leading-zero);font:700 14px 'Inter Tight',sans-serif;color:var(--tc);padding-top:2px;flex:none}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
 .step{border-top:2px solid var(--ink);padding-top:18px}
-.step .n{font:800 15px Inter,sans-serif;color:var(--tc);margin-bottom:10px}
+.step .n{font:800 15px 'Inter Tight',sans-serif;color:var(--tc);margin-bottom:10px}
 .step p{font-size:16px;color:var(--soft)}
 .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.big{font:800 clamp(64px,9vw,104px)/1 Inter,sans-serif;letter-spacing:-.045em}
+.big{font:800 clamp(64px,9vw,104px)/1 'Inter Tight',sans-serif;letter-spacing:-.045em}
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0;border-top:1px solid var(--line)}
 .pay div{padding:16px 16px 0 0}
 .pay div+div{padding-left:18px;border-left:1px solid var(--line)}
-.pay b{display:block;font:800 26px Inter,sans-serif;white-space:nowrap}
+.pay b{display:block;font:800 26px 'Inter Tight',sans-serif;white-space:nowrap}
 .pay span{font-size:15px;color:var(--soft)}
 .fees{width:100%;border-collapse:collapse;margin:6px 0 18px}
 .fees td{padding:13px 0;border-top:1px solid var(--line);vertical-align:top;font-size:16px}
@@ -94,9 +94,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font:600 17px Inter,sans-serif}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font:600 17px 'Inter Tight',sans-serif}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 26px Inter,sans-serif;color:var(--tc);flex:none}
+summary::after{content:"+";font:400 26px 'Inter Tight',sans-serif;color:var(--tc);flex:none}
 details[open] summary::after{content:"\2212"}
 details p{color:var(--soft);padding-bottom:12px}
 .about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -117,11 +117,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 .phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 .phase{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--tc);padding:28px 28px 18px}
-.phase .p{font:800 14px Inter,sans-serif;color:var(--tc);margin-bottom:6px}
+.phase .p{font:800 14px 'Inter Tight',sans-serif;color:var(--tc);margin-bottom:6px}
 .phase h3{margin-bottom:8px}
 .phase ol{list-style:none;margin:14px 0 0;padding:0}
 .phase li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
-.phase li .num{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 14px Inter,sans-serif}
+.phase li .num{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 14px 'Inter Tight',sans-serif}
 .phase li b{font-size:16.5px}
 .phase li span{font-size:15.5px;color:var(--soft)}
 .phase li em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--tc);margin-left:6px;white-space:nowrap}
@@ -240,6 +240,11 @@ body{background:var(--sx-paper)}
 .phase,.track{border-radius:8px}
 .sx-hero .facts b{white-space:normal !important;overflow-wrap:anywhere}
 @media(max-width:560px){.sx-hero .facts b{font-size:26px !important}.sx-hero .facts span{font-size:13px !important;line-height:1.4;display:block}}
+
+/* Small text colors, brand book page 15: Rust on light, Blush on Navy */
+.sx-menu a:hover, .sx-menu a[aria-current]{color:#9A4A2F}
+.phase .p{color:#9A4A2F}
+.phase li em{color:#9A4A2F}
 </style>
 <link rel="canonical" href="https://ashcapps.co/government-contracts.html">
 <meta property="og:site_name" content="AshCapps Media">
@@ -439,7 +444,7 @@ body{background:var(--sx-paper)}
      "name": "What is the difference between a UEI and a CAGE code?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Your Unique Entity ID (UEI) is the federal ID number that replaced the old DUNS number. Your CAGE code is a second ID number that SAM.gov assigns during registration. You need both to do business with the federal government."
+      "text": "Your Unique Entity ID (UEI) is the federal ID number that replaced the old DUNS number. Your CAGE code is a second ID number that the Defense Logistics Agency assigns using your SAM.gov registration. You need both to do business with the federal government."
      }
     },
     {
@@ -508,7 +513,7 @@ body{background:var(--sx-paper)}
 <div class="phase"><div class="p">Phase 1</div><h3>Get your federal ID numbers</h3><ol>
 <li><span class="num">1</span><b>Get your Unique Entity ID (UEI)</b><span>We register your business on SAM.gov to get your UEI. It's the federal ID number that replaced the old DUNS number.</span></li>
 <li><span class="num">2</span><b>Register on SAM.gov</b><span>We set up your Login.gov account and register you on SAM.gov, the government's main list of contractors. Your business details, tax ID number (EIN) and bank details for federal payments go here.</span></li>
-<li><span class="num">3</span><b>Get your CAGE code</b><span>SAM.gov assigns this second ID number to your business during registration.</span></li>
+<li><span class="num">3</span><b>Get your CAGE code</b><span>The Defense Logistics Agency assigns this second ID number using your SAM.gov registration.</span></li>
 </ol></div>
 <div class="phase"><div class="p">Phase 2</div><h3>Get listed where buyers look</h3><ol>
 <li><span class="num">4</span><b>Open your SBA account</b><span>We set up your account with the U.S. Small Business Administration so you can apply for small business certifications.</span></li>
@@ -517,10 +522,10 @@ body{background:var(--sx-paper)}
 <li><span class="num">7</span><b>Set up USAspending.gov</b><span>So you can see how federal money is spent and track your own federal awards.</span></li>
 </ol></div>
 <div class="phase"><div class="p">Phase 3</div><h3>Research and certifications</h3><ol>
-<li><span class="num">8</span><b>Set up eSRS<em>Prime contractors only</em></b><span>If you hold a contract directly with the government, we help you file the subcontracting reports it requires.</span></li>
-<li><span class="num">9</span><b>Study past contracts in FPDS</b><span>We look up past federal contracts in your field, so you know who buys this work and can make smart bidding decisions.</span></li>
+<li><span class="num">8</span><b>Set up subcontracting reports<em>Prime contractors only</em></b><span>If you hold a contract directly with the government, we help you file the subcontracting reports it requires. These are now filed in SAM.gov.</span></li>
+<li><span class="num">9</span><b>Study past contracts in SAM.gov</b><span>We look up past federal contracts in your field, so you know who buys this work and can make smart bidding decisions.</span></li>
 <li><span class="num">10</span><b>Apply for SBA certifications</b><span>If you qualify, we help you apply for programs such as Women-Owned Small Business (WOSB) or HUBZone.</span></li>
-<li><span class="num">11</span><b>Register on Grants.gov</b><span>So you can apply for federal grants as they open.</span></li>
+<li><span class="num">11</span><b>Register on Grants.gov</b><span>So you can apply for federal grants as they open. <a href="get-funded.html" style="color:#9A4A2F;font-weight:600">Find and write federal and foundation grants</a></span></li>
 </ol></div>
 <div class="phase"><div class="p">Phase 4</div><h3>Finish and start bidding</h3><ol>
 <li><span class="num">12</span><b>Get a digital certificate<em>Only if required</em></b><span>For secure communication with an agency, when a contract calls for one.</span></li>
@@ -552,7 +557,7 @@ body{background:var(--sx-paper)}
 <h2>Common questions</h2>
 <div>
 <details><summary>Does it cost anything to register on SAM.gov?</summary><p>No. Registering on SAM.gov is free. Our fee covers the setup work, the research and walking your team through each step.</p></details>
-<details><summary>What is the difference between a UEI and a CAGE code?</summary><p>Your Unique Entity ID (UEI) is the federal ID number that replaced the old DUNS number. Your CAGE code is a second ID number that SAM.gov assigns during registration. You need both to do business with the federal government.</p></details>
+<details><summary>What is the difference between a UEI and a CAGE code?</summary><p>Your Unique Entity ID (UEI) is the federal ID number that replaced the old DUNS number. Your CAGE code is a second ID number that the Defense Logistics Agency assigns using your SAM.gov registration. You need both to do business with the federal government.</p></details>
 <details><summary>Does a nonprofit need to register on SAM.gov?</summary><p>Yes, if it wants to apply for federal grants or bid on federal contracts. Grants.gov uses your SAM.gov registration, so it has to be active before you apply.</p></details>
 <details><summary>Does the registration expire?</summary><p>Yes. A SAM.gov registration has to be renewed every year. We tell you when it is due so it doesn't lapse in the middle of a bid or a grant.</p></details>
 </div>
@@ -575,7 +580,7 @@ body{background:var(--sx-paper)}
 
 <div class="sx-foot" role="contentinfo"><div class="sx-wrap">
 <a class="sx-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b><small>MEDIA</small></span></a>
-<div class="links" role="navigation" aria-label="Footer"><a href="index.html#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="case-studies.html">Case studies</a><a href="research.html">Research</a><a href="shop.html">Guides and templates</a><a href="about.html">About</a><a href="press.html">Press</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div>
+<div class="links" role="navigation" aria-label="Footer"><a href="index.html#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="get-funded.html">Grants</a><a href="communications-pr.html">Communications and PR</a><a href="training.html">Grant writing classes</a><a href="case-studies.html">Case studies</a><a href="research.html">Research</a><a href="shop.html">Guides and templates</a><a href="about.html">About</a><a href="press.html">Press</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div>
 <div class="fine">&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</div>
 </div></div>
 <a class="sx-btn navy sx-fab" id="sxFab" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>

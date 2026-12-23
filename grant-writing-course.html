@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-Paced Grant Writing Course for Beginners | AshCapps Media</title>
-<meta name="description" content="A written, self-paced grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft you can copy into Google Docs.">
+<title>Self-Paced Grant Writing Course | AshCapps Media</title>
+<meta name="description" content="A written grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft. $97, ebook included.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,21 +182,24 @@ body{background:var(--sx-paper)}
 .faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{font-weight:600;font-size:18px;cursor:pointer}.faq p{margin-top:10px;max-width:44em}
 .price{font:300 clamp(56px,7vw,88px)/1 'Fraunces',Georgia,serif;color:var(--ink2)}
 @media(max-width:760px){.hero2{grid-template-columns:1fr}.les li{grid-template-columns:44px minmax(0,1fr)}.les p{grid-column:2}}
+
+/* Small text colors, brand book page 15: Rust on light, Blush on Navy */
+.sx-menu a:hover, .sx-menu a[aria-current]{color:#9A4A2F}
 </style>
 <link rel="canonical" href="https://ashcapps.co/grant-writing-course.html">
 <meta property="og:site_name" content="AshCapps Media">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Self-Paced Grant Writing Course for Beginners | AshCapps Media">
-<meta property="og:description" content="A written, self-paced grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft you can copy into Google Docs.">
+<meta property="og:title" content="Self-Paced Grant Writing Course | AshCapps Media">
+<meta property="og:description" content="A written grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft. $97, ebook included.">
 <meta property="og:url" content="https://ashcapps.co/grant-writing-course.html">
 <meta property="og:image" content="https://ashcapps.co/img/og/grant-writing-course.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Grant writing for beginners, a self-paced course from AshCapps Media">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Paced Grant Writing Course for Beginners | AshCapps Media">
-<meta name="twitter:description" content="A written, self-paced grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft you can copy into Google Docs.">
+<meta name="twitter:title" content="Self-Paced Grant Writing Course | AshCapps Media">
+<meta name="twitter:description" content="A written grant writing course for small nonprofits. Eight lessons take you from a blank page to a full application draft. $97, ebook included.">
 <meta name="twitter:image" content="https://ashcapps.co/img/og/grant-writing-course.jpg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -208,11 +211,67 @@ body{background:var(--sx-paper)}
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "Product",
+   "@type": [
+    "ProfessionalService",
+    "Organization"
+   ],
+   "@id": "https://ashcapps.co/#org",
+   "name": "AshCapps Media",
+   "legalName": "AshCapps Media LLC",
+   "url": "https://ashcapps.co/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ashcapps.co/grant-writing-course.html#webpage",
+   "url": "https://ashcapps.co/grant-writing-course.html",
+   "name": "Self-Paced Grant Writing Course | AshCapps Media",
+   "isPartOf": {
+    "@id": "https://ashcapps.co/#website"
+   },
+   "primaryImageOfPage": "https://ashcapps.co/img/og/grant-writing-course.jpg",
+   "breadcrumb": {
+    "@id": "https://ashcapps.co/grant-writing-course.html#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://ashcapps.co/grant-writing-course.html#course"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://ashcapps.co/grant-writing-course.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ashcapps.co/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides and templates",
+     "item": "https://ashcapps.co/shop.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Grant writing course",
+     "item": "https://ashcapps.co/grant-writing-course.html"
+    }
+   ]
+  },
+  {
+   "@type": [
+    "Product",
+    "Course"
+   ],
    "@id": "https://ashcapps.co/grant-writing-course.html#course",
    "name": "Self-paced grant writing course",
    "description": "Eight written lessons with worksheets. Your answers come together as a full grant application draft. Includes The Grant Writer's Launchpad ebook.",
    "image": "https://ashcapps.co/img/og/grant-writing-course.jpg",
+   "provider": {
+    "@id": "https://ashcapps.co/#org"
+   },
    "brand": {
     "@type": "Brand",
     "name": "AshCapps Media"
@@ -222,6 +281,7 @@ body{background:var(--sx-paper)}
     "price": "97.00",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
+    "category": "Paid",
     "url": "https://ashcapps.co/grant-writing-course.html",
     "seller": {
      "@id": "https://ashcapps.co/#org"
@@ -255,7 +315,7 @@ body{background:var(--sx-paper)}
 <div class="cards two" style="gap:32px"><div><img class="shot" src="img/course/worksheet.jpg" width="1200" height="1013" loading="lazy" alt="A budget worksheet from the course with sample costs filled in"><p>The budget worksheet adds up your costs and your cost per person.</p></div><div><img class="shot" src="img/course/draft.jpg" width="1200" height="1013" loading="lazy" alt="A sample application draft made from the course worksheets"><p>Your answers come together as one draft to copy into Google Docs.</p></div></div></div></section>
 <section class="pg alt" id="lessons"><div class="sx-wrap"><div class="pg-head"><h2>The eight <em>lessons</em></h2><p>Written lessons with slides, worked examples and worksheets. Read them on a computer or a phone, on your own time.</p></div><ol class="les"><li><h3>How grants work</h3><p>What a grant asks of you, who can apply and where a beginner should start. You write one sentence that says what you want funded.</p></li><li><h3>Find funders</h3><p>How to read a foundation's tax return for free. You build a list of 10 possible funders.</p></li><li><h3>Check the fit</h3><p>What to read first, so you don't spend 20 hours on the wrong grant. You choose one funder and set your dates.</p></li><li><h3>Gather documents</h3><p>What almost every funder asks for, and what to send if you don't have it yet. You check your folder.</p></li><li><h3>Write the proposal</h3><p>The need, the program, goals you can measure and more. You draft every section.</p></li><li><h3>Build the budget</h3><p>What to include and how to show your math. You price your project, and the totals add up for you.</p></li><li><h3>Review and submit</h3><p>Who should read it and what to check. You finish a 13-point check.</p></li><li><h3>After you hear back</h3><p>What to do after a yes or a no, and how to report. You set up your tracker.</p></li></ol></div></section>
 <section class="pg"><div class="sx-wrap"><div class="pg-head"><h2>Who it is <em>for</em></h2><p>No grant experience needed.</p></div><ul class="list"><li><b>Small nonprofits</b> with no grant writer on staff</li><li><b>Board members and volunteers</b> who said yes to writing the grant</li><li><b>Founders</b> who want to learn how grants work before they apply</li></ul>
-<p class="note">The Grant Writer's Launchpad ebook comes with the course. If you only want to read, <a href="shop.html" style="color:var(--ink2)">you can buy the ebook by itself for $37</a>.</p></div></section>
+<p class="note">The Grant Writer's Launchpad ebook comes with the course. If you only want to read, <a href="shop.html" style="color:#9A4A2F">you can buy the ebook by itself for $37</a>.</p></div></section>
 <section class="pg alt" id="buy"><div class="sx-wrap split"><div><h2>Get the <em>course</em></h2><p class="price" style="margin-top:22px">$97</p><p style="margin:14px 0 26px">One payment. No subscription. The ebook is included.</p>
 <a class="sx-btn" id="checkout" href="https://buy.stripe.com/8x2fZh7PMcWzbXodPw4AU0C" target="_blank" rel="noopener">Buy the course</a></div>
 <ul class="list"><li>Eight written lessons with 15 slides</li><li>Worksheets for every lesson, saved in your browser as you type</li><li>A budget worksheet that does the adding</li><li>A sample project to follow from start to finish</li><li>A full application draft to copy into Google Docs</li><li><b>The Grant Writer's Launchpad ebook,</b> with seven handouts, included ($37 by itself)</li></ul></div></section>
@@ -266,12 +326,12 @@ body{background:var(--sx-paper)}
 <details><summary>What if I am not a 501(c)(3) yet?</summary><p>You can still take the course. Lesson 1 covers your choices, including working with a fiscal sponsor.</p></details>
 <details><summary>Where are my answers saved?</summary><p>In your own browser, on the device you are using. They are not sent to us. Copy your work into a Google Doc after each lesson so you always have a backup.</p></details>
 <details><summary>Will I win a grant?</summary><p>No course can promise that. You will know how to choose a funder that fits and send a complete, clear application.</p></details>
-<details><summary>Can my whole team use it?</summary><p>Each purchase is for one person and their own organization. For a group, <a href="training.html" style="color:var(--ink2)">ask about a live class</a>.</p></details></div></div></section>
+<details><summary>Can my whole team use it?</summary><p>Each purchase is for one person and their own organization. For a group, <a href="training.html" style="color:#9A4A2F">ask about a live class</a>.</p></details></div></div></section>
 <section class="pg-cta" id="help" data-book-zone><div class="sx-wrap"><div><h2>Rather have us <em>write it?</em></h2><p>We write and submit grants for nonprofits. It starts with a free call and a written proposal.</p></div><a class="sx-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div></section>
 </main>
 <div class="sx-foot" role="contentinfo"><div class="sx-wrap">
 <a class="sx-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b><small>MEDIA</small></span></a>
-<div class="links" role="navigation" aria-label="Footer"><a href="index.html#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="case-studies.html">Case studies</a><a href="research.html">Research</a><a href="shop.html">Guides and templates</a><a href="about.html">About</a><a href="press.html">Press</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div>
+<div class="links" role="navigation" aria-label="Footer"><a href="index.html#services">Services</a><a href="start-a-nonprofit.html">Start a nonprofit</a><a href="government-contracts.html">Government contracts</a><a href="get-funded.html">Grants</a><a href="communications-pr.html">Communications and PR</a><a href="training.html">Grant writing classes</a><a href="case-studies.html">Case studies</a><a href="research.html">Research</a><a href="shop.html">Guides and templates</a><a href="about.html">About</a><a href="press.html">Press</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div>
 <div class="fine">&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</div>
 </div></div>
 <a class="sx-btn navy sx-fab" id="sxFab" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>
