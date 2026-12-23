@@ -1,10 +1,11 @@
 // Fraunces draws the top of a large "f" into the dot of a following "i".
-// In large Fraunces text only, add a hairline gap after any f that comes before an i.
+// In large Fraunces text only, use a sturdier optical size and add a hairline gap after any f that comes before an i.
 (() => {
   const run = () => {
     for (const el of document.querySelectorAll('body *')) {
       const cs = getComputedStyle(el);
       if (!/Fraunces/.test(cs.fontFamily) || parseFloat(cs.fontSize) < 24) continue;
+      if (cs.fontVariationSettings === 'normal') el.style.fontVariationSettings = "'opsz' 32";
       for (const node of [...el.childNodes]) {
         if (node.nodeType !== 3 || !/f(?=[iíï])/.test(node.nodeValue)) continue;
         const frag = document.createDocumentFragment();
