@@ -19,4 +19,5 @@ Every change is saved in the history, so any edit can be undone.
 - research.html: research library
 - join-a-government-board.html: How to Join a Government Board guide
 - reporting-guide.html: Why Reporting Matters guide
+- civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
