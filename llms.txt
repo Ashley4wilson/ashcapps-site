@@ -1,15 +1,14 @@
 # AshCapps Media
 
-> AshCapps Media LLC is a consulting firm based in Jupiter, Florida, working with nonprofits, small businesses and founders across the United States. Founder Ashley Capps has over 25 years of experience working in nonprofits, has raised more than $22 million and has helped more than 100 nonprofits. Every engagement starts with a discovery call and a written proposal with a fixed scope and fixed price.
+> AshCapps Media LLC is a boutique consulting firm based in Jupiter, Florida, working with nonprofits, small businesses and founders across the United States. Founder Ashley Capps has over 25 years of experience working in nonprofits, has raised more than $22 million and has helped more than 100 nonprofits. Every engagement starts with a discovery call and a written proposal with a fixed scope and fixed price.
 
 ## Services
 
 - [Start a nonprofit](https://ashcapps.co/start-a-nonprofit.html): state filing, bylaws and board governance packet, EIN, and the IRS 501(c)(3) application (Form 1023-EZ or Form 1023). In 2026 we helped founders in six states set up new nonprofits, and all six now hold 501(c)(3) status.
 - [Grants and fundraising](https://ashcapps.co/get-funded.html): funder research, grant applications, a grant tracker, online giving setup and monthly fundraising work.
 - [Government contracts](https://ashcapps.co/government-contracts.html): SAM.gov registration, UEI and CAGE code, SBA certifications and contract searches, in 14 steps.
-- [Communications and PR](https://ashcapps.co/communications-pr.html): press releases, pitching stories to reporters, social media plans and crisis plans.
-- [Check out a nonprofit](https://ashcapps.co/check-a-nonprofit.html): due diligence on a nonprofit for foundations and businesses, using public filings.
-- [Training and speaking](https://ashcapps.co/training.html): workshops and talks for boards, staff and community groups on reading nonprofit tax returns, finding grants and public data, and board basics.
+- [Communications and PR](https://ashcapps.co/communications-pr.html): press releases, pitching stories to reporters, event publicity and social media plans.
+- [Grant writing classes and training](https://ashcapps.co/training.html): grant writing classes for nonprofit staff, boards and volunteers, plus workshops and talks for boards, staff and community groups on reading nonprofit tax returns, finding grants and public data, and board basics.
 
 ## Proof
 
@@ -20,7 +19,12 @@
 ## Research
 
 - [Research](https://ashcapps.co/research.html): white papers written from public filings and government records.
+- [How to Join a Government Board](https://ashcapps.co/join-a-government-board.html): a free guide to finding and applying for open seats on local, state and federal boards.
 - [Why Reporting Matters: A Citizen's Guide to Civic Power](https://ashcapps.co/reporting-guide.html): a free guide with a directory of 28 federal complaint channels.
+- [The Civic Toolkit](https://ashcapps.co/civic-toolkit.html): a searchable list of 175 public record sources in 14 topics.
+- [Grant Writing for Beginners](https://ashcapps.co/grant-writing-course.html): a self-paced written course ($97). Eight lessons with worksheets that build a full grant application draft. Includes The Grant Writer's Launchpad ebook.
+- [Fundraising and PR for Small Nonprofits](https://ashcapps.co/fundraising-course.html): a self-paced written course ($97). Seven lessons with worksheets that build a one-page fundraising plan for the next 12 months.
+- [Is your nonprofit ready for grants?](https://ashcapps.co/grant-ready.html): a free 10-question check of the paperwork and records funders ask for, with what to fix first.
 - [Guides and templates](https://ashcapps.co/shop.html): Ebooks and Google templates for nonprofits: The Grant Writer's Launchpad ($37), The Nonprofit Operator's Toolkit ($67), Grant and Donor Tracker Kit ($27), Form 1023-EZ Line-by-Line Checklist ($27).
 - [Water Quality at Dubois Park, Jupiter, Florida: Evidence Brief](https://ashcapps.co/water-quality-dubois-park.html): independent research on recurring bacteria advisories at the Dubois Park swimming lagoon, using health department, EPA, USGS and Florida DEP records.
 

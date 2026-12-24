@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Civic Toolkit | AshCapps Media</title>
+<meta name="description" content="175 public record sources sorted by what you want to find out: check a charity, follow federal money, look up pollution, comment on a rule and more.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C97C5B;
+    --terra: #B55A3A;
+    --cocoa: #1A2E40;
+    --rust: #4A6475;
+    --bone: #F5F0E8;
+    --ink: #15232F;
+    --line: rgba(26,46,64,0.15);
+    --sans: 'Inter Tight', -apple-system, Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: var(--sans); background: var(--bone); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(245,240,232,0.97); border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 24px; padding: 12px 28px; max-width: 1160px; margin: 0 auto; position: relative; }
+  .lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cocoa); margin-right: auto; }
+  .lockup svg { width: 42px; height: 45px; fill: var(--terracotta); flex: none; }
+  .lockup b { display: block; font-weight: 800; font-size: 19px; letter-spacing: 0.1em; line-height: 1.1; }
+  .lockup small { display: block; font-weight: 500; font-size: 11px; letter-spacing: 0.62em; line-height: 1.6; }
+  .menu { list-style: none; display: flex; gap: 26px; }
+  .menu a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--cocoa); }
+  .menu a:hover { color: var(--terra); }
+  .btn { display: inline-block; text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 2px; border: 0; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .btn-terra { background: var(--terra); color: #fff; }
+  .btn-terra:hover { background: var(--cocoa); }
+  .btn-cocoa { background: var(--cocoa); color: #fff; }
+  .btn-cocoa:hover { background: var(--terra); }
+  .btn-bone { background: var(--bone); color: var(--cocoa); }
+  .btn-bone:hover { background: #fff; }
+  .btn-line { background: transparent; color: var(--cocoa); box-shadow: inset 0 0 0 1.5px var(--cocoa); }
+  .btn-line:hover { background: var(--cocoa); color: #fff; }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--cocoa); border-radius: 2px; width: 46px; height: 42px; cursor: pointer; color: var(--cocoa); }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 20px; height: 2px; background: currentColor; margin: 0 auto; position: relative; content: ""; }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  @media (max-width: 920px) {
+    .menu-btn { display: block; }
+    .head .btn { padding: 11px 14px; font-size: 14px; }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bone); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(26,46,64,0.12); }
+    nav.open { display: block; }
+    .menu { flex-direction: column; gap: 0; padding: 8px 28px 16px; }
+    .menu a { display: block; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; }
+    .menu li:first-child a { border-top: 0; }
+  }
+  @media (max-width: 420px) { .lockup b { font-size: 16px; } .lockup small { font-size: 10px; } .head { gap: 10px; padding: 10px 18px; } }
+
+  /* Hero */
+  .hero { padding: 84px 0 72px; }
+  .eyebrow { font-size: 15px; font-weight: 600; color: var(--rust); margin-bottom: 20px; }
+  h1 { font-weight: 800; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: var(--cocoa); max-width: 1000px; }
+  h1 span { color: var(--terra); }
+  .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 760px; margin-top: 26px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 2px solid var(--cocoa); }
+  .proof div { padding: 18px 20px 0 0; }
+  .proof div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .proof b { display: block; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1.1; }
+  .proof span { font-size: 15px; }
+  @media (max-width: 760px) { .proof { grid-template-columns: 1fr; } .proof div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .proof div { padding-bottom: 16px; } }
+
+  /* Sections */
+  .section { padding: 96px 0; }
+  h2 { font-weight: 800; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; color: var(--cocoa); max-width: 820px; }
+  h2 span { color: var(--terra); }
+  .intro { font-size: 18px; max-width: 700px; margin: 16px 0 44px; }
+
+  /* Offers */
+  .offers { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .offer { color: #fff; padding: 40px 32px 36px; display: flex; flex-direction: column; }
+  .offer.terra { background: var(--terra); }
+  .offer.cocoa { background: var(--cocoa); }
+  .offer svg.ico { width: 54px; height: 54px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; }
+  .offer .who { font-size: 14px; font-weight: 600; opacity: 0.9; margin-bottom: 8px; }
+  .offer h3 { font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .offer p { font-size: 16px; }
+  .offer ul { list-style: none; margin: 18px 0 24px; }
+  .offer li { font-size: 15.5px; padding: 8px 0 8px 18px; border-top: 1px solid rgba(255,255,255,0.22); position: relative; }
+  .offer li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: #fff; }
+  .offer .stat { margin-top: auto; padding: 18px 0; border-top: 2px solid rgba(255,255,255,0.6); }
+  .offer .stat b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .offer .stat span { font-size: 14.5px; }
+  .offer .stat b.words { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .offer .btn { align-self: flex-start; margin-top: 6px; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .also p { font-size: 17px; max-width: 760px; }
+  .also a { font-weight: 700; color: var(--terra); text-decoration: none; border-bottom: 2px solid currentColor; }
+  @media (max-width: 1100px) { .offers { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .offers { grid-template-columns: 1fr; } }
+  .offer ul { margin-bottom: 28px; }
+  .offer .btn { margin-top: auto; }
+  /* Shop */
+  .shop { padding-top: 0; }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .product { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terra); padding: 32px; display: flex; flex-direction: column; }
+  .product h3 { font-size: 24px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; margin-bottom: 8px; }
+  .product p { font-size: 17px; }
+  .product ul { list-style: none; margin: 16px 0 26px; }
+  .product li { font-size: 16px; padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
+  .product li::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: var(--terra); }
+  .product .buy { margin-top: auto; display: flex; align-items: center; gap: 18px; }
+  .product .buy b { font-size: 32px; font-weight: 800; color: var(--cocoa); letter-spacing: -0.02em; }
+  .press-list a { color: inherit; }
+  @media (max-width: 760px) { .products { grid-template-columns: 1fr; } }
+
+  /* Recent work */
+  .work { background: #fff; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .case { border-top: 3px solid var(--terra); padding-top: 20px; }
+  .case b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--cocoa); line-height: 1; margin-bottom: 10px; }
+  .case h3 { font-size: 18px; font-weight: 700; color: var(--cocoa); margin-bottom: 8px; }
+  .case p { font-size: 16px; }
+  .case a { font-weight: 600; color: var(--terra); }
+  .case b.words { font-size: 30px; letter-spacing: -0.02em; }
+  .quotes-head { font-size: 22px; font-weight: 800; color: var(--cocoa); margin: 64px 0 20px; letter-spacing: -0.01em; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .quotes figure { background: var(--bone); padding: 26px 26px 22px; border-left: 4px solid var(--terra); margin: 0; }
+  .quotes blockquote { font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; }
+  .quotes blockquote::before { content: "\201C"; } .quotes blockquote::after { content: "\201D"; }
+  .quotes figcaption { font-size: 14px; font-weight: 700; color: var(--rust); }
+  @media (max-width: 860px) { .cases, .quotes { grid-template-columns: 1fr; } }
+
+  /* Approach */
+  .approach-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+  .approach p { font-size: 18px; margin-top: 16px; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--cocoa); color: var(--bone); display: grid; place-items: center; font-weight: 800; }
+  .steps b { font-size: 18px; color: var(--cocoa); }
+  .steps span { font-size: 16px; }
+  @media (max-width: 860px) { .approach-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Founder */
+  .founder { background: var(--cocoa); color: var(--bone); }
+  .founder-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .founder h2 { color: var(--bone); }
+  .founder .role { font-size: 16px; font-weight: 600; color: #E9B79F; margin: 8px 0 22px; }
+  .founder p { font-size: 18px; margin-bottom: 16px; color: rgba(245,240,232,0.92); }
+  .founder h4 { font-size: 15px; font-weight: 700; color: #E9B79F; margin-bottom: 10px; }
+  .founder ul { list-style: none; }
+  .founder li { font-size: 16px; padding: 10px 0; border-top: 1px solid rgba(245,240,232,0.2); }
+  .press { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(245,240,232,0.25); }
+  .press h4 { margin-bottom: 14px; }
+  .press-list { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 19px; font-weight: 600; }
+  @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact p { font-size: 18px; margin: 16px 0 26px; }
+  form { display: flex; flex-direction: column; gap: 14px; background: #fff; padding: 32px; border: 1px solid var(--line); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { font-size: 14px; font-weight: 700; color: var(--cocoa); display: block; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bone); border: 1px solid rgba(26,46,64,0.3); border-radius: 2px; padding: 12px 14px; }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--terra); outline-offset: 1px; }
+  .hp { position: absolute; left: -9999px; }
+  .thanks { font-size: 21px; font-weight: 700; color: var(--cocoa); }
+  .thanks small { display: block; font-size: 16px; font-weight: 400; margin-top: 8px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } .row2 { grid-template-columns: 1fr; } }
+
+  footer { background: var(--cocoa); color: var(--bone); padding: 36px 0; font-size: 14.5px; border-top: 1px solid rgba(245,240,232,0.15); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .foot .lockup { color: var(--bone); margin-right: 0; }
+  .foot .lockup svg { fill: var(--bone); }
+  .foot nav { display: block; position: static; box-shadow: none; border: 0; background: none; }
+  .foot a.l { text-decoration: none; margin-left: 20px; }
+  .foot a.l:hover { color: #E9B79F; }
+  .fine { width: 100%; font-size: 13px; opacity: 0.85; }
+</style>
+<style>
+/* Shared type and shape (matches the homepage) */
+body{font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif !important}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif !important;font-weight:400 !important;letter-spacing:-.01em !important}
+h1{font-weight:300 !important}
+h1 span,h2 span{font-style:italic}
+.btn{border-radius:999px !important}
+:focus-visible{outline:3px solid #C97C5B;outline-offset:3px}
+
+/* ===== Shared site kit: menu bar, navy top section, footer, motion (matches the homepage) ===== */
+:root{--sx-navy:#1A2E40;--sx-navy2:#22394E;--sx-sand:#F5F0E8;--sx-paper:#FBF8F3;--sx-terra:#C97C5B;--sx-ink:#B55A3A;--sx-ld:rgba(245,240,232,.18);--sx-serif:'Newsreader',Georgia,serif;--sx-sans:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+html{scroll-padding-top:88px}
+body{background:var(--sx-paper)}
+.sx-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.sx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 15.5px var(--sx-sans);padding:14px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--sx-ink);color:#fff;transition:background .2s;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 24px -10px rgba(201,124,91,.7)}
+.sx-btn:hover{background:#9A4A2F}
+.sx-btn.navy{background:var(--sx-navy);color:var(--sx-sand);box-shadow:0 0 0 2px var(--sx-sand),0 14px 30px -10px rgba(21,35,47,.55)}
+.sx-top{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .25s,box-shadow .25s;font-family:var(--sx-sans)}
+.sx-bar{display:flex;align-items:center;gap:28px;height:76px}
+.sx-lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sx-sand);margin-right:auto}
+.sx-lockup svg{width:38px;height:41px;fill:var(--sx-terra);flex:none}
+.sx-lockup b{display:block;font:700 18px var(--sx-sans);letter-spacing:.1em;line-height:1.1}
+.sx-lockup small{display:block;font:500 10.5px var(--sx-sans);letter-spacing:.6em;line-height:1.6}
+.sx-menu{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+.sx-menu a,.sx-bar>.sx-btn{white-space:nowrap}
+.sx-menu a{text-decoration:none;font-weight:500;font-size:15.5px;color:var(--sx-sand);opacity:.9}
+.sx-menu a:hover,.sx-menu a[aria-current]{opacity:1;color:var(--sx-terra)}
+.sx-top.solid{background:rgba(245,240,232,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(26,46,64,.14),0 10px 30px -20px rgba(26,46,64,.4)}
+.sx-top.solid .sx-lockup,.sx-top.solid .sx-menu a{color:var(--sx-navy)}
+.sx-top.solid .sx-menu a[aria-current],.sx-top.solid .sx-menu a:hover{color:var(--sx-ink)}
+.sx-mb{display:none;width:46px;height:46px;border-radius:999px;border:1.5px solid currentColor;background:none;color:var(--sx-sand);cursor:pointer;padding:0}
+.sx-top.solid .sx-mb{color:var(--sx-navy)}
+.sx-mb span,.sx-mb span::before,.sx-mb span::after{display:block;width:18px;height:2px;background:currentColor;margin:0 auto;position:relative;content:""}
+.sx-mb span::before{position:absolute;top:-6px}.sx-mb span::after{position:absolute;top:6px}
+.sx-scrim{position:fixed;inset:0;background:rgba(21,35,47,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.sx-scrim.on{opacity:1;pointer-events:auto}
+.sx-drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,360px);background:var(--sx-navy);color:var(--sx-sand);z-index:80;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:24px 28px;display:flex;flex-direction:column;font-family:var(--sx-sans)}
+.sx-drawer.open{transform:none}
+.sx-drawer .x{align-self:flex-end;background:none;border:1.5px solid var(--sx-ld);color:var(--sx-sand);width:44px;height:44px;border-radius:999px;font-size:22px;cursor:pointer}
+.sx-drawer ul{list-style:none;margin:24px 0 0;padding:0}
+.sx-drawer li a{display:block;padding:16px 0;border-top:1px solid var(--sx-ld);text-decoration:none;font:400 26px var(--sx-serif);color:var(--sx-sand)}
+.sx-drawer .sx-btn{margin-top:auto}
+@media(max-width:1200px){.sx-top .sx-nav,.sx-bar>.sx-btn{display:none}.sx-mb{display:block}}
+@media(max-width:560px){.sx-wrap{padding:0 20px}}
+
+/* Navy top section */
+.sx-hero{position:relative;overflow:hidden;background:var(--sx-navy) !important;color:var(--sx-sand) !important;padding-top:150px !important;padding-bottom:clamp(64px,8vw,112px) !important;border:0 !important}
+.sx-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--sx-terra)}
+.sx-hero>*:not(.sx-ring):not(.sx-spot){position:relative;z-index:1}
+.sx-ring{position:absolute;right:-16vw;top:4%;width:min(60vw,780px);aspect-ratio:1;pointer-events:none}
+.sx-ring circle{fill:none;stroke:rgba(245,240,232,.07);stroke-width:60;stroke-dasharray:1700 400;stroke-dashoffset:-60;transform-origin:center;transform:rotate(18deg);animation:sx-draw 2.2s cubic-bezier(.22,1,.36,1) .1s both}
+.sx-spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(201,124,91,.16),transparent 60%)}
+.sx-hero:hover .sx-spot{opacity:1}
+.sx-hero h1,.sx-hero h2,.sx-hero h3:not(.keep){color:var(--sx-sand) !important}
+.sx-hero h1{font-size:clamp(42px,5.4vw,76px) !important;line-height:1.03 !important;letter-spacing:-.02em !important}
+.sx-hero h1 span,.sx-hero h1 em{color:var(--sx-terra);font-style:italic}
+.sx-hero .lede,.sx-hero>.sx-wrap>p,.sx-hero .by{color:rgba(245,240,232,.86) !important}
+.sx-hero .back,.sx-hero .eyebrow,.sx-hero .kick{color:#E9B79F !important}
+.sx-hero .link{color:var(--sx-sand) !important;border-color:var(--sx-terra) !important}
+.sx-hero .facts{border-top:1px solid var(--sx-ld) !important}
+.sx-hero .facts div+div{border-left-color:var(--sx-ld) !important}
+.sx-hero .facts b{color:var(--sx-sand);font:300 clamp(32px,3.4vw,48px)/1.05 var(--sx-serif) !important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sx-hero .facts span{color:rgba(245,240,232,.72) !important}
+.sx-hero .r-facts{color:#E9B79F !important}
+.sx-hero .by{border-bottom-color:var(--sx-ld) !important;margin-bottom:0 !important;padding-bottom:0 !important;border-bottom:0 !important}
+.sx-hero .track{color:#1A2E40;box-shadow:0 2px 4px rgba(0,0,0,.12),0 30px 60px -20px rgba(0,0,0,.55) !important;border:0 !important;border-radius:8px !important}
+
+/* One load moment */
+@keyframes sx-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sx-draw{from{stroke-dashoffset:2100}to{stroke-dashoffset:-60}}
+@keyframes sx-pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes sx-fill{from{width:0}}
+.sx-in{animation:sx-rise .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+.sx-hero .track li{animation:sx-rise .6s cubic-bezier(.22,1,.36,1) both}
+.sx-hero .track li .ck{animation:sx-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.sx-hero .track li:nth-child(1),.sx-hero .track li:nth-child(1) .ck{animation-delay:.7s}
+.sx-hero .track li:nth-child(2),.sx-hero .track li:nth-child(2) .ck{animation-delay:.9s}
+.sx-hero .track li:nth-child(3),.sx-hero .track li:nth-child(3) .ck{animation-delay:1.1s}
+.sx-hero .track li:nth-child(4),.sx-hero .track li:nth-child(4) .ck{animation-delay:1.3s}
+.sx-hero .track li:nth-child(5),.sx-hero .track li:nth-child(5) .ck{animation-delay:1.5s}
+.sx-hero .bar i{animation:sx-fill 1.4s cubic-bezier(.22,1,.36,1) .6s both}
+
+/* Quiet details as you scroll */
+.sx-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sx-terra);transform-origin:0 50%;transform:scaleX(0);z-index:90;pointer-events:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){
+  .sx-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,opacity .8s cubic-bezier(.22,1,.36,1)}
+  .sx-lift:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(21,35,47,.06),0 8px 16px -8px rgba(21,35,47,.14),0 24px 48px -24px rgba(21,35,47,.28)}
+}
+
+/* Footer */
+.sx-foot{background:var(--sx-navy);color:var(--sx-sand);padding:44px 0;font:14.5px/1.6 var(--sx-sans)}
+.sx-foot .sx-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.sx-foot .sx-lockup{margin-right:0}
+.sx-foot .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.sx-foot .links a{text-decoration:none;color:var(--sx-sand)}
+.sx-foot .links a:hover{color:var(--sx-terra)}
+.sx-foot .fine{width:100%;font-size:13px;opacity:.75;color:var(--sx-sand)}
+
+/* Book-a-call button that floats on phones */
+.sx-fab{position:fixed;right:18px;bottom:18px;z-index:55;transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sx-fab.show{transform:none}
+@media(min-width:961px){.sx-fab{display:none}}
+
+@media(max-width:760px){.sx-hero{padding-top:120px !important}.sx-ring{width:120vw;right:-66vw;top:2%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.sx-progress,.sx-spot{display:none}.rv{opacity:1;transform:none}}
+
+.gd{max-width:760px;margin:0 auto;padding:0 28px}.gd .back{font-size:15px;font-weight:600;text-decoration:none}.gd .kick{font-size:14px;font-weight:700;margin:28px 0 14px}.gd .by{font-size:16px;margin-top:20px}
+.art{padding-top:56px !important}.entry{border-radius:6px}.art .close{border-radius:8px}
+
+/* ===== Civic Toolkit. Colors, icons and type sizes follow the brand guidelines, with Newsreader for headlines ===== */
+.ic{width:28px;height:28px;flex:none;fill:none;stroke:var(--sx-ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+main h2 span{color:var(--sx-ink);font-style:italic}
+.qs h2,.ct h2,.abt h2{font-size:clamp(31px,3.4vw,42px);line-height:1.1;text-wrap:balance}
+
+.k-hero{padding-top:128px !important;padding-bottom:78px !important}
+.k-hero .sx-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}
+.k-hero h1{font-size:clamp(50px,6.6vw,88px) !important}
+.k-hero .back{font-size:15px;font-weight:600;text-decoration:none;display:inline-block;margin-bottom:22px}
+.k-hero .back:hover{text-decoration:underline}
+.k-hero .lede{font-size:21px;line-height:1.5;max-width:31em;margin-top:22px}
+.k-go{margin-top:32px}.k-go .sx-btn{font-size:18px;padding:16px 28px}
+.k-art{width:100%;max-width:470px;height:auto;justify-self:end;display:block}
+
+.qs{background:var(--sx-sand);padding:76px 0 84px}
+.qs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:32px;border-bottom:1px solid rgba(26,46,64,.22)}
+.qs a{display:block;height:100%;padding:22px 0 24px;border-top:1px solid rgba(26,46,64,.22);text-decoration:none;color:var(--ink);font-size:17px;line-height:1.5}
+.qs b{display:block;font:400 29px/1.18 var(--sx-serif);letter-spacing:-.01em;color:var(--sx-navy);margin-bottom:7px;text-wrap:balance}
+.qs i{font-style:normal;font-weight:600;color:#9A4A2F;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;margin-left:.35em}
+.qs span,.qs i{display:inline;text-wrap:wrap}
+.qs a:hover b{color:#9A4A2F}.qs a:hover i{text-decoration-thickness:2px}
+
+.ct{padding-top:80px;padding-bottom:40px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 300px auto;gap:14px 20px;align-items:end;margin-top:26px;padding:28px 30px 24px;background:var(--sx-navy);color:var(--sx-sand);border-radius:8px;scroll-margin-top:12px}
+.tools label{margin-bottom:8px;font-size:15px;font-weight:600;color:var(--sx-sand)}
+.k-in{position:relative;display:block}.k-in .ic{position:absolute;left:18px;top:14px;width:24px;height:24px;pointer-events:none}
+.tools input[type=search],.tools select{background-color:#fff;color:var(--sx-navy);height:52px;border-radius:999px;font-size:17px;border:0;width:100%}
+.tools input[type=search]{padding:0 22px 0 54px}.tools select{padding:0 44px 0 20px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B55A3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/20px}
+.tools .fl{display:flex;align-items:center;gap:10px;height:52px;margin:0;font-size:16px;cursor:pointer;white-space:nowrap}
+.tools .fl input{width:22px;height:22px;accent-color:var(--sx-ink)}
+.k-try{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.k-try span{margin-right:4px}
+.k-try button{font:500 15px var(--sx-sans);color:var(--sx-sand);background:none;border:1px solid rgba(245,240,232,.45);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.k-try button:hover{background:var(--sx-sand);color:var(--sx-navy)}
+.tools .ct-n{font:400 22px/44px var(--sx-serif);color:var(--sx-sand);text-align:right;white-space:nowrap;margin:0;font-variant-numeric:tabular-nums}
+
+.cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:64px;margin-top:60px;align-items:start}
+.side{position:sticky;top:92px;max-height:calc(100vh - 104px);overflow:auto}
+.side ul{list-style:none}
+.side a{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 6px;font-size:15.5px;line-height:1.25;text-decoration:none;color:var(--ink);border-radius:6px}
+.side .ic{width:24px;height:24px;stroke:var(--sx-navy)}
+.side b{font-weight:500;flex:1}
+.side span{font-variant-numeric:tabular-nums;color:#4A6475}
+.side a:hover,.side a[aria-current]{background:var(--sx-sand);color:#9A4A2F}
+.side a:hover .ic,.side a[aria-current] .ic{stroke:var(--sx-ink)}.side a[aria-current] b{font-weight:600}
+
+.t{scroll-margin-top:12px;margin-bottom:76px}
+.th{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 20px;align-items:start;padding-bottom:22px;border-bottom:2px solid var(--sx-navy)}
+.th .ic{width:40px;height:40px;margin-top:3px;stroke-width:1.5}
+.ti{font-size:18px;line-height:1.5;margin-top:8px}
+.tn{font-size:15px;color:#4A6475;text-align:right}
+.tn b{display:block;font:300 46px/1 var(--sx-serif);letter-spacing:-.02em;color:var(--sx-navy)}
+.t ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.s{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.s a{font:500 21px/1.25 var(--sx-serif);color:#9A4A2F;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.s a:hover{color:var(--sx-navy);text-decoration-thickness:2px}
+.s em{font-style:normal;font-size:13.5px;font-weight:600;margin-left:10px;padding:3px 10px;background:#C5D0D6;color:var(--sx-navy);border-radius:999px;white-space:nowrap}
+.s p{font-size:16.5px;line-height:1.5;margin-top:7px}
+.s small{display:block;font-size:14px;line-height:1.4;color:#4A6475;margin-top:7px;overflow-wrap:anywhere}
+.tm{font-size:17px;padding-top:20px}
+.tm a{font-weight:600;color:#9A4A2F}
+.s[hidden],.t[hidden],.none[hidden]{display:none}
+.none{font:400 25px/1.35 var(--sx-serif);color:var(--sx-navy);margin-bottom:76px}.none button{font:inherit;color:#9A4A2F;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+
+.abt{background:var(--sx-sand);padding:76px 0 84px}
+.abt .sx-wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px 64px}
+.abt p{font-size:19px;line-height:1.5;max-width:62ch}.abt p+p{margin-top:16px}
+.abt a{font-weight:600;color:#9A4A2F}
+.sx-menu a:hover,.sx-menu a[aria-current]{color:#E9B79F}
+.sx-top.solid .sx-menu a[aria-current],.sx-top.solid .sx-menu a:hover{color:#9A4A2F}
+
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);gap:56px}.side{position:static;max-height:none}.hit .side{display:none}.side ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.side a{min-height:48px;border-bottom:1px solid var(--line);border-radius:0}.abt .sx-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .k-hero{padding-top:108px !important;padding-bottom:58px !important}
+  .k-hero .sx-wrap{grid-template-columns:minmax(0,1fr);gap:40px}.k-art{justify-self:center;max-width:300px}
+  .k-hero .lede{font-size:19px}
+  .qs{padding:56px 0 60px}.qs ul{grid-template-columns:minmax(0,1fr)}.qs b{font-size:26px}
+  .ct{padding-top:56px;padding-bottom:0}
+  .tools{grid-template-columns:minmax(0,1fr) auto;padding:24px 22px 20px}.f1,.k-try{grid-column:1/-1}.tools .ct-n{grid-column:1/-1;text-align:left;line-height:1.3}
+  .t ul{grid-template-columns:minmax(0,1fr)}.t{margin-bottom:60px}
+  .abt{padding:56px 0 64px}
+}
+@media(max-width:560px){
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .side ul{grid-template-columns:minmax(0,1fr)}
+  .th{gap:0 14px}.th .ic{width:32px;height:32px}.tn b{font-size:34px}.tn{font-size:13px}
+}
+@media print{.sx-top,.sx-drawer,.sx-scrim,.sx-progress,.sx-fab,.sx-foot,.af-foot,.sx-spot,.k-art,.k-go,.tools,.k-h,.side{display:none !important}.k-hero{padding:24px 0 !important}.qs,.abt{padding:24px 0}.cols{display:block}.s{break-inside:avoid}.th{break-after:avoid}}
+</style>
+<link rel="canonical" href="https://ashcapps.co/civic-toolkit.html">
+<meta property="og:site_name" content="AshCapps Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Civic Toolkit | AshCapps Media">
+<meta property="og:description" content="175 public record sources sorted by what you want to find out: check a charity, follow federal money, look up pollution, comment on a rule and more.">
+<meta property="og:url" content="https://ashcapps.co/civic-toolkit.html">
+<meta property="og:image" content="https://ashcapps.co/img/og/civic-toolkit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Civic Toolkit: 175 public record sources, sorted by question.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Civic Toolkit | AshCapps Media">
+<meta name="twitter:description" content="175 public record sources sorted by what you want to find out: check a charity, follow federal money, look up pollution, comment on a rule and more.">
+<meta name="twitter:image" content="https://ashcapps.co/img/og/civic-toolkit.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1A2E40">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "ProfessionalService",
+    "Organization"
+   ],
+   "@id": "https://ashcapps.co/#org",
+   "name": "AshCapps Media",
+   "legalName": "AshCapps Media LLC",
+   "url": "https://ashcapps.co/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://ashcapps.co/img/logo-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://ashcapps.co/img/og/civic-toolkit.png",
+   "description": "Boutique consulting firm for nonprofit formation and 501(c)(3) applications, grants and fundraising, government contract readiness, and communications and PR. Based in Jupiter, Florida, working with clients across the United States.",
+   "foundingDate": "2022",
+   "founder": {
+    "@id": "https://ashcapps.co/#ashley"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jupiter",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+   },
+   "knowsAbout": [
+    "Nonprofit formation",
+    "501(c)(3) applications",
+    "Form 1023-EZ",
+    "Grant writing",
+    "Fundraising",
+    "SAM.gov registration",
+    "Government contracting",
+    "Public relations",
+    "Nonprofit governance"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://ashcapps.co/start-a-nonprofit.html#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://ashcapps.co/government-contracts.html#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://ashcapps.co/get-funded.html#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://ashcapps.co/communications-pr.html#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://ashcapps.co/training.html#service"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ashcapps.co/#ashley",
+   "name": "Ashley Capps",
+   "jobTitle": "Founder and Principal",
+   "worksFor": {
+    "@id": "https://ashcapps.co/#org"
+   },
+   "url": "https://ashcapps.co/about.html",
+   "image": "https://ashcapps.co/img/ashley-capps.jpg",
+   "sameAs": [
+    "https://www.linkedin.com/in/ashcapps"
+   ],
+   "description": "Founder of AshCapps Media. Over 25 years working in nonprofits, more than $22 million raised and more than 100 nonprofits helped.",
+   "knowsAbout": [
+    "Nonprofit formation",
+    "Grant writing",
+    "Fundraising",
+    "Government contracting",
+    "Public records research"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ashcapps.co/#website",
+   "url": "https://ashcapps.co/",
+   "name": "AshCapps Media",
+   "publisher": {
+    "@id": "https://ashcapps.co/#org"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://ashcapps.co/civic-toolkit.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ashcapps.co/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The Civic Toolkit",
+     "item": "https://ashcapps.co/civic-toolkit.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ashcapps.co/civic-toolkit.html#webpage",
+   "url": "https://ashcapps.co/civic-toolkit.html",
+   "name": "The Civic Toolkit | AshCapps Media",
+   "description": "175 public record sources sorted by what you want to find out: check a charity, follow federal money, look up pollution, comment on a rule and more.",
+   "isPartOf": {
+    "@id": "https://ashcapps.co/#website"
+   },
+   "about": {
+    "@id": "https://ashcapps.co/#org"
+   },
+   "inLanguage": "en-US",
+   "primaryImageOfPage": "https://ashcapps.co/img/og/civic-toolkit.png",
+   "breadcrumb": {
+    "@id": "https://ashcapps.co/civic-toolkit.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "Article",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "@id": "https://ashcapps.co/civic-toolkit.html#article",
+   "headline": "The Civic Toolkit",
+   "description": "175 public record sources sorted by what you want to find out: check a charity, follow federal money, look up pollution, comment on a rule and more.",
+   "author": {
+    "@id": "https://ashcapps.co/#ashley"
+   },
+   "publisher": {
+    "@id": "https://ashcapps.co/#org"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://ashcapps.co/civic-toolkit.html#webpage"
+   },
+   "image": "https://ashcapps.co/img/og/civic-toolkit.png",
+   "inLanguage": "en-US"
+  }
+ ]
+}
+</script>
+<style>/* Footer with link columns */
+.af-foot{background:#1A2E40;color:#F5F0E8;padding:64px 0 28px;font:15px/1.5 'Inter Tight',Arial,sans-serif}
+.af-foot .af-in{max-width:1180px;margin:0 auto;padding:0 28px}
+.af-foot .af-top{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:40px 32px}
+.af-foot .af-brand p{margin:18px 0 22px;max-width:30ch;color:rgba(245,240,232,.78)}
+.af-foot .af-lockup{display:inline-flex;align-items:center;gap:12px;color:#F5F0E8;text-decoration:none}
+.af-foot .af-lockup svg{width:38px;height:40px;fill:#C97C5B}
+.af-foot .af-lockup b{display:block;font-weight:700;letter-spacing:.14em;font-size:17px;line-height:1}
+.af-foot .af-lockup small{display:block;letter-spacing:.42em;font-size:10.5px;margin-top:5px}
+.af-foot .af-btn{display:inline-block;background:#B55A3A;color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none}
+.af-foot .af-btn:hover{background:#9A4A2F}
+.af-foot h2{font:700 16px/1.3 'Inter Tight',Arial,sans-serif;color:#fff;margin:4px 0 18px;letter-spacing:0}
+.af-foot ul{list-style:none;margin:0;padding:0}
+.af-foot li{margin:0 0 14px}
+.af-foot li a{color:rgba(245,240,232,.85);text-decoration:none}
+.af-foot li a:hover,.af-foot li a:focus-visible{color:#E9B79F;text-decoration:underline;text-underline-offset:3px}
+.af-foot .af-fine{margin-top:44px;padding-top:22px;border-top:1px solid rgba(245,240,232,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:rgba(245,240,232,.7)}
+.af-foot .af-fine a{color:rgba(245,240,232,.7)}
+@media(max-width:980px){.af-foot .af-top{grid-template-columns:repeat(2,1fr)}.af-foot .af-brand{grid-column:1/-1}}
+@media(max-width:480px){.af-foot{padding-top:48px}.af-foot .af-top{gap:32px 20px}}
+</style>
+<style>/* Newsletter signup */
+.nl{background:#F5F0E8;padding:72px 0;border-top:1px solid rgba(26,46,64,.12)}
+.nl-in{width:min(1136px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}
+.nl h2{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:#1A2E40;margin:0}
+.nl p{font:17px/1.6 'Inter Tight',sans-serif;color:#2c3c4a;margin:12px 0 0;max-width:30em}
+.nl .nl-form{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0}
+.nl .nl-form input{flex:1 1 220px;height:auto;min-height:0;width:auto;margin:0;line-height:1.2;font:16px 'Inter Tight',sans-serif;padding:14px 16px;border:1px solid rgba(26,46,64,.3);border-radius:999px;background:#fff;color:#15232F}
+.nl .nl-form button{flex:0 0 auto;width:auto;margin:0;font:600 16px/1 'Inter Tight',sans-serif;padding:15px 26px;border:0;border-radius:999px;background:#1A2E40;color:#F5F0E8;cursor:pointer}
+.nl .nl-form button:hover{background:#9A4A2F}
+.nl .nl-fine{font-size:14px;color:#4A6475;margin-top:10px}
+.nl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.nl{padding:56px 0}.nl-in{grid-template-columns:1fr}}
+@media print{.nl{display:none}}
+</style>
+<style id="a11y">/* Accessibility */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;background:#1A2E40;color:#fff;padding:12px 18px;border-radius:8px;font:600 16px/1 'Inter Tight',system-ui,sans-serif;text-decoration:none}
+.skip-link:focus{top:12px;outline:3px solid #E9B79F;outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main:focus{outline:none}
+.sx-top:not(.solid) .sx-menu a[aria-current],.sx-top:not(.solid) .sx-menu a:hover{color:#E9B79F}
+.t-terra .who{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-reveal="" data-lift=""><a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ac-mark" viewBox="136 553 72 77"><path d="M 173.625 554.984375 C 172.839844 555 172.054688 555.042969 171.269531 555.109375 C 170.488281 555.175781 169.707031 555.269531 168.929688 555.386719 C 168.152344 555.503906 167.378906 555.648438 166.609375 555.816406 C 165.839844 555.984375 165.078125 556.179688 164.324219 556.398438 C 163.566406 556.617188 162.820312 556.859375 162.078125 557.125 C 161.339844 557.394531 160.609375 557.683594 159.886719 558 C 159.164062 558.316406 158.453125 558.652344 157.753906 559.015625 C 157.054688 559.375 156.367188 559.757812 155.691406 560.164062 C 155.015625 560.574219 154.351562 561 153.707031 561.449219 C 153.058594 561.898438 152.425781 562.371094 151.808594 562.859375 C 151.1875 563.351562 150.585938 563.863281 150.003906 564.390625 C 149.417969 564.921875 148.851562 565.46875 148.300781 566.039062 C 147.75 566.605469 147.21875 567.1875 146.707031 567.792969 C 146.195312 568.394531 145.703125 569.011719 145.230469 569.644531 C 144.757812 570.277344 144.304688 570.929688 143.875 571.589844 C 143.445312 572.253906 143.035156 572.933594 142.648438 573.621094 C 142.257812 574.3125 141.894531 575.015625 141.550781 575.726562 C 141.210938 576.441406 140.890625 577.167969 140.59375 577.902344 C 140.296875 578.636719 140.027344 579.378906 139.777344 580.132812 C 139.527344 580.886719 139.304688 581.644531 139.105469 582.414062 C 138.90625 583.179688 138.730469 583.953125 138.582031 584.734375 C 138.429688 585.511719 138.304688 586.292969 138.207031 587.082031 C 138.105469 587.867188 138.03125 588.65625 137.984375 589.449219 C 137.933594 590.242188 137.910156 591.035156 137.914062 591.828125 C 137.914062 592.621094 137.941406 593.414062 137.996094 594.203125 C 138.046875 594.996094 138.125 595.785156 138.226562 596.570312 C 138.332031 597.355469 138.460938 598.140625 138.613281 598.917969 C 138.765625 599.695312 138.945312 600.46875 139.148438 601.234375 C 139.351562 602 139.578125 602.757812 139.832031 603.511719 C 140.082031 604.261719 140.359375 605.003906 140.65625 605.738281 C 140.957031 606.472656 141.277344 607.195312 141.625 607.90625 C 141.96875 608.621094 142.339844 609.320312 142.730469 610.007812 C 143.121094 610.699219 143.53125 611.371094 143.964844 612.035156 C 144.398438 612.695312 144.855469 613.34375 145.332031 613.972656 C 145.804688 614.605469 146.300781 615.222656 146.816406 615.820312 C 147.332031 616.421875 147.863281 617.003906 148.417969 617.566406 C 148.96875 618.132812 149.539062 618.679688 150.125 619.207031 C 150.714844 619.734375 151.316406 620.242188 151.9375 620.730469 C 152.558594 621.214844 153.191406 621.683594 153.84375 622.128906 C 154.492188 622.578125 155.15625 623 155.832031 623.40625 C 156.511719 623.808594 157.199219 624.1875 157.902344 624.546875 C 158.601562 624.90625 159.316406 625.238281 160.039062 625.550781 C 160.761719 625.863281 161.496094 626.152344 162.234375 626.414062 C 162.976562 626.679688 163.726562 626.917969 164.484375 627.132812 C 165.242188 627.347656 166.003906 627.539062 166.773438 627.703125 C 167.542969 627.867188 168.316406 628.007812 169.09375 628.121094 C 169.871094 628.238281 170.652344 628.324219 171.4375 628.390625 C 172.21875 628.453125 173.003906 628.492188 173.792969 628.503906 C 174.578125 628.515625 175.363281 628.503906 176.148438 628.464844 C 176.933594 628.425781 177.71875 628.359375 178.5 628.269531 C 179.28125 628.179688 180.058594 628.0625 180.832031 627.921875 C 181.605469 627.78125 182.375 627.617188 183.136719 627.425781 C 183.898438 627.234375 184.65625 627.015625 185.40625 626.777344 C 186.15625 626.535156 186.894531 626.269531 187.628906 625.980469 C 188.359375 625.695312 189.082031 625.382812 189.796875 625.042969 C 190.507812 624.707031 191.207031 624.351562 191.898438 623.96875 C 192.585938 623.585938 193.261719 623.183594 193.925781 622.757812 C 194.589844 622.328125 195.238281 621.882812 195.875 621.414062 C 196.507812 620.945312 197.125 620.457031 197.730469 619.949219 C 198.332031 619.441406 198.917969 618.910156 199.488281 618.363281 C 200.058594 617.816406 200.609375 617.253906 201.144531 616.667969 C 201.675781 616.085938 202.191406 615.484375 202.683594 614.871094 C 203.179688 614.253906 203.652344 613.621094 204.109375 612.972656 C 204.5625 612.324219 204.996094 611.664062 205.40625 610.988281 L 196.929688 606.285156 C 196.621094 606.785156 196.292969 607.273438 195.953125 607.753906 C 195.609375 608.230469 195.253906 608.699219 194.878906 609.152344 C 194.507812 609.609375 194.121094 610.050781 193.722656 610.480469 C 193.320312 610.914062 192.90625 611.328125 192.480469 611.730469 C 192.050781 612.136719 191.613281 612.523438 191.160156 612.898438 C 190.707031 613.273438 190.246094 613.632812 189.769531 613.976562 C 189.292969 614.320312 188.808594 614.648438 188.3125 614.960938 C 187.816406 615.273438 187.308594 615.570312 186.792969 615.847656 C 186.277344 616.128906 185.753906 616.390625 185.222656 616.636719 C 184.691406 616.878906 184.152344 617.109375 183.605469 617.316406 C 183.058594 617.527344 182.503906 617.71875 181.945312 617.894531 C 181.386719 618.066406 180.824219 618.222656 180.253906 618.359375 C 179.683594 618.496094 179.113281 618.617188 178.535156 618.714844 C 177.960938 618.816406 177.378906 618.894531 176.796875 618.957031 C 176.214844 619.019531 175.632812 619.0625 175.050781 619.085938 C 174.464844 619.109375 173.878906 619.113281 173.296875 619.101562 C 172.710938 619.085938 172.125 619.050781 171.542969 619 C 170.960938 618.945312 170.382812 618.875 169.804688 618.785156 C 169.226562 618.695312 168.648438 618.585938 168.078125 618.457031 C 167.507812 618.328125 166.941406 618.183594 166.378906 618.019531 C 165.816406 617.855469 165.261719 617.671875 164.710938 617.46875 C 164.164062 617.269531 163.621094 617.050781 163.082031 616.8125 C 162.546875 616.578125 162.019531 616.324219 161.5 616.050781 C 160.980469 615.78125 160.46875 615.492188 159.96875 615.1875 C 159.46875 614.882812 158.976562 614.5625 158.496094 614.226562 C 158.015625 613.890625 157.546875 613.539062 157.089844 613.171875 C 156.628906 612.804688 156.183594 612.421875 155.75 612.027344 C 155.316406 611.632812 154.898438 611.222656 154.488281 610.796875 C 154.082031 610.375 153.6875 609.9375 153.308594 609.488281 C 152.929688 609.039062 152.566406 608.578125 152.214844 608.105469 C 151.867188 607.632812 151.53125 607.148438 151.214844 606.652344 C 150.894531 606.15625 150.59375 605.652344 150.304688 605.136719 C 150.019531 604.625 149.75 604.101562 149.496094 603.566406 C 149.246094 603.035156 149.007812 602.496094 148.792969 601.949219 C 148.574219 601.402344 148.371094 600.847656 148.191406 600.285156 C 148.007812 599.726562 147.84375 599.160156 147.695312 598.585938 C 147.550781 598.015625 147.421875 597.441406 147.3125 596.859375 C 147.203125 596.28125 147.113281 595.699219 147.042969 595.113281 C 146.96875 594.527344 146.917969 593.941406 146.882812 593.351562 C 146.847656 592.761719 146.832031 592.171875 146.835938 591.582031 C 146.839844 590.992188 146.863281 590.402344 146.902344 589.8125 C 146.945312 589.222656 147.003906 588.636719 147.085938 588.054688 C 147.164062 587.46875 147.261719 586.886719 147.378906 586.308594 C 147.492188 585.730469 147.628906 585.15625 147.78125 584.585938 C 147.933594 584.015625 148.105469 583.453125 148.296875 582.894531 C 148.484375 582.335938 148.691406 581.785156 148.917969 581.238281 C 149.140625 580.695312 149.382812 580.15625 149.640625 579.628906 C 149.902344 579.097656 150.175781 578.578125 150.46875 578.066406 C 150.761719 577.558594 151.070312 577.054688 151.394531 576.566406 C 151.71875 576.074219 152.058594 575.59375 152.414062 575.125 C 152.769531 574.65625 153.140625 574.199219 153.523438 573.753906 C 153.910156 573.3125 154.308594 572.878906 154.71875 572.460938 C 155.132812 572.042969 155.558594 571.636719 155.996094 571.246094 C 156.433594 570.855469 156.886719 570.480469 157.347656 570.117188 C 157.808594 569.757812 158.285156 569.410156 158.769531 569.082031 C 159.253906 568.75 159.746094 568.4375 160.253906 568.136719 C 160.757812 567.839844 161.269531 567.558594 161.792969 567.292969 C 162.316406 567.027344 162.847656 566.78125 163.386719 566.550781 C 163.925781 566.320312 164.472656 566.109375 165.023438 565.914062 C 165.574219 565.71875 166.132812 565.542969 166.695312 565.386719 C 167.261719 565.226562 167.828125 565.089844 168.402344 564.96875 C 168.972656 564.847656 169.550781 564.746094 170.128906 564.660156 C 170.707031 564.578125 171.289062 564.515625 171.871094 564.46875 C 172.457031 564.421875 173.039062 564.398438 173.625 564.390625 Z M 173.625 554.984375 "/><path d="M 157.523438 615.691406 L 171.929688 574.648438 C 173.058594 571.800781 174.191406 571.800781 175.320312 574.648438 L 189.726562 615.691406 L 182.101562 615.691406 L 178.710938 605.429688 L 168.539062 605.429688 L 165.148438 615.691406 Z M 170.660156 598.589844 L 176.589844 598.589844 L 173.625 588.328125 Z M 170.660156 598.589844 "/></symbol><symbol id="i-board" viewBox="0 0 24 24"><path d="M 12 8 C 12 8.2 12 8.4 11.9 8.6 C 11.9 8.8 11.8 9 11.8 9.1 C 11.7 9.3 11.6 9.5 11.5 9.7 C 11.4 9.8 11.3 10 11.1 10.1 C 11 10.3 10.8 10.4 10.7 10.5 C 10.5 10.6 10.3 10.7 10.1 10.8 C 10 10.8 9.8 10.9 9.6 10.9 C 9.4 11 9.2 11 9 11 C 8.8 11 8.6 11 8.4 10.9 C 8.2 10.9 8 10.8 7.9 10.8 C 7.7 10.7 7.5 10.6 7.3 10.5 C 7.2 10.4 7 10.3 6.9 10.1 C 6.7 10 6.6 9.8 6.5 9.7 C 6.4 9.5 6.3 9.3 6.2 9.1 C 6.2 9 6.1 8.8 6.1 8.6 C 6 8.4 6 8.2 6 8 C 6 7.8 6 7.6 6.1 7.4 C 6.1 7.2 6.2 7 6.2 6.9 C 6.3 6.7 6.4 6.5 6.5 6.3 C 6.6 6.2 6.7 6 6.9 5.9 C 7 5.7 7.2 5.6 7.3 5.5 C 7.5 5.4 7.7 5.3 7.9 5.2 C 8 5.2 8.2 5.1 8.4 5.1 C 8.6 5 8.8 5 9 5 C 9.2 5 9.4 5 9.6 5.1 C 9.8 5.1 10 5.2 10.1 5.2 C 10.3 5.3 10.5 5.4 10.7 5.5 C 10.8 5.6 11 5.7 11.1 5.9 C 11.3 6 11.4 6.2 11.5 6.3 C 11.6 6.5 11.7 6.7 11.8 6.9 C 11.8 7 11.9 7.2 11.9 7.4 C 12 7.6 12 7.8 12 8 Z M 12 8 M 19.5 9 C 19.5 9.3 19.4 9.7 19.3 10 C 19.2 10.3 19 10.5 18.8 10.8 C 18.5 11 18.3 11.2 18 11.3 C 17.7 11.4 17.3 11.5 17 11.5 C 16.7 11.5 16.3 11.4 16 11.3 C 15.7 11.2 15.5 11 15.2 10.8 C 15 10.5 14.8 10.3 14.7 10 C 14.6 9.7 14.5 9.3 14.5 9 C 14.5 8.7 14.6 8.3 14.7 8 C 14.8 7.7 15 7.5 15.2 7.2 C 15.5 7 15.7 6.8 16 6.7 C 16.3 6.6 16.7 6.5 17 6.5 C 17.3 6.5 17.7 6.6 18 6.7 C 18.3 6.8 18.5 7 18.8 7.2 C 19 7.5 19.2 7.7 19.3 8 C 19.4 8.3 19.5 8.7 19.5 9 Z M 19.5 9 M 3 20 C 3 16.7 5.7 14 9 14 C 12.3 14 15 16.7 15 20 M 15 14.5 C 18 14.5 21 16.3 21 20"/></symbol><symbol id="i-bylaws" viewBox="0 0 24 24"><path d="M 7 4 L 19 4 L 19 17 M 7 4 C 5.5 4 4.5 5 4.5 6.5 L 4.5 8 L 7 8 M 7 4 L 7 17.5 C 7 19.5 8 20.5 9.5 20.5 L 18 20.5 C 19.5 20.5 21 19.5 21 17 L 12 17 C 12 19.5 11 20.5 9.5 20.5 M 10.5 8.5 L 15.5 8.5 M 10.5 12 L 15.5 12"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M 4 20 L 20 20 M 7 20 L 7 14 M 12 20 L 12 6 M 17 20 L 17 11"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M 19 15.5 C 19 15.7 19 16 18.9 16.2 C 18.9 16.4 18.8 16.6 18.7 16.8 C 18.6 17.1 18.5 17.3 18.4 17.4 C 18.3 17.6 18.1 17.8 18 18 C 17.8 18.1 17.6 18.3 17.4 18.4 C 17.3 18.5 17.1 18.6 16.8 18.7 C 16.6 18.8 16.4 18.9 16.2 18.9 C 16 19 15.7 19 15.5 19 C 15.3 19 15 19 14.8 18.9 C 14.6 18.9 14.4 18.8 14.2 18.7 C 13.9 18.6 13.7 18.5 13.6 18.4 C 13.4 18.3 13.2 18.1 13 18 C 12.9 17.8 12.7 17.6 12.6 17.4 C 12.5 17.3 12.4 17.1 12.3 16.8 C 12.2 16.6 12.1 16.4 12.1 16.2 C 12 16 12 15.7 12 15.5 C 12 15.3 12 15 12.1 14.8 C 12.1 14.6 12.2 14.4 12.3 14.2 C 12.4 13.9 12.5 13.7 12.6 13.6 C 12.7 13.4 12.9 13.2 13 13 C 13.2 12.9 13.4 12.7 13.6 12.6 C 13.7 12.5 13.9 12.4 14.2 12.3 C 14.4 12.2 14.6 12.1 14.8 12.1 C 15 12 15.3 12 15.5 12 C 15.7 12 16 12 16.2 12.1 C 16.4 12.1 16.6 12.2 16.8 12.3 C 17.1 12.4 17.3 12.5 17.4 12.6 C 17.6 12.7 17.8 12.9 18 13 C 18.1 13.2 18.3 13.4 18.4 13.6 C 18.5 13.7 18.6 13.9 18.7 14.2 C 18.8 14.4 18.9 14.6 18.9 14.8 C 19 15 19 15.3 19 15.5 Z M 19 15.5 M 13 21 L 5 21 L 5 3 L 14 3 L 18 7 L 18 10 M 14 3 L 14 7 L 18 7 M 18 18 L 21 21 M 8 9 L 11 9 M 8 13 L 10 13"/></symbol><symbol id="i-comms" viewBox="0 0 24 24"><path d="M 4 10 L 4 14 L 7 14 L 16 19 L 16 5 L 7 10 Z M 7 14 L 8.5 20 L 11 20 M 19 9.5 C 19.9 10.1 20.4 11 20.4 12 C 20.4 13 19.9 13.9 19 14.5"/></symbol><symbol id="i-donor" viewBox="0 0 24 24"><path d="M 12 20 C 12 20 4 15 4 9.5 C 4 7 5.9 5 8.2 5 C 9.8 5 11.2 5.9 12 7.3 C 12.8 5.9 14.2 5 15.8 5 C 18.1 5 20 7 20 9.5 C 20 15 12 20 12 20 Z M 12 20"/></symbol><symbol id="i-grants" viewBox="0 0 24 24"><path d="M 21 12 C 21 12.6 20.9 13.2 20.8 13.8 C 20.7 14.3 20.5 14.9 20.3 15.4 C 20.1 16 19.8 16.5 19.5 17 C 19.2 17.5 18.8 17.9 18.4 18.4 C 17.9 18.8 17.5 19.2 17 19.5 C 16.5 19.8 16 20.1 15.4 20.3 C 14.9 20.5 14.3 20.7 13.8 20.8 C 13.2 20.9 12.6 21 12 21 C 11.4 21 10.8 20.9 10.2 20.8 C 9.7 20.7 9.1 20.5 8.6 20.3 C 8 20.1 7.5 19.8 7 19.5 C 6.5 19.2 6.1 18.8 5.6 18.4 C 5.2 17.9 4.8 17.5 4.5 17 C 4.2 16.5 3.9 16 3.7 15.4 C 3.5 14.9 3.3 14.3 3.2 13.8 C 3.1 13.2 3 12.6 3 12 C 3 11.4 3.1 10.8 3.2 10.2 C 3.3 9.7 3.5 9.1 3.7 8.6 C 3.9 8 4.2 7.5 4.5 7 C 4.8 6.5 5.2 6.1 5.6 5.6 C 6.1 5.2 6.5 4.8 7 4.5 C 7.5 4.2 8 3.9 8.6 3.7 C 9.1 3.5 9.7 3.3 10.2 3.2 C 10.8 3.1 11.4 3 12 3 C 12.6 3 13.2 3.1 13.8 3.2 C 14.3 3.3 14.9 3.5 15.4 3.7 C 16 3.9 16.5 4.2 17 4.5 C 17.5 4.8 17.9 5.2 18.4 5.6 C 18.8 6.1 19.2 6.5 19.5 7 C 19.8 7.5 20.1 8 20.3 8.6 C 20.5 9.1 20.7 9.7 20.8 10.2 C 20.9 10.8 21 11.4 21 12 Z M 21 12 M 12 7 L 12 17 M 15 9.2 C 14.4 8.4 13.3 8 12 8 C 10.3 8 9 8.8 9 10 C 9 11.2 10.3 11.7 12 12 C 13.7 12.3 15 12.8 15 14 C 15 15.2 13.7 16 12 16 C 10.7 16 9.6 15.6 9 14.8"/></symbol><symbol id="i-location" viewBox="0 0 24 24"><path d="M 14.5 9.5 C 14.5 9.8 14.4 10.2 14.3 10.5 C 14.2 10.8 14 11 13.8 11.3 C 13.5 11.5 13.3 11.7 13 11.8 C 12.7 11.9 12.3 12 12 12 C 11.7 12 11.3 11.9 11 11.8 C 10.7 11.7 10.5 11.5 10.2 11.3 C 10 11 9.8 10.8 9.7 10.5 C 9.6 10.2 9.5 9.8 9.5 9.5 C 9.5 9.2 9.6 8.8 9.7 8.5 C 9.8 8.2 10 8 10.2 7.7 C 10.5 7.5 10.7 7.3 11 7.2 C 11.3 7.1 11.7 7 12 7 C 12.3 7 12.7 7.1 13 7.2 C 13.3 7.3 13.5 7.5 13.8 7.7 C 14 8 14.2 8.2 14.3 8.5 C 14.4 8.8 14.5 9.2 14.5 9.5 Z M 14.5 9.5 M 12 21 C 12 21 5 15 5 9.5 C 5 9 5 8.6 5.1 8.1 C 5.2 7.7 5.4 7.2 5.5 6.8 C 5.7 6.4 5.9 6 6.2 5.6 C 6.4 5.2 6.7 4.9 7 4.6 C 7.4 4.2 7.7 3.9 8.1 3.7 C 8.5 3.4 8.9 3.2 9.3 3 C 9.7 2.9 10.2 2.7 10.6 2.6 C 11.1 2.5 11.5 2.5 12 2.5 C 12.5 2.5 12.9 2.5 13.4 2.6 C 13.8 2.7 14.3 2.9 14.7 3 C 15.1 3.2 15.5 3.4 15.9 3.7 C 16.3 3.9 16.6 4.2 16.9 4.6 C 17.3 4.9 17.6 5.2 17.8 5.6 C 18.1 6 18.3 6.4 18.5 6.8 C 18.6 7.2 18.8 7.7 18.9 8.1 C 19 8.6 19 9 19 9.5 C 19 15 12 21 12 21 Z M 12 21"/></symbol><symbol id="i-nonprofit" viewBox="0 0 24 24"><path d="M 4 20 L 20 20 M 6 20 L 6 10 M 10 20 L 10 10 M 14 20 L 14 10 M 18 20 L 18 10 M 3 10 L 12 4 L 21 10 Z M 3 10"/></symbol><symbol id="i-proposal" viewBox="0 0 24 24"><path d="M 14 3 L 6 3 L 6 21 L 18 21 L 18 7 Z M 14 3 L 14 7 L 18 7 M 8.5 17 C 9.7 14.5 10.5 14 10.8 14.8 C 11.1 15.7 10.4 17 11.4 17 C 12.2 17 12.4 16.1 13 16.1 C 13.5 16.1 13.5 17 14.2 17 L 15.2 17 M 9 10.5 L 14 10.5"/></symbol><symbol id="i-registration" viewBox="0 0 24 24"><path d="M 10.5 11 C 10.5 11.3 10.4 11.5 10.3 11.8 C 10.2 12 10.1 12.2 9.9 12.4 C 9.7 12.6 9.5 12.7 9.3 12.8 C 9 12.9 8.8 13 8.5 13 C 8.2 13 8 12.9 7.7 12.8 C 7.5 12.7 7.3 12.6 7.1 12.4 C 6.9 12.2 6.8 12 6.7 11.8 C 6.6 11.5 6.5 11.3 6.5 11 C 6.5 10.7 6.6 10.5 6.7 10.2 C 6.8 10 6.9 9.8 7.1 9.6 C 7.3 9.4 7.5 9.3 7.7 9.2 C 8 9.1 8.2 9 8.5 9 C 8.8 9 9 9.1 9.3 9.2 C 9.5 9.3 9.7 9.4 9.9 9.6 C 10.1 9.8 10.2 10 10.3 10.2 C 10.4 10.5 10.5 10.7 10.5 11 Z M 10.5 11 M 3 5 L 21 5 L 21 19 L 3 19 Z M 5.5 16 C 5.8 14.4 7 13.5 8.5 13.5 C 10 13.5 11.2 14.4 11.5 16 M 14 10 L 18 10 M 14 13.5 L 18 13.5"/></symbol><symbol id="i-research" viewBox="0 0 24 24"><path d="M 12 6 C 10 4.3 7 4 3 4 L 3 18 C 7 18 10 18.3 12 20 C 14 18.3 17 18 21 18 L 21 4 C 17 4 14 4.3 12 6 Z M 12 6 L 12 20"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M 17 10.5 C 17 10.9 17 11.3 16.9 11.8 C 16.8 12.2 16.7 12.6 16.5 13 C 16.3 13.4 16.1 13.8 15.9 14.1 C 15.7 14.5 15.4 14.8 15.1 15.1 C 14.8 15.4 14.5 15.7 14.1 15.9 C 13.8 16.1 13.4 16.3 13 16.5 C 12.6 16.7 12.2 16.8 11.8 16.9 C 11.3 17 10.9 17 10.5 17 C 10.1 17 9.7 17 9.2 16.9 C 8.8 16.8 8.4 16.7 8 16.5 C 7.6 16.3 7.2 16.1 6.9 15.9 C 6.5 15.7 6.2 15.4 5.9 15.1 C 5.6 14.8 5.3 14.5 5.1 14.1 C 4.9 13.8 4.7 13.4 4.5 13 C 4.3 12.6 4.2 12.2 4.1 11.8 C 4 11.3 4 10.9 4 10.5 C 4 10.1 4 9.7 4.1 9.2 C 4.2 8.8 4.3 8.4 4.5 8 C 4.7 7.6 4.9 7.2 5.1 6.9 C 5.3 6.5 5.6 6.2 5.9 5.9 C 6.2 5.6 6.5 5.3 6.9 5.1 C 7.2 4.9 7.6 4.7 8 4.5 C 8.4 4.3 8.8 4.2 9.2 4.1 C 9.7 4 10.1 4 10.5 4 C 10.9 4 11.3 4 11.8 4.1 C 12.2 4.2 12.6 4.3 13 4.5 C 13.4 4.7 13.8 4.9 14.1 5.1 C 14.5 5.3 14.8 5.6 15.1 5.9 C 15.4 6.2 15.7 6.5 15.9 6.9 C 16.1 7.2 16.3 7.6 16.5 8 C 16.7 8.4 16.8 8.8 16.9 9.2 C 17 9.7 17 10.1 17 10.5 Z M 17 10.5 M 15.5 15.5 L 21 21"/></symbol><symbol id="i-support" viewBox="0 0 24 24"><path d="M 21 12 C 21 12.3 21 12.7 20.9 13 C 20.9 13.3 20.8 13.7 20.7 14 C 20.6 14.3 20.5 14.7 20.4 15 C 20.3 15.3 20.1 15.6 20 15.9 C 19.8 16.2 19.6 16.5 19.4 16.7 C 19.2 17 19 17.3 18.8 17.5 C 18.5 17.8 18.3 18 18 18.2 C 17.7 18.4 17.5 18.6 17.2 18.8 C 16.9 19 16.6 19.1 16.3 19.3 C 16 19.4 15.7 19.5 15.3 19.6 C 15 19.7 14.7 19.8 14.3 19.8 C 14 19.9 13.7 19.9 13.3 19.9 C 13 20 12.7 20 12.3 19.9 C 12 19.9 11.6 19.8 11.3 19.8 C 11 19.7 10.7 19.6 10.3 19.5 C 10 19.4 9.7 19.3 9.4 19.1 L 4 20 L 5 15.4 C 4.9 14.9 4.8 14.3 4.8 13.8 C 4.8 13.3 4.9 12.7 5 12.2 C 5.1 11.7 5.2 11.2 5.4 10.7 C 5.6 10.2 5.8 9.7 6.1 9.2 C 6.4 8.8 6.8 8.4 7.1 8 C 7.5 7.6 7.9 7.3 8.4 7 C 8.8 6.7 9.3 6.4 9.8 6.2 C 10.3 6 10.8 5.8 11.3 5.7 C 11.8 5.6 12.4 5.5 12.9 5.5 C 13.4 5.5 14 5.6 14.5 5.7 C 15 5.8 15.5 5.9 16 6.1 C 16.5 6.3 17 6.5 17.5 6.8 C 17.9 7.1 18.3 7.5 18.7 7.8 C 19.1 8.2 19.4 8.6 19.7 9.1 C 20 9.5 20.3 10 20.5 10.5 C 20.7 11 20.9 11.5 21 12 Z M 21 12"/></symbol><symbol id="i-training" viewBox="0 0 24 24"><path d="M 3 4 L 21 4 M 5 4 L 5 15 L 19 15 L 19 4 M 12 15 L 12 18 M 8 21 L 12 18 L 16 21 M 9 11 L 9 9.5 M 12 11 L 12 7.5 M 15 11 L 15 8.5"/></symbol></svg>
+<div class="sx-top" id="topbar" role="banner"><div class="sx-wrap sx-bar">
+<a class="sx-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b> <small>MEDIA</small></span></a>
+<div class="sx-nav" role="navigation" aria-label="Main"><ul class="sx-menu"><li><a href="index.html#services">Services</a></li><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="shop.html">Guides and templates</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+<a class="sx-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a>
+<button class="sx-mb" type="button" aria-controls="sxDrawer" aria-expanded="false" aria-label="Open menu"><span></span></button>
+</div></div>
+<aside class="sx-drawer" id="sxDrawer" aria-label="Menu" aria-hidden="true"><button class="x" type="button" aria-label="Close menu">&times;</button><ul><li><a href="index.html#services">Services</a></li><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="shop.html">Guides and templates</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li></ul><a class="sx-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></aside>
+<div class="sx-scrim" id="sxScrim"></div>
+<div class="sx-progress" id="sxProgress" aria-hidden="true"></div>
+<main id="top">
+<section class="sx-hero k-hero" data-rise=".back, h1, .lede, .k-go">
+<div class="sx-spot" aria-hidden="true"></div>
+<div class="sx-wrap"><div>
+<a class="back" href="research.html">&larr; All research</a>
+<h1>The Civic <span>Toolkit</span></h1>
+<p class="lede">The records you need are public, but they're spread across hundreds of websites. I sorted 175 of them by what you're trying to find out.</p>
+<p class="k-go"><a class="sx-btn" href="#find">Search the 175 sources</a></p>
+</div><svg class="k-art" viewBox="0 0 500 480" role="img" aria-label="Illustration of a list of public records with a magnifying glass over it">
+<path d="M246 34A206 206 0 1 0 424.4 343" fill="none" stroke="#C97C5B" stroke-width="54"/>
+<g transform="translate(62 96)"><rect x="7" y="9" width="340" height="296" rx="7" fill="#15232F" opacity=".25"/><rect width="340" height="296" rx="7" fill="#fff"/><rect x="24" y="28" width="150" height="14" rx="7" fill="#1A2E40"/><rect x="24" y="54" width="92" height="6" rx="3" fill="#B55A3A"/><path d="M22 84H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="97" width="104" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="97" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="94" width="62" height="14" rx="7" fill="#B55A3A"/><path d="M22 118H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="131" width="78" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="131" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="128" width="46" height="14" rx="7" fill="#4A6475"/><path d="M22 152H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="165" width="118" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="165" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="162" width="56" height="14" rx="7" fill="#E9B79F"/><path d="M22 186H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="199" width="88" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="199" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="196" width="38" height="14" rx="7" fill="#B55A3A"/><path d="M22 220H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="233" width="98" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="233" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="230" width="60" height="14" rx="7" fill="#4A6475"/><path d="M22 254H318" stroke="#C5D0D6" stroke-width="1.2"/><rect x="26" y="267" width="70" height="8" rx="4" fill="#1A2E40"/><rect x="166" y="267" width="58" height="8" rx="4" fill="#C5D0D6"/><rect x="246" y="264" width="44" height="14" rx="7" fill="#E9B79F"/></g>
+<g><path d="M404 370L458 426" stroke="#B55A3A" stroke-width="22" stroke-linecap="round"/><circle cx="356" cy="318" r="66" fill="#FBF8F3" stroke="#B55A3A" stroke-width="15"/><rect x="314" y="290" width="84" height="12" rx="6" fill="#1A2E40"/><rect x="314" y="312" width="58" height="12" rx="6" fill="#B55A3A"/><rect x="314" y="334" width="72" height="12" rx="6" fill="#C5D0D6"/></g></svg></div></section>
+<section class="qs"><div class="sx-wrap"><h2>Start with <span>your question</span></h2><ul><li><a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener"><b>Is this charity real?</b><span>Check its tax status with the IRS.</span><i>IRS Tax Exempt Organization Search</i></a></li><li><a href="https://projects.propublica.org/nonprofits/" target="_blank" rel="noopener"><b>What does this nonprofit spend its money on?</b><span>Read its tax filings.</span><i>Nonprofit Explorer (ProPublica)</i></a></li><li><a href="https://www.usaspending.gov/" target="_blank" rel="noopener"><b>Who got this federal grant or contract?</b><span>Search by name, agency or place.</span><i>USAspending.gov</i></a></li><li><a href="https://www.fec.gov/data/receipts/individual-contributions/" target="_blank" rel="noopener"><b>Who gave to this candidate?</b><span>Search federal campaigns by donor, employer or ZIP.</span><i>Campaign donors (FEC)</i></a></li><li><a href="https://www.regulations.gov/" target="_blank" rel="noopener"><b>How do I comment on a new rule?</b><span>Find the rule and send your comment.</span><i>Regulations.gov</i></a></li><li><a href="https://echo.epa.gov/" target="_blank" rel="noopener"><b>Who is polluting near me?</b><span>Search by ZIP code.</span><i>Pollution enforcement search (EPA ECHO)</i></a></li><li><a href="https://openpaymentsdata.cms.gov/" target="_blank" rel="noopener"><b>Did a drug company pay my doctor?</b><span>Search by name.</span><i>Open Payments (CMS)</i></a></li><li><a href="https://banks.data.fdic.gov/bankfind-suite/" target="_blank" rel="noopener"><b>Is my bank insured?</b><span>Look it up with the FDIC.</span><i>BankFind (FDIC)</i></a></li></ul></div></section>
+<div class="sx-wrap ct">
+<h2 class="k-h">Search by <span>word or topic</span></h2>
+<div class="tools" id="find" role="search">
+<div class="f1"><label for="q">Search all 175 sources</label><span class="k-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Type a word" autocomplete="off"></span></div>
+<div class="f2"><label for="tp">Topic</label><select id="tp"><option value="">All topics</option><option value="follow-federal-money">Follow federal money (22)</option><option value="check-a-nonprofit">Check a nonprofit (5)</option><option value="check-a-company-or-bank">Check a company or bank (9)</option><option value="watch-public-officials">Watch public officials (8)</option><option value="request-records-and-comment-on-rules">Request records and comment on rules (10)</option><option value="courts-and-enforcement">Courts and enforcement (6)</option><option value="work-wages-and-immigration">Work, wages and immigration (11)</option><option value="health-and-safety">Health and safety (10)</option><option value="water-land-and-environment">Water, land and environment (19)</option><option value="economy-trade-and-local-data">Economy, trade and local data (17)</option><option value="find-grants-and-ways-to-serve">Find grants and ways to serve (19)</option><option value="archives-libraries-and-research">Archives, libraries and research (18)</option><option value="international-aid-and-human-rights">International aid and human rights (6)</option><option value="learn-to-use-public-data">Learn to use public data (15)</option></select></div>
+<label class="fl"><input type="checkbox" id="fl"> Florida only</label>
+<div class="k-try"><span>Try</span><button type="button">charity</button><button type="button">water</button><button type="button">visa</button><button type="button">hurricane</button></div>
+<p class="ct-n" id="n" aria-live="polite">175 sources</p>
+</div>
+<div class="cols">
+<div class="side" role="navigation" aria-label="Topics"><ul><li><a href="#follow-federal-money"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grants"/></svg><b>Follow federal money</b><span>22</span></a></li><li><a href="#check-a-nonprofit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><b>Check a nonprofit</b><span>5</span></a></li><li><a href="#check-a-company-or-bank"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nonprofit"/></svg><b>Check a company or bank</b><span>9</span></a></li><li><a href="#watch-public-officials"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg><b>Watch public officials</b><span>8</span></a></li><li><a href="#request-records-and-comment-on-rules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-support"/></svg><b>Request records and comment on rules</b><span>10</span></a></li><li><a href="#courts-and-enforcement"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bylaws"/></svg><b>Courts and enforcement</b><span>6</span></a></li><li><a href="#work-wages-and-immigration"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-registration"/></svg><b>Work, wages and immigration</b><span>11</span></a></li><li><a href="#health-and-safety"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-donor"/></svg><b>Health and safety</b><span>10</span></a></li><li><a href="#water-land-and-environment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-location"/></svg><b>Water, land and environment</b><span>19</span></a></li><li><a href="#economy-trade-and-local-data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><b>Economy, trade and local data</b><span>17</span></a></li><li><a href="#find-grants-and-ways-to-serve"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-proposal"/></svg><b>Find grants and ways to serve</b><span>19</span></a></li><li><a href="#archives-libraries-and-research"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-research"/></svg><b>Archives, libraries and research</b><span>18</span></a></li><li><a href="#international-aid-and-human-rights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-comms"/></svg><b>International aid and human rights</b><span>6</span></a></li><li><a href="#learn-to-use-public-data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-training"/></svg><b>Learn to use public data</b><span>15</span></a></li></ul></div>
+<div class="list">
+<section class="t" id="follow-federal-money"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grants"/></svg><div><h2>Follow <span>federal money</span></h2><p class="ti">See where tax money goes, from a single contract to the whole budget.</p></div><p class="tn"><b>22</b><span>sources</span></p></div><ul><li class="s" data-k="USASpending.gov federal grants recipients"><a href="https://www.usaspending.gov/" target="_blank" rel="noopener">USAspending.gov</a><p>Federal contracts, grants, loans and direct payments. Search by recipient, agency, place or award number.</p><small>usaspending.gov</small></li><li class="s" data-k="GAO Reports"><a href="https://www.gao.gov/" target="_blank" rel="noopener">Government Accountability Office</a><p>Audits and investigations of federal programs. Many have a one-page summary.</p><small>gao.gov</small></li><li class="s" data-k="CBO congress"><a href="https://www.cbo.gov/" target="_blank" rel="noopener">Congressional Budget Office</a><p>Cost estimates for bills in Congress, plus budget forecasts. Search by bill to see what it would cost.</p><small>cbo.gov</small></li><li class="s" data-k="Treasury Fiscal Data"><a href="https://fiscaldata.treasury.gov/" target="_blank" rel="noopener">Treasury Fiscal Data</a><p>Federal revenue, spending and debt data in one place. The best starting point for the big numbers.</p><small>fiscaldata.treasury.gov</small></li><li class="s" data-k="DOD Contract Announcements"><a href="https://www.defense.gov/News/Contracts/" target="_blank" rel="noopener">Defense Department contract announcements</a><p>New defense contracts, posted each business day around 5 pm Eastern. Covers awards of $7.5 million and up.</p><small>defense.gov</small></li><li class="s" data-k="DSCA Major Arms Sales"><a href="https://www.dsca.mil/press-media/major-arms-sales" target="_blank" rel="noopener">Major arms sales notices</a><p>Notices sent to Congress about proposed weapons sales to other countries. Filter by country.</p><small>dsca.mil</small></li><li class="s" data-k="Farm EWG"><a href="https://farm.ewg.org/index.php" target="_blank" rel="noopener">Farm subsidy database (EWG)</a><p>Who gets USDA farm subsidies and how much. Search by name or place.</p><small>farm.ewg.org</small></li><li class="s" data-k="GAO-23-106203 Report"><a href="https://files.gao.gov/reports/GAO-23-106203/index.html#appendix16" target="_blank" rel="noopener">GAO High-Risk Series report (2023)</a><p>GAO&#x27;s list of federal programs most open to waste and fraud. The link opens at appendix 16.</p><small>files.gao.gov</small></li><li class="s" data-k="GSA eLibrary"><a href="https://www.gsaelibrary.gsa.gov/ElibMain/home.do?footer=gsa" target="_blank" rel="noopener">GSA eLibrary</a><p>Which companies hold standing contracts to sell to federal agencies, and what they sell.</p><small>gsaelibrary.gsa.gov</small></li><li class="s" data-k="GSA Per Diem Rates"><a href="https://www.gsa.gov/travel/per-diem-rates" target="_blank" rel="noopener">Federal per diem rates</a><p>The most the government pays for lodging and meals on work trips, by city, ZIP and month. Rates change every October 1.</p><small>gsa.gov</small></li><li class="s" data-k="IT Dashboard"><a href="https://www.itdashboard.gov/" target="_blank" rel="noopener">IT Dashboard</a><p>What federal agencies spend on technology, project by project. A good place to spot projects in trouble.</p><small>itdashboard.gov</small></li><li class="s" data-k="PaymentAccuracy.gov"><a href="https://www.paymentaccuracy.gov/" target="_blank" rel="noopener">PaymentAccuracy.gov</a><p>Money the government paid by mistake, by agency and program.</p><small>paymentaccuracy.gov</small></li><li class="s" data-k="Performance.gov"><a href="https://www.performance.gov/" target="_blank" rel="noopener">Performance.gov</a><p>The goals agencies set for themselves and how they say it&#x27;s going.</p><small>performance.gov</small></li><li class="s" data-k="SAM.gov Contracting (formerly FPDS)"><a href="https://sam.gov/contracting" target="_blank" rel="noopener">SAM.gov contract data</a><p>Federal contracts open for bids and contracts already awarded. Replaces FPDS. Use the Data Bank for past contracts.</p><small>sam.gov</small></li><li class="s" data-k="SAM.gov Subaward Reports (formerly FSRS)"><a href="https://sam.gov/fsrs" target="_blank" rel="noopener">SAM.gov subaward reports</a><p>Who gets a share of a federal grant or contract after the main winner. Replaces FSRS.gov, which closed in March 2025.</p><small>sam.gov</small></li><li class="s" data-k="SAM.gov Subcontract Reports (formerly eSRS)"><a href="https://sam.gov/esrs" target="_blank" rel="noopener">SAM.gov subcontract reports</a><p>Reports on subcontracting under federal contracts. Replaces eSRS.gov, which closed in February 2026.</p><small>sam.gov</small></li><li class="s" data-k="Treasury Financial Report"><a href="https://fiscal.treasury.gov/resources/reports-statements" target="_blank" rel="noopener">Financial Report of the US Government</a><p>The government&#x27;s yearly financial statements, including what it owes later as well as what it spent this year.</p><small>fiscal.treasury.gov</small></li><li class="s" data-k="Treasury General Fund"><a href="https://fiscal.treasury.gov/accounting/general-fund" target="_blank" rel="noopener">Treasury General Fund</a><p>How the government&#x27;s main account works. Money coming in and going out passes through it.</p><small>fiscal.treasury.gov</small></li><li class="s" data-k="Treasury Monthly Statement"><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/receipts-of-the-u-s-government" target="_blank" rel="noopener">Monthly Treasury Statement</a><p>What the government took in and paid out each month. Newer than the yearly report.</p><small>fiscaldata.treasury.gov</small></li><li class="s" data-k="Treasury Pay.gov"><a href="https://fiscal.treasury.gov/payments-to-government/paygov" target="_blank" rel="noopener">Pay.gov background</a><p>How federal agencies collect money people owe them.</p><small>fiscal.treasury.gov</small></li><li class="s" data-k="Treasury TARP Data"><a href="https://home.treasury.gov/data/troubled-assets-relief-program" target="_blank" rel="noopener">Bank bailout records (TARP)</a><p>Reports and transactions from the 2008 bailout programs. The programs closed in September 2023, but the records are still there to download.</p><small>home.treasury.gov</small></li><li class="s" data-k="USPS OIG"><a href="https://www.uspsoig.gov/" target="_blank" rel="noopener">Postal Service Inspector General</a><p>Audits and investigations of the Postal Service. Search for reports about your local facility.</p><small>uspsoig.gov</small></li></ul></section>
+<section class="t" id="check-a-nonprofit"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><h2>Check a <span>nonprofit</span></h2><p class="ti">Look up a group before you give, volunteer or partner with it.</p></div><p class="tn"><b>5</b><span>sources</span></p></div><ul><li class="s" data-k="IRS Tax Exempt Organization Search charity charities nonprofit donate"><a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener">IRS Tax Exempt Organization Search</a><p>The official check on whether a group is tax-exempt, can take deductible gifts or has lost its status.</p><small>apps.irs.gov</small></li><li class="s" data-k="ProPublica Nonprofit Explorer charity charities nonprofit donate 990 salary"><a href="https://projects.propublica.org/nonprofits/" target="_blank" rel="noopener">Nonprofit Explorer (ProPublica)</a><p>Tax filings for nonprofits, free to read. See revenue, spending and what the top people are paid.</p><small>projects.propublica.org</small></li><li class="s" data-k="Federal Audit Clearinghouse charity charities nonprofit donate"><a href="https://www.fac.gov/" target="_blank" rel="noopener">Federal Audit Clearinghouse</a><p>Audits of nonprofits and governments that spend large amounts of federal money. Look for findings, which are the problems the auditor wrote up.</p><small>fac.gov</small></li><li class="s" data-k="IRS Exempt Org Bulk Data charity charities nonprofit donate 990"><a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads" target="_blank" rel="noopener">IRS nonprofit data downloads</a><p>Lists of every tax-exempt group by state, plus data from their tax filings. Best if you&#x27;re comfortable with spreadsheets.</p><small>irs.gov</small></li><li class="s" data-k="ProPublica 527 Explorer charity charities nonprofit donate"><a href="https://projects.propublica.org/527-explorer/" target="_blank" rel="noopener">527 Explorer (ProPublica)</a><p>Money raised and spent by 527 groups. These are political groups, not charities.</p><small>projects.propublica.org</small></li></ul></section>
+<section class="t" id="check-a-company-or-bank"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nonprofit"/></svg><div><h2>Check a <span>company or bank</span></h2><p class="ti">Find out who's behind a business and whether it's been in trouble.</p></div><p class="tn"><b>9</b><span>sources</span></p></div><ul><li class="s" data-k="FDIC BankFind Suite"><a href="https://banks.data.fdic.gov/bankfind-suite/" target="_blank" rel="noopener">BankFind (FDIC)</a><p>Check that a bank is FDIC insured, then see its finances, mergers and history.</p><small>banks.data.fdic.gov</small></li><li class="s" data-k="CFPB Consumer Complaint Database"><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" target="_blank" rel="noopener">Consumer complaint database (CFPB)</a><p>Millions of complaints about banks, lenders and credit bureaus, with company responses. Filter by company, product or state.</p><small>consumerfinance.gov</small></li><li class="s" data-k="California SOS Business Search"><a href="https://bizfileonline.sos.ca.gov/queue/business" target="_blank" rel="noopener">California business search</a><em>California</em><p>Who registered a California company, when, and whether it&#x27;s active.</p><small>bizfileonline.sos.ca.gov</small></li><li class="s" data-k="FAA Aircraft Registry airplane jet"><a href="https://registry.faa.gov/aircraftinquiry/" target="_blank" rel="noopener">Aircraft registry (FAA)</a><p>Who owns a plane, looked up by tail number. Owners are often companies, so search the company next.</p><small>registry.faa.gov</small></li><li class="s" data-k="Federal Reserve Enforcement Actions"><a href="https://www.federalreserve.gov/supervisionreg/enforcementactions.htm" target="_blank" rel="noopener">Federal Reserve enforcement actions</a><p>Orders against banks and bankers the Fed supervises. Search by name, date or type.</p><small>federalreserve.gov</small></li><li class="s" data-k="FinCEN SAR Stats"><a href="https://www.fincen.gov/reports/sar-stats" target="_blank" rel="noopener">Suspicious activity report counts (FinCEN)</a><p>How many suspicious activity reports banks and other businesses file, by industry and type. Totals only, since single reports are secret.</p><small>fincen.gov</small></li><li class="s" data-k="NCUA Credit Union Research"><a href="https://mapping.ncua.gov/" target="_blank" rel="noopener">Credit union search (NCUA)</a><p>Find any federally insured credit union and look into its record.</p><small>mapping.ncua.gov</small></li><li class="s" data-k="OCC Enforcement Action Search"><a href="https://apps.occ.gov/EASearch/" target="_blank" rel="noopener">National bank enforcement actions (OCC)</a><p>Orders against national banks and federal savings associations since August 1989.</p><small>apps.occ.gov</small></li><li class="s" data-k="OFAC Sanctions List Search"><a href="https://sanctionssearch.ofac.treas.gov/" target="_blank" rel="noopener">Sanctions list search (OFAC)</a><p>Check whether a person or company is under US sanctions. It catches close spellings too.</p><small>sanctionssearch.ofac.treas.gov</small></li></ul></section>
+<section class="t" id="watch-public-officials"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg><div><h2>Watch <span>public officials</span></h2><p class="ti">See who pays for campaigns, who lobbies and what officials own.</p></div><p class="tn"><b>8</b><span>sources</span></p></div><ul><li class="s" data-k="FEC Individual Contributions donations politician election"><a href="https://www.fec.gov/data/receipts/individual-contributions/" target="_blank" rel="noopener">Campaign donors (FEC)</a><p>Who gave to federal campaigns. Search by donor name, employer, job or ZIP code.</p><small>fec.gov</small></li><li class="s" data-k="Lobbying Disclosure (LDA.gov) lobbyist"><a href="https://lda.gov/" target="_blank" rel="noopener">Lobbying disclosures</a><p>Who is paying lobbyists, how much and on which issues. This site replaced the Senate&#x27;s lobbying page in 2026.</p><small>lda.gov</small></li><li class="s" data-k="Federal Workforce Data (formerly FedScope)"><a href="https://data.opm.gov/" target="_blank" rel="noopener">Federal workforce data</a><p>How many people work for the federal government, by agency, job and place. Replaces FedScope.</p><small>data.opm.gov</small></li><li class="s" data-k="House Financial Disclosures congress representative stock"><a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">House financial disclosures</a><p>What House members and senior staff own, owe and earn, plus their stock trades.</p><small>disclosures-clerk.house.gov</small></li><li class="s" data-k="House Statements of Disbursements"><a href="https://www.house.gov/the-house-explained/open-government/statement-of-disbursements" target="_blank" rel="noopener">House office spending</a><p>What each House office and committee spends, line by line, every quarter. The spreadsheet files are easier to use than the PDFs.</p><small>house.gov</small></li><li class="s" data-k="OGE"><a href="https://www.oge.gov/" target="_blank" rel="noopener">Office of Government Ethics</a><p>Ethics rules for the executive branch, with guides for the public.</p><small>oge.gov</small></li><li class="s" data-k="OGE Individual Disclosures Search cabinet"><a href="https://www.oge.gov/web/oge.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm" target="_blank" rel="noopener">Executive branch financial disclosures</a><p>What top federal officials own and who paid them. Search by name.</p><small>oge.gov</small></li><li class="s" data-k="Oversight.gov"><a href="https://www.oversight.gov/" target="_blank" rel="noopener">Oversight.gov</a><p>Inspector general reports from across the government. Check the open recommendations to see fixes agencies haven&#x27;t made yet.</p><small>oversight.gov</small></li></ul><p class=tm>Want a seat yourself? Read <a href="join-a-government-board.html">How to Join a Government Board</a>.</p></section>
+<section class="t" id="request-records-and-comment-on-rules"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-support"/></svg><div><h2>Request records and <span>comment on rules</span></h2><p class="ti">Ask for government records, and have your say before a rule is final.</p></div><p class="tn"><b>10</b><span>sources</span></p></div><ul><li class="s" data-k="Regulations.gov"><a href="https://www.regulations.gov/" target="_blank" rel="noopener">Regulations.gov</a><p>Comment on a proposed federal rule. Your comment becomes part of the public record.</p><small>regulations.gov</small></li><li class="s" data-k="Federal Register"><a href="https://www.federalregister.gov/" target="_blank" rel="noopener">Federal Register</a><p>New rules, proposed rules and public meeting notices, published every business day. Sign up for email alerts on a topic.</p><small>federalregister.gov</small></li><li class="s" data-k="FOIA.gov freedom of information records request"><a href="https://www.foia.gov/" target="_blank" rel="noopener">FOIA.gov</a><p>Find the right agency contact and ask for federal records. You can also compare how quickly agencies answer.</p><small>foia.gov</small></li><li class="s" data-k="FCC ECFS"><a href="https://www.fcc.gov/ecfs/search/search-filings" target="_blank" rel="noopener">FCC comments and filings</a><p>Read or file comments on phone, internet and TV rules. Goes back to 1992.</p><small>fcc.gov</small></li><li class="s" data-k="FERC eLibrary"><a href="https://elibrary.ferc.gov/eLibrary/search" target="_blank" rel="noopener">Energy filings (FERC)</a><p>Filings and orders on pipelines, power lines and energy rates. Search by docket number or company.</p><small>elibrary.ferc.gov</small></li><li class="s" data-fl data-k="Florida Administrative Code"><a href="https://www.flrules.org/gateway/browse.asp?toType=r" target="_blank" rel="noopener">Florida Administrative Code</a><em>Florida</em><p>The rules Florida&#x27;s state agencies follow. Browse by agency.</p><small>flrules.org</small></li><li class="s" data-k="GovInfo"><a href="https://www.govinfo.gov/" target="_blank" rel="noopener">GovInfo</a><p>Official copies of federal laws, rules, budgets and congressional records.</p><small>govinfo.gov</small></li><li class="s" data-k="RegInfo.gov"><a href="https://www.reginfo.gov/public/do/PRAMain" target="_blank" rel="noopener">RegInfo.gov</a><p>Rules the White House is reviewing before they come out. An early look at what&#x27;s coming.</p><small>reginfo.gov</small></li><li class="s" data-k="State Dept FOIA Reading Room foia"><a href="https://foia.state.gov/" target="_blank" rel="noopener">State Department released records</a><p>More than 80,000 released documents, including diplomatic cables.</p><small>foia.state.gov</small></li><li class="s" data-k="Surface Transportation Board"><a href="https://www.stb.gov/" target="_blank" rel="noopener">Surface Transportation Board</a><p>Filings and decisions on railroad rates, mergers and closing rail lines.</p><small>stb.gov</small></li></ul></section>
+<section class="t" id="courts-and-enforcement"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bylaws"/></svg><div><h2>Courts and <span>enforcement</span></h2><p class="ti">Look up cases, orders and court numbers.</p></div><p class="tn"><b>6</b><span>sources</span></p></div><ul><li class="s" data-k="PACER Case Locator lawsuit court records"><a href="https://pcl.uscourts.gov/" target="_blank" rel="noopener">Federal court case search (PACER)</a><p>Find federal civil, criminal and bankruptcy cases by name. You need an account and pay by the page, but charges are waived if you use $30 or less in a quarter.</p><small>pcl.uscourts.gov</small></li><li class="s" data-k="SEC EDGAR Full-Text Search stock annual report 10-K"><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Company filings search (SEC EDGAR)</a><p>Search the words inside public company filings since 2001. Put exact phrases in quotation marks.</p><small>sec.gov</small></li><li class="s" data-k="BOP Inmate Locator"><a href="https://www.bop.gov/inmateloc/" target="_blank" rel="noopener">Federal inmate locator</a><p>Where a federal inmate is held and their projected release date. Goes back to 1982.</p><small>bop.gov</small></li><li class="s" data-k="GAO Bid Protest Docket"><a href="https://www.gao.gov/legal/bid-protests" target="_blank" rel="noopener">Bid protest docket (GAO)</a><p>Challenges from companies that say a federal contract was awarded unfairly. Covers the last 12 months.</p><small>gao.gov</small></li><li class="s" data-k="NCJRS Virtual Library"><a href="https://ojp.gov/ncjrs-virtual-library/search" target="_blank" rel="noopener">Justice research library (NCJRS)</a><p>Federal library of research on crime, courts, victims and corrections.</p><small>ojp.gov</small></li><li class="s" data-k="US Courts Data Tables"><a href="https://www.uscourts.gov/statistics-reports/caseload-statistics-data-tables" target="_blank" rel="noopener">Federal court statistics</a><p>How many cases federal courts handle, by type and place. Most tables download as spreadsheets.</p><small>uscourts.gov</small></li></ul><p class=tm>Need to report something? My <a href="reporting-guide.html">reporting guide</a> lists 28 federal complaint channels.</p></section>
+<section class="t" id="work-wages-and-immigration"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-registration"/></svg><div><h2>Work, wages and <span>immigration</span></h2><p class="ti">Check an employer, compare pay and find immigration numbers.</p></div><p class="tn"><b>11</b><span>sources</span></p></div><ul><li class="s" data-k="BLS inflation salary"><a href="https://www.bls.gov/" target="_blank" rel="noopener">Bureau of Labor Statistics</a><p>Jobs, wages, prices and unemployment.</p><small>bls.gov</small></li><li class="s" data-k="Labor Department Open Data Portal OSHA workplace safety employer"><a href="https://data.dol.gov/" target="_blank" rel="noopener">Labor Department enforcement data</a><p>Safety, mine and wage cases against employers, with penalties. Look up a company before you work for it.</p><small>data.dol.gov</small></li><li class="s" data-k="BLS QCEW salary pay"><a href="https://www.bls.gov/cew/" target="_blank" rel="noopener">County jobs and wages (BLS)</a><p>Jobs and pay by county and industry, covering more than 95% of US jobs.</p><small>bls.gov</small></li><li class="s" data-k="CBP Stats"><a href="https://www.cbp.gov/newsroom/stats" target="_blank" rel="noopener">Customs and Border Protection statistics</a><p>Border encounters and seizures by year.</p><small>cbp.gov</small></li><li class="s" data-k="DOL OFLC Disclosure Data immigration jobs"><a href="https://www.dol.gov/agencies/eta/foreign-labor/performance" target="_blank" rel="noopener">Work visa employer data</a><p>Which employers asked to hire workers through H-1B, H-2A, H-2B and green card programs, where and at what pay.</p><small>dol.gov</small></li><li class="s" data-k="EEOC Data"><a href="https://www.eeoc.gov/data" target="_blank" rel="noopener">Job discrimination data (EEOC)</a><p>Discrimination charges and lawsuits by year and type.</p><small>eeoc.gov</small></li><li class="s" data-k="EOIR Immigration Court Data"><a href="https://www.justice.gov/eoir/foia-library-0" target="_blank" rel="noopener">Immigration court data</a><p>Case records from immigration courts, updated monthly. These are very large files, so you&#x27;ll need data tools.</p><small>justice.gov</small></li><li class="s" data-k="ICE Detention Statistics"><a href="https://www.ice.gov/detain/detention-management" target="_blank" rel="noopener">ICE detention statistics</a><p>How many people are in immigration detention and where. ICE has to publish this.</p><small>ice.gov</small></li><li class="s" data-k="LEHD OnTheMap"><a href="https://onthemap.ces.census.gov/" target="_blank" rel="noopener">OnTheMap (Census)</a><p>A map of where workers live and where they work.</p><small>onthemap.ces.census.gov</small></li><li class="s" data-k="NLRB Case Search"><a href="https://www.nlrb.gov/search/case" target="_blank" rel="noopener">Union and labor case search (NLRB)</a><p>Union elections and unfair labor practice cases. Search by company or union.</p><small>nlrb.gov</small></li><li class="s" data-k="USCIS Immigration Data"><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data" target="_blank" rel="noopener">Immigration application data (USCIS)</a><p>How many visa, green card and citizenship applications come in and what happens to them.</p><small>uscis.gov</small></li></ul></section>
+<section class="t" id="health-and-safety"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-donor"/></svg><div><h2>Health and <span>safety</span></h2><p class="ti">Look up doctors, medicines, disasters and accidents.</p></div><p class="tn"><b>10</b><span>sources</span></p></div><ul><li class="s" data-k="CMS Open Payments physician pharma"><a href="https://openpaymentsdata.cms.gov/" target="_blank" rel="noopener">Open Payments (CMS)</a><p>What drug and device companies paid your doctor. Search by name.</p><small>openpaymentsdata.cms.gov</small></li><li class="s" data-k="MedlinePlus"><a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a><p>Plain-language health information from the National Institutes of Health.</p><small>medlineplus.gov</small></li><li class="s" data-k="OpenFEMA hurricane"><a href="https://www.fema.gov/about/openfema/data-sets" target="_blank" rel="noopener">Disaster and flood insurance data (FEMA)</a><p>Declared disasters since 1953, with aid and flood insurance data.</p><small>fema.gov</small></li><li class="s" data-k="ClinicalTrials.gov"><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a><p>Medical studies in the US and abroad. Find ones looking for volunteers, or read the results.</p><small>clinicaltrials.gov</small></li><li class="s" data-k="CMS Provider Data"><a href="https://data.cms.gov/" target="_blank" rel="noopener">Medicare and Medicaid data (CMS)</a><p>Spending, quality and enrollment data for health care providers.</p><small>data.cms.gov</small></li><li class="s" data-k="FDA Warning Letters"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters" target="_blank" rel="noopener">FDA warning letters</a><p>Letters telling companies they broke the rules on food, drugs or devices. Search by company or problem.</p><small>fda.gov</small></li><li class="s" data-k="FRA Railroad Safety Data"><a href="https://safetydata.fra.dot.gov/" target="_blank" rel="noopener">Railroad safety data</a><p>Train accidents and railroad crossing crashes. Look up a crossing near you.</p><small>safetydata.fra.dot.gov</small></li><li class="s" data-k="HRSA Data Warehouse clinic dentist"><a href="https://data.hrsa.gov/" target="_blank" rel="noopener">Health center and shortage area data (HRSA)</a><p>Find health centers and see which areas are short on doctors, dentists and mental health care.</p><small>data.hrsa.gov</small></li><li class="s" data-k="MSHA Mine Data Retrieval"><a href="https://www.msha.gov/data-and-reports/mine-data-retrieval-system" target="_blank" rel="noopener">Mine safety records (MSHA)</a><p>Owners, inspections, accidents and violations for each US mine.</p><small>msha.gov</small></li><li class="s" data-k="NTSB CAROL airplane aviation"><a href="https://my.ntsb.gov/basic" target="_blank" rel="noopener">Crash investigations (NTSB)</a><p>Plane crashes since 1962, plus other transportation crashes since 2010. Search by tail number.</p><small>my.ntsb.gov</small></li></ul></section>
+<section class="t" id="water-land-and-environment"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-location"/></svg><div><h2>Water, land and <span>environment</span></h2><p class="ti">Find out what's in the water, who's drilling and what's planned for public land.</p></div><p class="tn"><b>19</b><span>sources</span></p></div><ul><li class="s" data-k="EPA ECHO water air factory drinking water"><a href="https://echo.epa.gov/" target="_blank" rel="noopener">Pollution enforcement search (EPA ECHO)</a><p>Inspections, violations and fines for more than 1 million sites. Search by ZIP code to see what&#x27;s near you.</p><small>echo.epa.gov</small></li><li class="s" data-k="USGS Water Data flood stream"><a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">Water data (USGS)</a><p>River levels, groundwater and water quality readings, many of them live.</p><small>waterdata.usgs.gov</small></li><li class="s" data-k="BLM ePlanning"><a href="https://eplanning.blm.gov/" target="_blank" rel="noopener">BLM project search</a><p>Projects proposed on public land. Search by name, number or state, and look for open comment periods.</p><small>eplanning.blm.gov</small></li><li class="s" data-k="American Trails BLM Blueprint"><a href="https://www.americantrails.org/resources/the-bureau-of-land-managements-blueprint-for-21st-century-outdoor-recreation" target="_blank" rel="noopener">BLM recreation plan (American Trails)</a><p>The Bureau of Land Management&#x27;s plan for outdoor recreation on public land.</p><small>americantrails.org</small></li><li class="s" data-k="BLM Public Rooms"><a href="https://www.blm.gov/public-rooms" target="_blank" rel="noopener">BLM public rooms</a><p>Offices where you can look at public land records in person.</p><small>blm.gov</small></li><li class="s" data-k="BOEM Data Center - Plans"><a href="https://www.data.boem.gov/Plans/Plans/Default.aspx" target="_blank" rel="noopener">Offshore drilling plans (BOEM)</a><p>Plans oil and gas companies file before they explore or drill offshore.</p><small>data.boem.gov</small></li><li class="s" data-k="BOEM Deepwater Fields"><a href="https://www.data.boem.gov/Other/DataTables/DeepQualFields.aspx" target="_blank" rel="noopener">Deepwater oil and gas fields (BOEM)</a><p>A table of deepwater fields in federal waters.</p><small>data.boem.gov</small></li><li class="s" data-k="BOEM Geological &amp; Geophysical Data"><a href="https://www.boem.gov/oil-gas-energy/resource-evaluation/geological-and-geophysical-data-gulf-america-ocs-region" target="_blank" rel="noopener">Gulf seabed survey data (BOEM)</a><p>Data from surveys of what lies under the Gulf seafloor.</p><small>boem.gov</small></li><li class="s" data-fl data-k="Florida Ecological Greenways Network Dashboard"><a href="https://ufl.maps.arcgis.com/apps/dashboards/0caf1487f546449899e2ceda01484a9b" target="_blank" rel="noopener">Florida Ecological Greenways map</a><em>Florida</em><p>A map of connected natural lands across Florida.</p><small>ufl.maps.arcgis.com</small></li><li class="s" data-fl data-k="Florida Greenways and Trails"><a href="https://geodata.dep.state.fl.us/datasets/FDEP::florida-greenways-and-trails-system-land-trail-priorities/about" target="_blank" rel="noopener">Florida trail map data</a><em>Florida</em><p>State map files for greenways and trails, free to download.</p><small>geodata.dep.state.fl.us</small></li><li class="s" data-fl data-k="Florida Greenways Plan"><a href="https://floridadep.gov/parks/ogt/content/florida-greenways-and-trails-system-plan-and-maps" target="_blank" rel="noopener">Florida Greenways and Trails System Plan</a><em>Florida</em><p>The state&#x27;s trail plan and maps. Read it with the map data above.</p><small>floridadep.gov</small></li><li class="s" data-k="IOCM Seabed 2030"><a href="https://iocm.noaa.gov/seabed-2030-bathymetry.html" target="_blank" rel="noopener">Seabed 2030 progress (NOAA)</a><p>How much of the seafloor has been mapped so far.</p><small>iocm.noaa.gov</small></li><li class="s" data-k="MarineTraffic AIS"><a href="https://www.marinetraffic.com/en/ais/home/centerx:-85.5/centery:27.3/zoom:6" target="_blank" rel="noopener">MarineTraffic</a><p>Live ship locations. Click a ship to see its name and where it&#x27;s headed.</p><small>marinetraffic.com</small></li><li class="s" data-k="NCEI Gulf Data Atlas"><a href="https://www.ncei.noaa.gov/maps/gulf-data-atlas/atlas.htm?plate=Offshore%20Structures" target="_blank" rel="noopener">Gulf Data Atlas: offshore structures</a><p>A map of oil and gas platforms in the Gulf.</p><small>ncei.noaa.gov</small></li><li class="s" data-k="NOAA Incidental Take Authorization"><a href="https://www.fisheries.noaa.gov/action/incidental-take-authorization-oil-and-gas-industry-geophysical-survey-activity-gulf-mexico" target="_blank" rel="noopener">Gulf oil and gas survey approval (NOAA)</a><p>The approval that covers harm to marine mammals during oil and gas surveys in the Gulf.</p><small>fisheries.noaa.gov</small></li><li class="s" data-k="NOAA Marine Mammal Authorization"><a href="https://www.fisheries.noaa.gov/marine-mammal-protection/issued-letters-authorization-oil-and-gas-industry-geophysical-survey" target="_blank" rel="noopener">Gulf survey letters (NOAA)</a><p>The letters issued to each company surveying under that approval.</p><small>fisheries.noaa.gov</small></li><li class="s" data-k="OpenStreetMap and Trails PDF"><a href="https://material-civet.files.svdcdn.com/production/images/documents/openstreetmap-and-trails-new-collaborations-for-responsible-recreation.pdf?dm=1720021469" target="_blank" rel="noopener">OpenStreetMap and trails</a><p>A paper on trail groups and volunteer mapmakers working together. Opens a PDF.</p><small>material-civet.files.svdcdn.com</small></li><li class="s" data-k="USGS Earthquake Hazards"><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">Earthquake map (USGS)</a><p>Earthquakes around the world, live and in the past.</p><small>earthquake.usgs.gov</small></li><li class="s" data-k="USGS.gov"><a href="https://www.usgs.gov/" target="_blank" rel="noopener">US Geological Survey</a><p>Maps and science on water, land and natural hazards.</p><small>usgs.gov</small></li></ul><p class=tm>See these records in use in my brief on <a href="water-quality-dubois-park.html">water quality at Dubois Park</a>.</p></section>
+<section class="t" id="economy-trade-and-local-data"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><div><h2>Economy, trade and <span>local data</span></h2><p class="ti">Get numbers on your county, your industry or another country.</p></div><p class="tn"><b>17</b><span>sources</span></p></div><ul><li class="s" data-k="FRED (St. Louis Fed)"><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED (St. Louis Fed)</a><p>Hundreds of thousands of charts on the economy that you can change and download.</p><small>fred.stlouisfed.org</small></li><li class="s" data-k="BEA Regional Data"><a href="https://apps.bea.gov/regional/" target="_blank" rel="noopener">State and county income data (BEA)</a><p>Income, jobs and economic output for states, counties and metro areas.</p><small>apps.bea.gov</small></li><li class="s" data-k="Census Bureau Trade Data"><a href="https://www.census.gov/foreign-trade/index.html" target="_blank" rel="noopener">US trade data (Census)</a><p>What the US imports and exports, by product and country.</p><small>census.gov</small></li><li class="s" data-k="Census Business Builder"><a href="https://www.census.gov/data/data-tools/cbb.html" target="_blank" rel="noopener">Census Business Builder</a><p>Customers and competing businesses in the area you pick. Helpful for a business plan or needs statement.</p><small>census.gov</small></li><li class="s" data-k="Census County Business Patterns"><a href="https://www.census.gov/programs-surveys/cbp/data.html" target="_blank" rel="noopener">County Business Patterns (Census)</a><p>How many businesses, jobs and how much payroll, by county, ZIP and industry.</p><small>census.gov</small></li><li class="s" data-k="EF English Proficiency Index"><a href="https://www.ef.com/wwen/epi/" target="_blank" rel="noopener">English Proficiency Index (EF)</a><p>A yearly ranking of how well people in each country speak English, from a language school company.</p><small>ef.com</small></li><li class="s" data-k="Export Solutions (Trade.gov)"><a href="https://www.trade.gov/export-solutions" target="_blank" rel="noopener">Export help (Trade.gov)</a><p>Help for US businesses that want to sell in other countries.</p><small>trade.gov</small></li><li class="s" data-k="Federal Reserve Beige Book"><a href="https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm" target="_blank" rel="noopener">Beige Book (Federal Reserve)</a><p>What businesses are saying about the economy in each of the 12 Fed districts. Comes out eight times a year.</p><small>federalreserve.gov</small></li><li class="s" data-k="HUD USER rent section 8 low income"><a href="https://www.huduser.gov/portal/" target="_blank" rel="noopener">Housing data (HUD)</a><p>Fair market rents, affordable housing and other housing research.</p><small>huduser.gov</small></li><li class="s" data-k="IRS SOI Tax Stats"><a href="https://www.irs.gov/statistics" target="_blank" rel="noopener">Tax statistics (IRS)</a><p>Totals from the tax returns of people, companies and nonprofits.</p><small>irs.gov</small></li><li class="s" data-k="NAICS"><a href="https://www.census.gov/naics/?58967?yearbck=2022" target="_blank" rel="noopener">Industry codes (NAICS)</a><p>Find the code for your line of work. Federal contracts use these codes.</p><small>census.gov</small></li><li class="s" data-k="National Travel and Tourism Office"><a href="https://www.trade.gov/national-travel-and-tourism-office" target="_blank" rel="noopener">US tourism data</a><p>Visitors to the US, what they spend and where they come from.</p><small>trade.gov</small></li><li class="s" data-k="OEC World"><a href="https://oec.world/en" target="_blank" rel="noopener">Trade by country (OEC)</a><p>Charts of what each country buys and sells.</p><small>oec.world</small></li><li class="s" data-k="UNWTO Tourism Dashboard"><a href="https://www.unwto.org/tourism-data/un-tourism-tourism-dashboard" target="_blank" rel="noopener">World tourism dashboard (UN Tourism)</a><p>Visitor numbers and spending around the world.</p><small>unwto.org</small></li><li class="s" data-k="USDA Market News"><a href="https://www.ams.usda.gov/market-news" target="_blank" rel="noopener">Farm market prices (USDA)</a><p>Wholesale prices for crops, meat and dairy.</p><small>ams.usda.gov</small></li><li class="s" data-k="USDA Quick Stats"><a href="https://quickstats.nass.usda.gov/" target="_blank" rel="noopener">Farm statistics (USDA Quick Stats)</a><p>Acres planted, yields and production by crop and place.</p><small>quickstats.nass.usda.gov</small></li><li class="s" data-k="USITC Gravity Data"><a href="https://www.usitc.gov/data/gravity/dgd.htm" target="_blank" rel="noopener">Trade research data (USITC)</a><p>A dataset for studying trade between countries. Made for researchers.</p><small>usitc.gov</small></li></ul></section>
+<section class="t" id="find-grants-and-ways-to-serve"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-proposal"/></svg><div><h2>Find grants and <span>ways to serve</span></h2><p class="ti">Find funding, volunteer work and grant review panels.</p></div><p class="tn"><b>19</b><span>sources</span></p></div><ul><li class="s" data-k="Grants.gov grant grants funding"><a href="https://www.grants.gov/" target="_blank" rel="noopener">Grants.gov</a><p>Where federal agencies post grants. Sign up for email alerts by agency or topic.</p><small>grants.gov</small></li><li class="s" data-k="SAM.gov grant grants funding"><a href="https://sam.gov/content/home" target="_blank" rel="noopener">SAM.gov</a><p>Register here before you apply for a federal grant or bid on a contract. It&#x27;s free, so don&#x27;t pay anyone who says there&#x27;s a fee.</p><small>sam.gov</small></li><li class="s" data-k="Volunteer.gov grant grants funding volunteer"><a href="https://www.volunteer.gov/s/" target="_blank" rel="noopener">Volunteer.gov</a><p>Volunteer jobs with federal agencies, mostly in parks and on public land.</p><small>volunteer.gov</small></li><li class="s" data-k="BLM Artist-in-Residence grant grants funding"><a href="https://www.blm.gov/get-involved/artist-in-residence/air-sites" target="_blank" rel="noopener">Artist residencies on public land (BLM)</a><p>Places where artists can stay and work on public land.</p><small>blm.gov</small></li><li class="s" data-k="Bloomberg Philanthropies Portal grant grants funding"><a href="https://apply.bloomberg.org/submit" target="_blank" rel="noopener">Bloomberg Philanthropies applications</a><p>Where groups apply to Bloomberg Philanthropies programs.</p><small>apply.bloomberg.org</small></li><li class="s" data-k="Challenges and Prize Competitions (formerly Challenge.gov) grant grants funding"><a href="https://tts.gsa.gov/challenges/" target="_blank" rel="noopener">Federal prize competitions</a><p>Solve a problem for a federal agency and win prize money. Replaces Challenge.gov.</p><small>tts.gsa.gov</small></li><li class="s" data-fl data-k="Division of Arts and Culture - FL Grants grant grants funding"><a href="https://dos.fl.gov/cultural/grants/" target="_blank" rel="noopener">Florida arts and culture grants</a><em>Florida</em><p>State grants for arts and culture in Florida.</p><small>dos.fl.gov</small></li><li class="s" data-k="FedConnect grant grants funding"><a href="https://www.fedconnect.net/FedConnect/Default.htm" target="_blank" rel="noopener">FedConnect</a><p>Where some federal agencies post contracts and grants and take responses.</p><small>fedconnect.net</small></li><li class="s" data-fl data-k="Florida Emerging Filmmakers Fund grant grants funding"><a href="https://filmflorida.org/resources/florida-emerging-filmmakers-fund/" target="_blank" rel="noopener">Florida Emerging Filmmakers Fund</a><em>Florida</em><p>Funding for new Florida filmmakers, from Film Florida.</p><small>filmflorida.org</small></li><li class="s" data-k="Hendricks Family Foundation grant grants funding"><a href="https://hendricksfamilyfoundation.org/grant-seekers/#toggle-id-5" target="_blank" rel="noopener">Hendricks Family Foundation</a><p>A family foundation&#x27;s page for grant seekers. Check who qualifies before you write.</p><small>hendricksfamilyfoundation.org</small></li><li class="s" data-k="Mid Atlantic Arts Festivals grant grants funding"><a href="https://www.midatlanticarts.org/resources/international-festivals/" target="_blank" rel="noopener">International festivals list (Mid Atlantic Arts)</a><p>Performing arts festivals around the world, for US artists who want to perform abroad.</p><small>midatlanticarts.org</small></li><li class="s" data-k="Nasdaq Foundation Grant Program grant grants funding"><a href="https://www.nasdaq.com/nasdaq-foundation/grant-program" target="_blank" rel="noopener">Nasdaq Foundation grants</a><p>A company foundation that funds financial education.</p><small>nasdaq.com</small></li><li class="s" data-k="NEA Grants grant grants funding"><a href="https://www.arts.gov/grants" target="_blank" rel="noopener">National Endowment for the Arts grants</a><p>Federal grants for arts projects.</p><small>arts.gov</small></li><li class="s" data-k="NSF Project Pitch grant grants funding"><a href="https://nsfgov.my.site.com/mywork/s/submit-project-pitch" target="_blank" rel="noopener">NSF project pitch</a><p>A short first step for startups that want National Science Foundation funding, before a full proposal.</p><small>nsfgov.my.site.com</small></li><li class="s" data-k="OVW Peer Review grant grants funding"><a href="https://www.justice.gov/ovw/peer-review" target="_blank" rel="noopener">Review grants for the Office on Violence Against Women</a><p>How to become a reviewer for this Justice Department office. Reading other proposals teaches you what wins.</p><small>justice.gov</small></li><li class="s" data-k="OVW Peer Review Guidelines grant grants funding"><a href="https://www.justice.gov/ovw/page/file/1342691/dl?inline" target="_blank" rel="noopener">Reviewer guidelines (OVW)</a><p>How these reviews work. Read this before you apply. Opens a PDF.</p><small>justice.gov</small></li><li class="s" data-k="OVW Peer Reviewer Information Form grant grants funding"><a href="https://www.justice.gov/ovw/page/file/924311/dl?inline" target="_blank" rel="noopener">Reviewer form (OVW)</a><p>The form to fill in if you want to be a reviewer. Opens a PDF.</p><small>justice.gov</small></li><li class="s" data-fl data-k="Palm Beach Film Commission Grants grant grants funding"><a href="https://www.pbfilm.com/GrantsforFilmmakers" target="_blank" rel="noopener">Palm Beach County film grants</a><em>Florida</em><p>County support for filmmakers.</p><small>pbfilm.com</small></li><li class="s" data-k="Public Garden Grants grant grants funding"><a href="https://www.publicgardens.org/public-garden-grants/" target="_blank" rel="noopener">Public garden grants</a><p>Grants for public gardens, listed by the American Public Gardens Association.</p><small>publicgardens.org</small></li></ul><p class=tm>New to grants? See my <a href="grant-writing-course.html">grant writing course</a>.</p></section>
+<section class="t" id="archives-libraries-and-research"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-research"/></svg><div><h2>Archives, libraries and <span>research</span></h2><p class="ti">Find old records, books, films and research papers.</p></div><p class="tn"><b>18</b><span>sources</span></p></div><ul><li class="s" data-k="Internet Archive wayback machine"><a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a><p>See old versions of web pages, plus free books, audio and video.</p><small>archive.org</small></li><li class="s" data-k="National Archives Catalog"><a href="https://catalog.archives.gov/" target="_blank" rel="noopener">National Archives Catalog</a><p>Search for a specific document or photo held by the National Archives.</p><small>catalog.archives.gov</small></li><li class="s" data-k="ACM Digital Library"><a href="https://dl.acm.org/" target="_blank" rel="noopener">ACM Digital Library</a><p>Computing research. Many full papers cost money.</p><small>dl.acm.org</small></li><li class="s" data-k="American Archive of Public Broadcasting"><a href="https://americanarchive.org/" target="_blank" rel="noopener">American Archive of Public Broadcasting</a><p>Old public TV and radio programs, kept by the Library of Congress and GBH.</p><small>americanarchive.org</small></li><li class="s" data-k="arXiv.org"><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a><p>Free early research papers in physics, math, computer science and more. Most haven&#x27;t been peer reviewed yet.</p><small>arxiv.org</small></li><li class="s" data-k="Citizen Archivist volunteer"><a href="https://www.archives.gov/citizen-archivist" target="_blank" rel="noopener">Citizen Archivist</a><p>Help the National Archives by typing up handwritten records so people can search them.</p><small>archives.gov</small></li><li class="s" data-k="DBLP"><a href="https://dblp.org/" target="_blank" rel="noopener">DBLP</a><p>A free index of computer science papers and authors.</p><small>dblp.org</small></li><li class="s" data-k="DPLA"><a href="https://dp.la/" target="_blank" rel="noopener">Digital Public Library of America</a><p>One search across libraries, archives and museums around the country.</p><small>dp.la</small></li><li class="s" data-fl data-k="Gale Databases (Palm Beach County Library)"><a href="https://www.galepages.com/d0_mlpbcls" target="_blank" rel="noopener">Magazine and newspaper databases (Palm Beach County Library)</a><em>Florida</em><p>Articles and reference works. You may need a library card.</p><small>galepages.com</small></li><li class="s" data-k="HathiTrust Digital Library"><a href="https://www.hathitrust.org/" target="_blank" rel="noopener">HathiTrust</a><p>Millions of scanned library books. Older ones are free to read in full.</p><small>hathitrust.org</small></li><li class="s" data-k="HisCod"><a href="https://mrsh.unicaen.fr/hiscod/accueil.html" target="_blank" rel="noopener">Historical Social Conflict Database</a><p>Riots, revolts and other conflicts in history, collected by a French university.</p><small>mrsh.unicaen.fr</small></li><li class="s" data-k="IEEE Xplore"><a href="https://ieeexplore.ieee.org/Xplore/home.jsp" target="_blank" rel="noopener">IEEE Xplore</a><p>Engineering research. Summaries are free, but most full papers cost money.</p><small>ieeexplore.ieee.org</small></li><li class="s" data-k="Internet Archive Movies"><a href="https://archive.org/details/movies" target="_blank" rel="noopener">Internet Archive movies</a><p>Free films, including many in the public domain. Check the rights before you reuse one.</p><small>archive.org</small></li><li class="s" data-k="Juriglobe"><a href="https://www.juriglobe.ca/eng/sys-juri/index-alpha.php" target="_blank" rel="noopener">World legal systems (JuriGlobe)</a><p>Which countries use common law, civil law, religious law or a mix.</p><small>juriglobe.ca</small></li><li class="s" data-k="National Archives"><a href="https://www.archives.gov/" target="_blank" rel="noopener">National Archives</a><p>Federal records, from military service files to the Constitution.</p><small>archives.gov</small></li><li class="s" data-k="Project Gutenberg"><a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a><p>More than 70,000 free ebooks that are out of copyright.</p><small>gutenberg.org</small></li><li class="s" data-k="Science Explorer (formerly SAO/NASA ADS)"><a href="https://scixplorer.org/" target="_blank" rel="noopener">Science Explorer</a><p>Papers in space science, physics and earth science. Replaces the NASA Astrophysics Data System site.</p><small>scixplorer.org</small></li><li class="s" data-k="USGS Library"><a href="https://www.usgs.gov/programs/usgs-library" target="_blank" rel="noopener">USGS Library</a><p>Books, maps and reports on earth science, including old ones.</p><small>usgs.gov</small></li></ul></section>
+<section class="t" id="international-aid-and-human-rights"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-comms"/></svg><div><h2>International aid and <span>human rights</span></h2><p class="ti">Follow foreign aid and look up civilian harm in conflicts.</p></div><p class="tn"><b>6</b><span>sources</span></p></div><ul><li class="s" data-k="USAID Foreign Assistance"><a href="https://www.foreignassistance.gov/" target="_blank" rel="noopener">ForeignAssistance.gov</a><p>Where US foreign aid goes, by country and agency.</p><small>foreignassistance.gov</small></li><li class="s" data-k="Airwars"><a href="https://airwars.org/" target="_blank" rel="noopener">Airwars</a><p>Reports of civilians killed or hurt in airstrikes and other attacks, with sources for each.</p><small>airwars.org</small></li><li class="s" data-k="DEC Finder"><a href="https://decfinder.devme.ai/login?next=%2Fdec" target="_blank" rel="noopener">DEC Finder</a><p>A search tool for USAID reports. You have to sign in.</p><small>decfinder.devme.ai</small></li><li class="s" data-k="Palquest"><a href="https://www.palquest.org/" target="_blank" rel="noopener">Palquest</a><p>An encyclopedia of Palestinian history, with original documents.</p><small>palquest.org</small></li><li class="s" data-k="USAID Evaluation Archive (AidData)"><a href="https://usaid-archive.aiddata.org/" target="_blank" rel="noopener">USAID evaluation archive (AidData)</a><p>About 4,500 reviews of USAID projects from 2000 to 2023, saved after USAID&#x27;s own library went offline.</p><small>usaid-archive.aiddata.org</small></li><li class="s" data-k="USAID OIG"><a href="https://oig.usaid.gov/" target="_blank" rel="noopener">USAID Inspector General</a><p>Audits and investigations of US foreign aid programs.</p><small>oig.usaid.gov</small></li></ul></section>
+<section class="t" id="learn-to-use-public-data"><div class="th"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-training"/></svg><div><h2>Learn to use <span>public data</span></h2><p class="ti">Learn how to find, read and use public data.</p></div><p class="tn"><b>15</b><span>sources</span></p></div><ul><li class="s" data-k="USA.gov"><a href="https://www.usa.gov/" target="_blank" rel="noopener">USA.gov</a><p>Not sure which agency you need? Start here.</p><small>usa.gov</small></li><li class="s" data-k="Data.gov"><a href="https://data.gov/" target="_blank" rel="noopener">Data.gov</a><p>The main catalog of federal data. Search by topic or agency.</p><small>data.gov</small></li><li class="s" data-k="American Evaluation Association"><a href="https://www.eval.org/" target="_blank" rel="noopener">American Evaluation Association</a><p>The professional group for people who measure whether programs work.</p><small>eval.org</small></li><li class="s" data-k="Census Opportunity Project"><a href="https://opportunity.census.gov/" target="_blank" rel="noopener">The Opportunity Project (Census)</a><p>Tools people have built with public data, and how to join in.</p><small>opportunity.census.gov</small></li><li class="s" data-k="Data.gov Tools"><a href="https://resources.data.gov/categories/data-tools/" target="_blank" rel="noopener">Data.gov tools</a><p>Tools for working with public data.</p><small>resources.data.gov</small></li><li class="s" data-k="Digital.gov"><a href="https://digital.gov/" target="_blank" rel="noopener">Digital.gov</a><p>How federal websites should be built. Useful for any website.</p><small>digital.gov</small></li><li class="s" data-k="Effective Government Roadmap"><a href="https://www.eval.org/Evaluation-Policy/Effective-Government-Roadmap" target="_blank" rel="noopener">Effective government roadmap (AEA)</a><p>How evaluators think government should measure its own work.</p><small>eval.org</small></li><li class="s" data-k="FIBF"><a href="https://ussm.gsa.gov/fibf/" target="_blank" rel="noopener">Federal Integrated Business Framework</a><p>How federal agencies organize back-office work like hiring, travel and finance.</p><small>ussm.gsa.gov</small></li><li class="s" data-k="IPFS"><a href="https://ipfs.tech/" target="_blank" rel="noopener">IPFS</a><p>A way to store files across many computers so they&#x27;re harder to lose or take down. For technical users.</p><small>ipfs.tech</small></li><li class="s" data-k="MyMoney.gov Researchers"><a href="https://www.mymoney.gov/mymoney-resources/researchers" target="_blank" rel="noopener">MyMoney.gov research</a><p>Federal research and data on how people learn about and handle money.</p><small>mymoney.gov</small></li><li class="s" data-k="Plain Language Guide (Digital.gov)"><a href="https://digital.gov/guides/plain-language" target="_blank" rel="noopener">Plain language guide</a><p>How the government is supposed to write. Good for editing your own work.</p><small>digital.gov</small></li><li class="s" data-k="SBA Learning Platform"><a href="https://learning.sba.gov/dashboard" target="_blank" rel="noopener">Small business courses (SBA)</a><p>Free online courses for small business owners.</p><small>learning.sba.gov</small></li><li class="s" data-k="TOPx Toolkit"><a href="https://opportunity.census.gov/topx-toolkit/phase-1/" target="_blank" rel="noopener">TOPx Toolkit (Census)</a><p>How to run a project that builds something useful with public data.</p><small>opportunity.census.gov</small></li><li class="s" data-k="US Digital Service Playbook"><a href="https://playbook.usds.gov/" target="_blank" rel="noopener">Digital Services Playbook</a><p>Steps for building online services that work for people.</p><small>playbook.usds.gov</small></li><li class="s" data-k="What is Evaluation?"><a href="https://www.eval.org/About/What-is-Evaluation" target="_blank" rel="noopener">What is evaluation?</a><p>A short definition from the American Evaluation Association. Handy for the evaluation section of a grant proposal.</p><small>eval.org</small></li></ul></section>
+<p class="none" id="none" hidden>Nothing matches. Try a shorter word, or <button type="button" id="clr">show everything</button>.</p>
+</div></div>
+</div>
+<section class="abt"><div class="sx-wrap"><h2>About <span>this list</span></h2><div>
+<p>I collected these sources while doing research from public records. Most are free. If one charges or makes you sign in, I say so.</p>
+<p>I last went through the links in December 2026. I don't run these sites, and government pages move often. Found a broken link or a source I should add? <a href="index.html#contact">Tell me</a>.</p>
+<p><a href="research.html">See my research</a> or <a href="shop.html">my guides and templates</a>.</p></div></div></section>
+<section class="nl" id="newsletter" aria-labelledby="nl-h"><div class="nl-in">
+<div><h2 id="nl-h">Ask AshCapps, the free newsletter</h2><p>Your questions about government, public records and nonprofits, answered in plain language every other week. Written by Ashley Capps on Substack.</p></div>
+<div><form class="nl-form" action="https://ashcapps.substack.com/subscribe" method="get" target="_blank" rel="noopener"><label class="vh" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required><button type="submit">Subscribe</button></form>
+<p class="nl-fine">Free to join. Paid posts are optional. You finish signing up on Substack.</p></div>
+</div></section>
+</main>
+<footer class="af-foot"><div class="af-in">
+<div class="af-top"><div class="af-brand"><a class="af-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b> <small>MEDIA</small></span></a>
+<p>Boutique consulting firm for nonprofits, government contracts and communications.</p><a class="af-btn" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+<div><h2>Services</h2><ul><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="get-funded.html">Grants</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="communications-pr.html">Communications and PR</a></li><li><a href="training.html">Grant writing classes</a></li><li><a href="research.html">Research</a></li></ul></div><div><h2>Free guides</h2><ul><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html">Why Reporting Matters</a></li><li><a href="civic-toolkit.html">Civic toolkit</a></li><li><a href="water-quality-dubois-park.html">Water quality at Dubois Park</a></li><li><a href="grant-ready.html">Grant readiness check</a></li></ul></div><div><h2>Shop</h2><ul><li><a href="shop.html">Guides and templates</a></li><li><a href="grant-writing-course.html">Grant writing course</a></li><li><a href="fundraising-course.html">Fundraising and PR course</a></li></ul></div><div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="press.html">Press</a></li><li><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></div>
+<div class="af-fine"><span>&copy; 2026 AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</span><a href="privacy.html">Privacy</a></div>
+</div></footer>
+<div role="region" aria-label="Book a call"><a class="sx-btn navy sx-fab" id="sxFab" href="https://calendly.com/ashcapps/new-meeting" target="_blank" rel="noopener">Book a free call</a></div>
+<script>
+(() => {
+  const q = document.getElementById('q'), tp = document.getElementById('tp'), fl = document.getElementById('fl'), n = document.getElementById('n'), none = document.getElementById('none');
+  const secs = [...document.querySelectorAll('.t')].map(el => ({ el, name: el.querySelector('h2').textContent, items: [...el.querySelectorAll('.s')].map(s => ({ s, text: (s.textContent + ' ' + s.dataset.k).toLowerCase() })) }));
+  const links = [...document.querySelectorAll('.side a')], cols = document.querySelector('.cols');
+  function apply() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let total = 0;
+    secs.forEach(({ el, items }) => {
+      let c = 0;
+      items.forEach(({ s, text }) => { const ok = (!tp.value || tp.value === el.id) && (!fl.checked || 'fl' in s.dataset) && words.every(w => text.includes(w)); s.hidden = !ok; if (ok) c++; });
+      el.hidden = !c; total += c;
+      const m = el.querySelector('.tn'); m.firstChild.textContent = c; m.lastChild.textContent = c === 1 ? 'source' : 'sources';
+    });
+    n.textContent = total + (total === 1 ? ' source' : ' sources'); none.hidden = total > 0; cols.classList.toggle('hit', !!(words.length || tp.value || fl.checked));
+  }
+  function clear() { q.value = ''; tp.value = ''; fl.checked = false; apply(); }
+  let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 150); });
+  tp.addEventListener('change', apply); fl.addEventListener('change', apply);
+  document.querySelectorAll('.k-try button').forEach(b => b.addEventListener('click', () => { clear(); q.value = b.textContent; apply(); }));
+  document.getElementById('clr').addEventListener('click', () => { clear(); q.focus(); });
+  // Opened from the search box on the Research page
+  const asked = new URLSearchParams(location.search).get('q'); if (asked) { q.value = asked; apply(); }
+  // A topic link always shows that topic, even after a search
+  links.forEach(a => a.addEventListener('click', clear));
+  // Mark the topic being read
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(({ el }) => io.observe(el));
+  // Opened from a link to one topic: line it up again once fonts have loaded, unless the reader has moved
+  const goal = location.hash && document.getElementById(location.hash.slice(1)); let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+  if (goal) {
+    const root = document.documentElement; root.style.scrollBehavior = 'auto';
+    const line = () => { if (!moved) scrollTo(0, scrollY + goal.getBoundingClientRect().top - 100); };
+    addEventListener('load', () => document.fonts.ready.then(() => { line(); setTimeout(line, 300); setTimeout(() => { line(); root.style.scrollBehavior = ''; }, 900); }));
+  }
+})();
+</script>
+<script>
+(() => {
+  const top = document.getElementById('topbar'), hero = document.querySelector('.sx-hero'), fab = document.getElementById('sxFab');
+  const bar = document.getElementById('sxProgress'), ring = document.querySelector('.sx-ring');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // Hide the floating button wherever a booking button is already on screen
+  const zones = [...document.querySelectorAll('[data-book-zone], .sx-foot, .af-foot')]; let inZone = false;
+  if (zones.length) { const zo = new IntersectionObserver(es => { inZone = zones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); frame(); }); zones.forEach(z => zo.observe(z)); }
+  let ticking = false;
+  function frame() {
+    const y = scrollY; top.classList.toggle('solid', y > 40);
+    fab.classList.toggle('show', y > (hero ? hero.offsetHeight - 200 : 300) && !inZone);
+    if (!calm) {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+      if (ring && hero && y < hero.offsetHeight) ring.style.transform = 'translateY(' + y * .18 + 'px) rotate(' + y * .04 + 'deg)';
+    }
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); frame();
+
+  // Menu drawer on small screens
+  const dr = document.getElementById('sxDrawer'), sc = document.getElementById('sxScrim'), mb = document.querySelector('.sx-mb');
+  const set = (o) => { dr.classList.toggle('open', o); sc.classList.toggle('on', o); dr.setAttribute('aria-hidden', !o); mb.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) dr.querySelector('.x').focus(); };
+  mb.addEventListener('click', () => set(true)); dr.querySelector('.x').addEventListener('click', () => set(false)); sc.addEventListener('click', () => set(false));
+  dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+
+  if (calm) return;
+  // Top section content rises in order
+  if (hero) {
+    const kids = hero.querySelectorAll(hero.dataset.rise || '.sx-rise');
+    kids.forEach((k, i) => { k.classList.add('sx-in'); k.style.setProperty('--d', (.08 + i * .12) + 's'); });
+    // Numbers count up once
+    hero.querySelectorAll('.facts b').forEach((b, i) => {
+      const m = b.textContent.match(/^(\D*)(\d+)(\D*)$/); if (!m) return;
+      const pre = m[1], end = +m[2], suf = m[3], t0 = performance.now() + 650 + i * 120, dur = 1300;
+      b.textContent = pre + '0' + suf;
+      const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3); b.textContent = pre + Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    if (fine) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  }
+  // Sections settle in as they come into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  (document.body.dataset.reveal || '').split('|').filter(Boolean).forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * .08 + 's'); io.observe(el); }));
+  (document.body.dataset.lift || '').split('|').filter(Boolean).forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('sx-lift')));
+  // Main buttons lean toward the cursor a little
+  if (fine) document.querySelectorAll('.sx-hero .btn, .sx-hero .sx-btn, [data-book-zone] .btn, [data-book-zone] a.sx-btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .18 + 'px,' + (e.clientY - r.top - r.height / 2) * .25 + 'px)'; });
+    b.addEventListener('pointerleave', () => { b.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
+  });
+})();
+</script>
+<script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
+document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
+</body>
+</html>

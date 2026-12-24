@@ -17,5 +17,7 @@ Every change is saved in the history, so any edit can be undone.
 - start-a-nonprofit.html: nonprofit setup page
 - government-contracts.html: government contract readiness page
 - research.html: research library
+- join-a-government-board.html: How to Join a Government Board guide
 - reporting-guide.html: Why Reporting Matters guide
+- civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
