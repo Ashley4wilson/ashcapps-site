@@ -2,6 +2,8 @@
 
 Start with **[guidelines/ashcapps-brand-guidelines.pdf](guidelines/ashcapps-brand-guidelines.pdf)**. It has 31 pages covering words, logo, color, type, graphics and examples.
 
+The PDF is version 1.2: Newsreader headlines, and the firm is described as "boutique," never "small." The files in `source` still use the older Fraunces headline font, so running `make_guidelines.py` would replace the PDF with an older look.
+
 | Folder | What is in it |
 |---|---|
 | `guidelines` | The brand guidelines book |
