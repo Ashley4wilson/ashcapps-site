@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*[gG]it[hH]ub.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/site-check.js\" --claude",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the website safety check. See tools/site-check.js
+exec node "$(git rev-parse --show-toplevel)/tools/site-check.js" </dev/null

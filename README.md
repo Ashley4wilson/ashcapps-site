@@ -21,3 +21,7 @@ Every change is saved in the history, so any edit can be undone.
 - reporting-guide.html: Why Reporting Matters guide
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
+
+## Safety check
+
+tools/site-check.js runs by itself when Claude saves or publishes changes. It stops course codes, readable copies of paid courses, secret keys, documents, broken links and off-brand wording from going out. It does not run when you edit a page on GitHub with the pencil icon.
