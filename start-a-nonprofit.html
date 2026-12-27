@@ -89,6 +89,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .pay span{font-size:15px;color:var(--soft)}
 .fees{width:100%;border-collapse:collapse;margin:6px 0 18px}
 .fees td{padding:13px 0;border-top:1px solid var(--line);vertical-align:top;font-size:16px}
+.fees small{font-size:14px;font-weight:400;color:var(--soft)}
+.amount{font:300 clamp(64px,9vw,104px)/1 'Newsreader',Georgia,serif;letter-spacing:-.03em;margin:24px 0 20px}
 .fees td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:600}
 .need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
 .need p{font-size:16px;color:var(--soft)}
@@ -408,6 +410,13 @@ body{background:var(--sx-paper)}
    "name": "Nonprofit formation and 501(c)(3) applications",
    "serviceType": "Nonprofit formation and 501(c)(3) applications",
    "url": "https://ashcapps.co/start-a-nonprofit.html",
+   "offers": {
+    "@type": "Offer",
+    "price": "1500",
+    "priceCurrency": "USD",
+    "description": "Nonprofit setup using Form 1023-EZ. Government fees are separate.",
+    "url": "https://ashcapps.co/start-a-nonprofit.html#pricing"
+   },
    "provider": {
     "@id": "https://ashcapps.co/#org"
    },
@@ -420,6 +429,14 @@ body{background:var(--sx-paper)}
    "@type": "FAQPage",
    "@id": "https://ashcapps.co/start-a-nonprofit.html#faq",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does it cost to start a nonprofit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We charge $1,500 to set up a nonprofit that qualifies for the IRS short form (Form 1023-EZ). That covers your state filing, tax ID number, IRS application, bylaws and Board Governance Packet. Government fees are separate: the IRS charges $275 for Form 1023-EZ, and state fees vary."
+     }
+    },
     {
      "@type": "Question",
      "name": "Can the founder be paid by the nonprofit?",
@@ -576,19 +593,25 @@ main:focus{outline:none}
 
 <section class="band" id="pricing"><div class="wrap price">
 <div>
-<h2>One set price</h2>
-<p class="soft" style="margin-top:12px">After your free call, we send a written proposal with one set price for everything listed above. We don't bill by the hour or add surprise charges.</p>
-<div class="pay"><div><b>Half</b><span>when you sign</span></div><div><b>Half</b><span>when the IRS receives your application</span></div></div>
+<h2>How much does it cost to start a nonprofit?</h2>
+<p class="soft" style="margin-top:12px">We charge one set price to set up a nonprofit that qualifies for the IRS short form (Form 1023-EZ).</p>
+<p class="amount">$1,500</p>
+<p class="soft">That covers everything listed above: your state filing, tax ID number, IRS application, bylaws and Board Governance Packet. We put the price in writing before any work starts. We don't bill by the hour or add surprise charges.</p>
+<div class="pay"><div><b>$750</b><span>when you sign</span></div><div><b>$750</b><span>when the IRS receives your application</span></div></div>
 <a class="btn" href="#contact">Book a free call</a>
 </div>
 <div>
 <h3>Government fees, paid by you</h3>
 <table class="fees"><tbody>
 <tr><td>IRS application (Form 1023-EZ)</td><td>$275</td></tr>
-<tr><td>State filing fee</td><td>varies by state</td></tr>
+<tr><td>State filing fee</td><td>varies by state<br><small>$70 in Florida</small></td></tr>
 <tr><td>State charity registration</td><td>varies by state</td></tr>
 </tbody></table>
-<p class="soft">If your organization can't use the shorter IRS form, we'll quote the full Form 1023 separately.</p>
+<p class="soft">Some organizations have to use the longer IRS form, the full Form 1023. That includes schools, hospitals, churches that choose to apply, and groups that expect to bring in more than $50,000 a year or own more than $250,000 in assets. We quote that work separately, and the IRS fee is $600.</p>
+<h3 style="margin-top:32px">Want to do it yourself?</h3>
+<table class="fees"><tbody>
+<tr><td><a href="#guides" style="color:#9A4A2F;font-weight:600">Form 1023-EZ Line-by-Line Checklist</a><br><small>You fill out and file the IRS form. The checklist explains every line.</small></td><td>$27</td></tr>
+</tbody></table>
 <p class="soft">Grant writing and fundraising materials aren't part of this package. We're glad to quote them separately. <a href="get-funded.html" style="color:#9A4A2F;font-weight:600">See how grant work runs</a></p>
 </div>
 </div></section>
