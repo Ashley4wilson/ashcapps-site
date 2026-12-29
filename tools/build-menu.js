@@ -21,7 +21,7 @@ const MENU = [
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
   ] },
   { id: 'free', name: 'Free guides and research', all: ['All research', 'research.html'], cols: [
-    [['The Civic Toolkit', 'civic-toolkit.html', '203 public record sources, sorted by what you want to find out.', [
+    [['The Civic Toolkit', 'civic-toolkit.html', '675 public records and research sources, sorted by what you want to find out.', [
       ['Search the toolkit', 'civic-toolkit.html#find'], ['Follow federal money', 'civic-toolkit.html#follow-federal-money'],
       ['Check a nonprofit', 'civic-toolkit.html#check-a-nonprofit'], ['Request records', 'civic-toolkit.html#request-records-and-comment-on-rules']]]],
     [['Guides', '', 'Free to read, step by step.', [
