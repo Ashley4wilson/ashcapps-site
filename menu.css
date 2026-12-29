@@ -1,0 +1,62 @@
+/* Site menu: topics that open into panels. The links are set in tools/build-menu.js. */
+.mm,.mp,.crumbs{--mm-navy:#1A2E40;--mm-sand:#F5F0E8;--mm-paper:#FBF8F3;--mm-ink:#B55A3A;--mm-serif:'Newsreader',Georgia,serif;--mm-sans:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+.mm ul,.mp,.mp ul,.crumbs ol{list-style:none;margin:0;padding:0}
+.mm [hidden],.mp [hidden]{display:none}
+
+/* Topics across the top */
+.mm{all:unset;display:block}
+.mm-bar{display:flex;gap:28px}
+.mm-bar>li>button{display:flex;align-items:center;gap:9px;background:none;border:0;padding:12px 0;color:var(--mm-sand);font:500 15.5px var(--mm-sans);white-space:nowrap;cursor:pointer}
+.mm-bar>li>button::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.mm-bar>li>button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.mm-bar>li>button:hover,.mm-bar>li>button.here{color:#E9B79F}
+#topbar.solid .mm-bar>li>button,#topbar.mm-open .mm-bar>li>button{color:var(--mm-navy)}
+#topbar .mm-bar>li>button[aria-expanded=true],#topbar.solid .mm-bar>li>button:hover,#topbar.solid .mm-bar>li>button.here,#topbar.mm-open .mm-bar>li>button:hover{color:var(--mm-ink)}
+#topbar.mm-open{background:#F5F0E8}
+#topbar.mm-open .lockup,#topbar.mm-open .sx-lockup{color:#1A2E40}
+
+/* The panel */
+.mm-panel{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 76px);overflow-y:auto;background:var(--mm-paper);color:var(--mm-navy);border-top:1px solid rgba(26,46,64,.14);box-shadow:0 24px 40px -20px rgba(21,35,47,.5);font:400 16px/1.5 var(--mm-sans)}
+.mm-in{max-width:1200px;margin:0 auto;padding:26px 32px 38px}
+.mm-panel a{color:var(--mm-navy);text-decoration:none}
+.mm-panel a:hover{color:var(--mm-ink);text-decoration:underline;text-underline-offset:4px}
+.mm-panel a[aria-current]{color:var(--mm-ink)}
+.mm-panel a.mm-all{font-weight:600;font-size:15px;color:var(--mm-ink)}
+.mm-all::after{content:" \2192"}
+.mm-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.mm-cols>div{padding:0 32px;border-left:1px solid rgba(26,46,64,.14)}
+.mm-cols>div:first-child{padding-left:0;border-left:0}
+.mm-cols>div:last-child{padding-right:0}
+.mm-group+.mm-group{margin-top:24px}
+.mm-group p{margin:11px 0 5px;font-size:15px;line-height:1.5;color:#4A6475}
+.mm-group .mm-h{margin:0;padding-bottom:9px;border-bottom:2px solid #C97C5B;font:500 23px/1.2 var(--mm-serif);color:var(--mm-navy)}
+.mm-group li a{display:block;padding:6px 0;font-weight:500}
+
+/* Phone menu: tap a topic and its links open below it */
+.drawer,.sx-drawer{overflow-y:auto}
+.mp{margin:24px 0 !important}
+.mp>li{border-top:1px solid rgba(245,240,232,.18)}
+.mp>li>button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 0;color:var(--mm-sand);font:400 23px/1.25 var(--mm-serif);text-align:left;cursor:pointer}
+.mp>li>button::after{content:"+";font:400 22px/1 var(--mm-sans)}
+.mp>li>button[aria-expanded=true]::after{content:"\2212"}
+.mp-sub{padding:0 0 14px}
+.mp-sub p{margin:0;padding:8px 0 2px;font:600 14px var(--mm-sans);color:#E9B79F}
+.mp .mp-sub ul{margin:0}
+.mp .mp-sub li a{display:block;padding:10px 0 10px 12px;border:0;font:500 16.5px/1.4 var(--mm-sans);color:var(--mm-sand);text-decoration:none}
+.mp .mp-sub li a[aria-current]{color:#E9B79F}
+.drawer>.btn,.sx-drawer>.sx-btn{flex:none}
+
+/* Page trail: Home / Services / Grants */
+nav.crumbs{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0;margin:0 0 22px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:2px 0;font:500 15px/1.5 var(--mm-sans)}
+.crumbs li+li::before{content:"/";margin:0 10px;opacity:.6}
+.crumbs a{color:inherit;text-decoration:underline;text-decoration-color:rgba(233,183,159,.45);text-underline-offset:4px}
+.crumbs a:hover{text-decoration-color:currentColor}
+.crumbs li[aria-current]{color:var(--mm-sand)}
+
+.mm button:focus-visible,.mp button:focus-visible,.mm a:focus-visible,.mp a:focus-visible,.crumbs a:focus-visible{outline:3px solid #C97C5B;outline-offset:3px;border-radius:4px}
+
+/* Use the phone menu on small screens only */
+@media(min-width:1001px){#topbar .mm{display:block}#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:inline-flex}#topbar .menu-btn,#topbar .sx-mb{display:none}}
+@media(max-width:1000px){#topbar .mm,#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:none}#topbar .menu-btn,#topbar .sx-mb{display:block}}
+@media(prefers-reduced-motion:reduce){.mm-bar>li>button::after{transition:none}}

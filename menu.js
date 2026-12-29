@@ -1,0 +1,26 @@
+// Site menu: a topic button opens its panel, and only one is open at a time.
+(() => {
+  const bar = document.getElementById('topbar');
+  const group = (root, after) => {
+    if (!root) return () => {};
+    const buttons = [...root.querySelectorAll('button[aria-controls]')];
+    const show = (b, on) => {
+      b.setAttribute('aria-expanded', on);
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    };
+    const set = open => { buttons.forEach(b => show(b, b === open)); after(!!open); };
+    buttons.forEach(b => b.addEventListener('click', () => set(b.getAttribute('aria-expanded') === 'true' ? null : b)));
+    return set;
+  };
+  const top = document.querySelector('.mm');
+  const setTop = group(top, open => bar.classList.toggle('mm-open', open));
+  group(document.querySelector('.mp'), () => {});
+  if (!top) return;
+  const current = () => top.querySelector('button[aria-expanded="true"]');
+  // Close it by pressing Escape, clicking elsewhere, following a link or tabbing past it
+  addEventListener('keydown', e => { const b = current(); if (e.key === 'Escape' && b) { setTop(null); b.focus(); } });
+  document.addEventListener('click', e => { if (current() && !top.contains(e.target)) setTop(null); });
+  top.addEventListener('click', e => { if (e.target.closest('a')) setTop(null); });
+  top.addEventListener('focusout', e => { if (e.relatedTarget && !top.contains(e.relatedTarget)) setTop(null); });
+  matchMedia('(max-width: 1000px)').addEventListener('change', () => setTop(null));
+})();
