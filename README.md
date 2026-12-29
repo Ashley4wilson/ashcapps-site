@@ -1,6 +1,8 @@
 # AshCapps Media website
 
-The website for AshCapps Media LLC, hosted on GitHub Pages.
+The website for AshCapps Media LLC, hosted on GitHub Pages at https://ashcappsmedia.com.
+
+The old address, ashcapps.co, only forwards to this site. Keep that domain registered, because old links, emails and printed items still use it.
 
 ## How to edit a page
 
