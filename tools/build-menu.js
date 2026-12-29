@@ -1,0 +1,118 @@
+// The site menu lives here, in one place. Change it below, then run: node tools/build-menu.js
+// It rewrites the menu (computer and phone) and the "Home / Services / ..." links on every page.
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+
+// ---- The menu ----
+// Each topic: name, the link at the top of its panel, and columns of groups.
+// Each group: [heading, heading link or '', one line about it or '', [[link words, address], ...]]
+const MENU = [
+  { id: 'services', name: 'Services', all: ['All services', 'index.html#services'], cols: [
+    [['Start a nonprofit', 'start-a-nonprofit.html', 'We file the paperwork and give your board the documents to run it.', [
+      ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
+    [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
+      ["What's included", 'get-funded.html#included'], ['Grant writing classes', 'training.html'], ['Common questions', 'get-funded.html#faq']]]],
+    [['Government contracts', 'government-contracts.html', 'We get you registered so agencies can find you and pay you.', [
+      ['The 14 steps', 'government-contracts.html#steps'], ['What we need from you', 'government-contracts.html#need']]],
+    ['Communications and PR', 'communications-pr.html', 'We help you tell people what you do and get it in the news.', [
+      ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
+  ], phone: [
+    ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Grant writing classes', 'training.html']]],
+    ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
+  ] },
+  { id: 'free', name: 'Free guides and research', all: ['All research', 'research.html'], cols: [
+    [['The Civic Toolkit', 'civic-toolkit.html', '175 public record sources, sorted by what you want to find out.', [
+      ['Search the toolkit', 'civic-toolkit.html#find'], ['Follow federal money', 'civic-toolkit.html#follow-federal-money'],
+      ['Check a nonprofit', 'civic-toolkit.html#check-a-nonprofit'], ['Request records', 'civic-toolkit.html#request-records-and-comment-on-rules']]]],
+    [['Guides', '', 'Free to read, step by step.', [
+      ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
+    [['Research', 'research.html', 'Built from public filings and government records.', [
+      ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
+  ], phone: [
+    ['Guides', [['The Civic Toolkit', 'civic-toolkit.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
+    ['Research', [['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]],
+  ] },
+  { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
+    [['Courses', '', 'Self-paced, written lessons.', [
+      ['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]]],
+    [['Find and apply for grants', 'shop.html#grants', 'Do it yourself with a guide and a tracker.', [
+      ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]]],
+    [['Start and run a nonprofit', 'shop.html#nonprofit', 'Checklists and a handbook for your board.', [
+      ['Form 1023-EZ checklist', 'shop.html#nonprofit'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
+  ], phone: [
+    ['Courses', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
+    ['Guides and templates', [['For grants', 'shop.html#grants'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
+  ] },
+  { id: 'about', name: 'About', all: ['About Ashley Capps', 'about.html'], cols: [
+    [['Our work', 'case-studies.html', 'Five client stories, from before to after.', [
+      ['A benefit that grew four times over', 'case-studies.html#gala'], ["A food pantry's foundation grant", 'case-studies.html#pantry'],
+      ['A new nonprofit, set up', 'case-studies.html#newnp'], ['All five stories', 'case-studies.html']]]],
+    [['Ashley Capps', 'about.html', 'Over 25 years in nonprofits.', [
+      ['Credentials', 'about.html#credentials'], ['Boards and public service', 'about.html#boards'], ['Press', 'press.html']]]],
+    [['Keep in touch', '', 'Free tips by email, or a note to us.', [
+      ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]]],
+  ], phone: [
+    ['', [['Our work', 'case-studies.html'], ['Ashley Capps', 'about.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
+  ] },
+];
+
+// Where each page sits: [topic, name shown at the end]. A page that is its topic's own page has no name.
+const PLACE = {
+  'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Grant writing classes'],
+  'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
+  'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['free', 'Grant readiness check'],
+  'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
+  'water-quality-dubois-park.html': ['free', 'Water quality at Dubois Park'],
+  'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
+  'about.html': ['about'], 'case-studies.html': ['about', 'Our work'], 'press.html': ['about', 'Press'],
+};
+const OTHER = ['index.html', 'privacy.html', '404.html'];   // have the menu, but no place in a topic
+// ------------------
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const swap = (html, rx, to, what, page) => {
+  if (!rx.test(html)) throw new Error(`${page}: could not find the ${what}`);
+  return html.replace(rx, () => to);
+};
+
+for (const page of [...Object.keys(PLACE), ...OTHER]) {
+  const file = path.join(ROOT, page), home = page === 'index.html';
+  let html = fs.readFileSync(file, 'utf8');
+  const [topic, last] = PLACE[page] || [];
+  const link = ([words, to], cls) => {
+    const out = /^https:/.test(to);
+    // The 404 page can show up at any address, so its links start from the top of the site.
+    const href = out ? to : page === '404.html' ? '/' + to : home ? to.replace(/^index\.html(?=#)/, '') : to;
+    return `<a${cls ? ` class="${cls}"` : ''} href="${href}"${out ? ' target="_blank" rel="noopener"' : ''}${to === page ? ' aria-current="page"' : ''}>${esc(words)}</a>`;
+  };
+  const list = links => `<ul>${links.map(l => `<li>${link(l)}</li>`).join('')}</ul>`;
+  const btn = (t, pre) => `<button type="button" aria-expanded="false" aria-controls="${pre}-${t.id}"${t.id === topic ? ' class="here"' : ''}>${t.name}</button>`;
+
+  const top = `<nav class="mm" aria-label="Main"><ul class="mm-bar">\n` + MENU.map(t =>
+    `<li>${btn(t, 'mm')}<div class="mm-panel" id="mm-${t.id}" hidden><div class="mm-in">${link(t.all, 'mm-all')}<div class="mm-cols">` +
+    t.cols.map(c => '<div>' + c.map(([h, to, about, links]) =>
+      `<div class="mm-group"><p class="mm-h">${to ? link([h, to]) : esc(h)}</p>${about ? `<p>${esc(about)}</p>` : ''}${list(links)}</div>`).join('') + '</div>').join('') +
+    '</div></div></div></li>').join('\n') + '\n</ul></nav>';
+  const phone = '<ul class="mp">\n' + MENU.map(t =>
+    `<li>${btn(t, 'mp')}<div class="mp-sub" id="mp-${t.id}" hidden>${t.phone.map(([h, links]) => (h ? `<p>${esc(h)}</p>` : '') + list(links)).join('')}</div></li>`).join('\n') + '\n</ul>';
+
+  html = swap(html, /<nav class="mm"[\s\S]*?<\/nav>|<div class="sx-nav"[\s\S]*?<\/ul><\/div>|<nav aria-label="Main">[\s\S]*?<\/nav>/, top, 'top menu', page);
+  html = swap(html, /(?<=<aside class="(?:sx-)?drawer"[^>]*>\s*<button[^>]*>&times;<\/button>\s*)<ul[\s\S]*?<\/ul>(?=\s*<a class="(?:sx-)?btn)/, phone, 'phone menu', page);
+
+  if (topic) {
+    const t = MENU.find(x => x.id === topic);
+    const trail = [['Home', 'index.html'], ...(last ? [[t.name, t.all[1]]] : [])], end = last || t.name;
+    const crumbs = `<nav class="back crumbs" aria-label="You are here"><ol>${trail.map(l => `<li>${link(l)}</li>`).join('')}<li aria-current="page">${esc(end)}</li></ol></nav>`;
+    if (/class="back/.test(html)) html = swap(html, /<nav class="back crumbs"[\s\S]*?<\/nav>|<a class="back"[^>]*>[\s\S]*?<\/a>/, crumbs, 'link back', page);
+    else html = swap(html, /(?=<div class="eyebrow">)/, crumbs + '\n    ', 'place for the page trail', page);
+    // The same trail, for search engines
+    const web = to => 'https://ashcapps.co/' + to.replace(/^index\.html/, '');
+    const items = [...trail, [end, page]].map(([name, to], i) =>
+      `    {\n     "@type": "ListItem",\n     "position": ${i + 1},\n     "name": ${JSON.stringify(name)},\n     "item": "${web(to)}"\n    }`).join(',\n');
+    html = swap(html, /(?<="@type": "BreadcrumbList",\s*"@id": "[^"]*",\s*"itemListElement": \[\n)[\s\S]*?(?=\n   \])/, items, 'search engine trail', page);
+  }
+  const base = page === '404.html' ? '/' : '';
+  if (!html.includes('menu.css')) html = html.replace('</head>', () => `<link rel="stylesheet" href="${base}menu.css">\n<script defer src="${base}menu.js"></script>\n</head>`);
+  fs.writeFileSync(file, html);
+}
+console.log('Menu written to ' + (Object.keys(PLACE).length + OTHER.length) + ' pages.');

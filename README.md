@@ -22,6 +22,10 @@ Every change is saved in the history, so any edit can be undone.
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
 
+## Menu
+
+The menu is the same on every page. To change it, ask Claude, or edit the list at the top of tools/build-menu.js and run `node tools/build-menu.js`. menu.css sets how it looks and menu.js opens and closes it.
+
 ## Safety check
 
 tools/site-check.js runs by itself when Claude saves or publishes changes. It stops course codes, readable copies of paid courses, secret keys, documents, broken links and off-brand wording from going out. It does not run when you edit a page on GitHub with the pencil icon.
