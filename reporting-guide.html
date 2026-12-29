@@ -499,7 +499,7 @@ body{background:var(--sx-paper)}
   {
    "@type": "Article",
    "datePublished": "2026-12-21",
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-28",
    "@id": "https://ashcapps.co/reporting-guide.html#article",
    "headline": "Why Reporting Matters: A Citizen's Guide to Civic Power",
    "description": "Why filing a report matters, who can file, and a directory of every major federal complaint channel with direct links. A guide by Ashley Capps.",
@@ -514,6 +514,60 @@ body{background:var(--sx-paper)}
    },
    "image": "https://ashcapps.co/img/og-card.png",
    "inLanguage": "en-US"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://ashcapps.co/reporting-guide.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I report something that happened to someone else?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes. If you saw it in person or online, or learned about it as a family member, friend, neighbor, coworker, or advocate, most federal agencies let you file. Some limit who can file. For example, only a parent or an eligible student may file a student records privacy complaint with the Department of Education."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I report without giving my name?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes. Anonymous complaints are often harder to investigate, because the agency can't come back to you with questions. A few are not accepted at all. The Department of Education dismisses anonymous complaints about student records privacy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens after I file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the agency. Filing does not guarantee an investigation or a resolution, but it does create a record. Some channels go straight to the company. The Consumer Financial Protection Bureau, which takes complaints about banks and lenders, sends yours to the company, and most companies respond within 15 days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a deadline to file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some agencies set one. For example, student records privacy complaints to the Department of Education must be filed within 180 days. Check the agency's page and file as soon as you can."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do I report a scam?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Report scams and fraud to the Federal Trade Commission at ReportFraud.ftc.gov. For online fraud or hacking, use the FBI's Internet Crime Complaint Center at ic3.gov. If someone used your identity, go to IdentityTheft.gov."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What should I include when I report something I saw online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Be specific. Include the web addresses, the app names, the usernames, and the date and time of the posts."
+     }
+    }
+   ]
   }
  ]
 }
@@ -553,6 +607,20 @@ body{background:var(--sx-paper)}
 @media (max-width:760px){.nl{padding:56px 0}.nl-in{grid-template-columns:1fr}}
 @media print{.nl{display:none}}
 </style>
+<style>/* Short answer and common questions */
+.short{background:var(--sx-sand);border-left:5px solid var(--sx-terra);border-radius:8px;padding:24px 26px;margin:0 0 34px}
+.art .short h2{font-size:26px;margin:0 0 8px}
+.art .short p{margin:0}
+.art .faqs{margin-bottom:20px}
+.faqs details{border-top:1px solid var(--line)}.faqs details:last-child{border-bottom:1px solid var(--line)}
+.faqs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:8px 0;font-weight:600;font-size:18px;line-height:1.4;color:var(--ink)}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";font-size:26px;font-weight:400;color:#9A4A2F;flex:none}
+.faqs details[open] summary::after{content:"\2212"}
+.art .faqs p{font-size:18px;margin:0;padding-bottom:18px}
+.art .short a,.art .faqs a{color:#9A4A2F;font-weight:600;overflow-wrap:anywhere}
+.faqs summary:focus-visible{outline:3px solid var(--sx-terra);outline-offset:3px}
+</style>
 <style id="a11y">/* Accessibility */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:10000;background:#1A2E40;color:#fff;padding:12px 18px;border-radius:8px;font:600 16px/1 'Inter Tight',system-ui,sans-serif;text-decoration:none}
 .skip-link:focus{top:12px;outline:3px solid #E9B79F;outline-offset:2px}
@@ -571,7 +639,7 @@ main:focus{outline:none}
 <a class="sx-lockup" href="index.html" aria-label="AshCapps Media home"><svg viewBox="0 0 72 77" aria-hidden="true"><use href="#ac-mark"/></svg><span><b>ASHCAPPS</b> <small>MEDIA</small></span></a>
 <nav class="mm" aria-label="Main"><ul class="mm-bar">
 <li><button type="button" aria-expanded="false" aria-controls="mm-services">Services</button><div class="mm-panel" id="mm-services" hidden><div class="mm-in"><a class="mm-all" href="index.html#services">All services</a><div class="mm-cols"><div><div class="mm-group"><p class="mm-h"><a href="start-a-nonprofit.html">Start a nonprofit</a></p><p>We file the paperwork and give your board the documents to run it.</p><ul><li><a href="start-a-nonprofit.html#included">What's included</a></li><li><a href="start-a-nonprofit.html#faq">Common questions</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="get-funded.html">Grants</a></p><p>We find grants that fit your work and write the applications.</p><ul><li><a href="get-funded.html#included">What's included</a></li><li><a href="training.html">Grant writing classes</a></li><li><a href="get-funded.html#faq">Common questions</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="government-contracts.html">Government contracts</a></p><p>We get you registered so agencies can find you and pay you.</p><ul><li><a href="government-contracts.html#steps">The 14 steps</a></li><li><a href="government-contracts.html#need">What we need from you</a></li></ul></div><div class="mm-group"><p class="mm-h"><a href="communications-pr.html">Communications and PR</a></p><p>We help you tell people what you do and get it in the news.</p><ul><li><a href="communications-pr.html#included">What's included</a></li><li><a href="press.html#sample">A sample press release</a></li></ul></div></div></div></div></div></li>
-<li><button type="button" aria-expanded="false" aria-controls="mm-free" class="here">Free guides and research</button><div class="mm-panel" id="mm-free" hidden><div class="mm-in"><a class="mm-all" href="research.html">All research</a><div class="mm-cols"><div><div class="mm-group"><p class="mm-h"><a href="civic-toolkit.html">The Civic Toolkit</a></p><p>675 public records and research sources, sorted by what you want to find out.</p><ul><li><a href="civic-toolkit.html#find">Search the toolkit</a></li><li><a href="civic-toolkit.html#follow-federal-money">Follow federal money</a></li><li><a href="civic-toolkit.html#check-a-nonprofit">Check a nonprofit</a></li><li><a href="civic-toolkit.html#request-records-and-comment-on-rules">Request records</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h">Guides</p><p>Free to read, step by step.</p><ul><li><a href="grant-ready.html">Grant readiness check</a></li><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html" aria-current="page">Why Reporting Matters</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="research.html">Research</a></p><p>Built from public filings and government records.</p><ul><li><a href="research.html#library">Research library</a></li><li><a href="research.html#hire">Hire Ashley to research a topic</a></li></ul></div></div></div></div></div></li>
+<li><button type="button" aria-expanded="false" aria-controls="mm-free" class="here">Free guides and research</button><div class="mm-panel" id="mm-free" hidden><div class="mm-in"><a class="mm-all" href="research.html">All research</a><div class="mm-cols"><div><div class="mm-group"><p class="mm-h"><a href="civic-toolkit.html">The Civic Toolkit</a></p><p>661 public records and research sources, sorted by what you want to find out.</p><ul><li><a href="civic-toolkit.html#find">Search the toolkit</a></li><li><a href="civic-toolkit.html#follow-federal-money">Follow federal money</a></li><li><a href="civic-toolkit.html#check-a-nonprofit">Check a nonprofit</a></li><li><a href="civic-toolkit.html#request-records-and-comment-on-rules">Request records</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h">Guides</p><p>Free to read, step by step.</p><ul><li><a href="grant-ready.html">Grant readiness check</a></li><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html" aria-current="page">Why Reporting Matters</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="research.html">Research</a></p><p>Built from public filings and government records.</p><ul><li><a href="research.html#library">Research library</a></li><li><a href="research.html#hire">Hire Ashley to research a topic</a></li></ul></div></div></div></div></div></li>
 <li><button type="button" aria-expanded="false" aria-controls="mm-shop">Shop</button><div class="mm-panel" id="mm-shop" hidden><div class="mm-in"><a class="mm-all" href="shop.html">Everything in the shop</a><div class="mm-cols"><div><div class="mm-group"><p class="mm-h">Courses</p><p>Self-paced, written lessons.</p><ul><li><a href="grant-writing-course.html">Grant writing course</a></li><li><a href="fundraising-course.html">Fundraising and PR course</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="shop.html#grants">Find and apply for grants</a></p><p>Do it yourself with a guide and a tracker.</p><ul><li><a href="shop.html#grants">The Grant Writer's Launchpad</a></li><li><a href="shop.html#grants">Grant and Donor Tracker Kit</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="shop.html#nonprofit">Start and run a nonprofit</a></p><p>Checklists and a handbook for your board.</p><ul><li><a href="shop.html#nonprofit">Form 1023-EZ checklist</a></li><li><a href="shop.html#nonprofit">The Nonprofit Operator's Toolkit</a></li><li><a href="shop.html#bundle">Get both ebooks</a></li></ul></div></div></div></div></div></li>
 <li><button type="button" aria-expanded="false" aria-controls="mm-about">About</button><div class="mm-panel" id="mm-about" hidden><div class="mm-in"><a class="mm-all" href="about.html">About Ashley Capps</a><div class="mm-cols"><div><div class="mm-group"><p class="mm-h"><a href="case-studies.html">Our work</a></p><p>Five client stories, from before to after.</p><ul><li><a href="case-studies.html#gala">A benefit that grew four times over</a></li><li><a href="case-studies.html#pantry">A food pantry's foundation grant</a></li><li><a href="case-studies.html#newnp">A new nonprofit, set up</a></li><li><a href="case-studies.html">All five stories</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h"><a href="about.html">Ashley Capps</a></p><p>Over 25 years in nonprofits.</p><ul><li><a href="about.html#credentials">Credentials</a></li><li><a href="about.html#boards">Boards and public service</a></li><li><a href="press.html">Press</a></li></ul></div></div><div><div class="mm-group"><p class="mm-h">Keep in touch</p><p>Free tips by email, or a note to us.</p><ul><li><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="index.html#contact">Contact</a></li></ul></div></div></div></div></div></li>
 </ul></nav>
@@ -596,6 +664,7 @@ main:focus{outline:none}
 <div class="by">By Ashley Capps</div>
 </div></section>
 <article class="art">
+<div class="short" id="short-answer"><h2>The short answer</h2><p>When you file a report, you create a record. The government uses that data to spot patterns, shape policies, direct funding, and justify investigations. You usually don't have to be the person who was harmed, and you can usually file without giving your name. A report doesn't guarantee an investigation or a result. To find the right place to file, go to <a href="#directory">the directory</a>.</p></div>
 <p>Most of us see things in our neighborhoods, workplaces, or daily lives that don't feel right. Maybe it's a pattern of treatment, a policy that seems unfair, or an incident that crosses a line. We notice it. We talk about it with friends or family, we may even make a video or post on social media and then we move on.</p>
 <h2>The government uses data to make decisions</h2>
 <p>When you file a report, you are creating a data point.</p>
@@ -704,6 +773,9 @@ main:focus{outline:none}
 <div class="entry"><h4>FTC.</h4><p>Privacy and data security violations by companies.</p><div class="go"><a href="https://ReportFraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a></div></div>
 <div class="entry"><h4>Department of Education.</h4><p>FERPA violations, meaning student education record privacy. Must be filed within 180 days. Anonymous complaints are dismissed, and only a parent or eligible student may file.</p><div class="go"><a href="https://studentprivacy.ed.gov/file-a-complaint" target="_blank" rel="noopener">studentprivacy.ed.gov/file-a-complaint</a></div></div>
 </div>
+<h2 id="faq">Common questions</h2>
+<div class="faqs"><details><summary>Can I report something that happened to someone else?</summary><p>Usually, yes. If you saw it in person or online, or learned about it as a family member, friend, neighbor, coworker, or advocate, most federal agencies let you file. Some limit who can file. For example, only a parent or an eligible student may file a student records privacy complaint with the Department of Education.</p></details><details><summary>Can I report without giving my name?</summary><p>Usually, yes. Anonymous complaints are often harder to investigate, because the agency can't come back to you with questions. A few are not accepted at all. The Department of Education dismisses anonymous complaints about student records privacy.</p></details><details><summary>What happens after I file?</summary><p>It depends on the agency. Filing does not guarantee an investigation or a resolution, but it does create a record. Some channels go straight to the company. The Consumer Financial Protection Bureau, which takes complaints about banks and lenders, sends yours to the company, and most companies respond within 15 days.</p></details><details><summary>Is there a deadline to file?</summary><p>Some agencies set one. For example, student records privacy complaints to the Department of Education must be filed within 180 days. Check the agency's page and file as soon as you can.</p></details><details><summary>Where do I report a scam?</summary><p>Report scams and fraud to the Federal Trade Commission at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a>. For online fraud or hacking, use the FBI's Internet Crime Complaint Center at <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a>. If someone used your identity, go to <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a>.</p></details><details><summary>What should I include when I report something I saw online?</summary><p>Be specific. Include the web addresses, the app names, the usernames, and the date and time of the posts.</p></details></div>
+
 <p class="close">This isn't about any one group. It's about every person living in this country. When we use the systems that exist, flawed as they are, we build a picture of what's really happening. And that picture demands action, eventually.</p>
 <p class="more">Want to look up a company, agency or nonprofit before you report? <a href="civic-toolkit.html">Search The Civic Toolkit</a>, a free list of public record sources.</p>
 <p class="more"><a href="research.html">See more research</a>.</p>
@@ -778,5 +850,6 @@ main:focus{outline:none}
 </script>
 <script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
 document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
+<script>addEventListener("beforeprint",function(){document.querySelectorAll(".faqs details").forEach(function(d){d.open=true})})</script>
 </body>
 </html>
