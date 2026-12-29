@@ -322,11 +322,7 @@ main h2 span{color:var(--sx-ink);font-style:italic}
 .k-in{position:relative;display:block}.k-in .ic{position:absolute;left:18px;top:14px;width:24px;height:24px;pointer-events:none}
 .tools input[type=search],.tools select{background-color:#fff;color:var(--sx-navy);height:52px;border-radius:999px;font-size:17px;border:0;width:100%}
 .tools input[type=search]{padding:0 22px 0 54px}.tools select{padding:0 44px 0 20px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B55A3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/20px}
-.k-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
-.k-try span{margin-right:4px}
-.k-try button{font:500 15px var(--sx-sans);color:var(--sx-sand);background:none;border:1px solid rgba(245,240,232,.45);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-.k-try button:hover{background:var(--sx-sand);color:var(--sx-navy)}
-.tools .ct-n{font:400 22px/44px var(--sx-serif);color:var(--sx-sand);text-align:right;white-space:nowrap;margin:0;font-variant-numeric:tabular-nums}
+.tools .ct-n{grid-column:1/-1;font:400 22px/1.3 var(--sx-serif);color:var(--sx-sand);white-space:nowrap;margin:0;font-variant-numeric:tabular-nums}
 
 .cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:64px;margin-top:60px;align-items:start}
 .side{position:sticky;top:92px;max-height:calc(100vh - 104px);overflow:auto}
@@ -374,7 +370,7 @@ main h2 span{color:var(--sx-ink);font-style:italic}
   .k-hero .lede{font-size:19px}
   .qs{padding:56px 0 60px}.qs ul{grid-template-columns:minmax(0,1fr)}.qs b{font-size:26px}
   .ct{padding-top:56px;padding-bottom:0}
-  .tools{grid-template-columns:minmax(0,1fr);padding:24px 22px 20px}.f1,.k-try{grid-column:1/-1}.tools .ct-n{grid-column:1/-1;text-align:left;line-height:1.3}
+  .tools{grid-template-columns:minmax(0,1fr);padding:24px 22px 20px}.f1{grid-column:1/-1}
   .t ul{grid-template-columns:minmax(0,1fr)}.t{margin-bottom:60px}
   .abt{padding:56px 0 64px}
 }
@@ -666,7 +662,6 @@ main:focus{outline:none}
 <div class="tools" id="find" role="search">
 <div class="f1"><label for="q">Search all 675 sources</label><span class="k-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Type a word" autocomplete="off"></span></div>
 <div class="f2"><label for="tp">Topic</label><select id="tp"><option value="">All topics</option><optgroup label="Public records and data"><option value="follow-federal-money">Follow federal money (23)</option><option value="check-a-nonprofit">Check a nonprofit (5)</option><option value="check-a-company-or-bank">Check a company or bank (13)</option><option value="watch-public-officials">Watch public officials (11)</option><option value="request-records-and-comment-on-rules">Request records and comment on rules (13)</option><option value="laws-and-legislation">Laws and legislation (17)</option><option value="courts-and-enforcement">Courts and enforcement (6)</option><option value="work-wages-and-immigration">Work, wages and immigration (14)</option><option value="health-and-safety">Health and safety (22)</option><option value="water-land-and-environment">Water, land and environment (38)</option><option value="economy-trade-and-local-data">Economy, trade and local data (43)</option><option value="find-grants-and-ways-to-serve">Find grants and ways to serve (24)</option><option value="international-aid-and-human-rights">International aid and human rights (11)</option><option value="learn-to-use-public-data">Learn to use public data (27)</option></optgroup><optgroup label="Research library"><option value="archives-libraries-and-research">Archives, libraries and research (48)</option><option value="free-books-and-journals">Free books and journals (71)</option><option value="news-and-policy-research">News and policy research (16)</option><option value="us-history-and-family-history">US history and family history (40)</option><option value="art-film-and-music">Art, film and music (21)</option><option value="language-and-literature">Language and literature (32)</option><option value="jewish-history-and-the-holocaust">Jewish history and the Holocaust (14)</option><option value="africa-and-the-middle-east">Africa and the Middle East (26)</option><option value="asia-and-the-pacific">Asia and the Pacific (83)</option><option value="europe-and-russia">Europe and Russia (32)</option><option value="latin-america-and-the-caribbean">Latin America and the Caribbean (25)</option></optgroup></select></div>
-<div class="k-try"><span>Try</span><button type="button">jobs</button><button type="button">health</button><button type="button">food</button><button type="button">family history</button></div>
 <p class="ct-n" id="n" aria-live="polite">675 sources</p>
 </div>
 <div class="cols">
@@ -750,7 +745,6 @@ main:focus{outline:none}
   function clear() { q.value = ''; tp.value = ''; apply(); }
   let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 150); });
   tp.addEventListener('change', apply);
-  document.querySelectorAll('.k-try button').forEach(b => b.addEventListener('click', () => { clear(); q.value = b.textContent; apply(); }));
   document.getElementById('clr').addEventListener('click', () => { clear(); q.focus(); });
   apply();
   // Opened from the search box on the Research page
