@@ -47,7 +47,7 @@
 .drawer>.btn,.sx-drawer>.sx-btn{flex:none}
 
 /* Page trail: Home / Services / Grants */
-nav.crumbs{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0;margin:0 0 22px}
+nav.crumbs{display:block;position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0;margin:0 0 22px}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:2px 0;font:500 15px/1.5 var(--mm-sans)}
 .crumbs li+li::before{content:"/";margin:0 10px;opacity:.6}
 .crumbs a{color:inherit;text-decoration:underline;text-decoration-color:rgba(233,183,159,.45);text-underline-offset:4px}

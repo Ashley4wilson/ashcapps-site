@@ -27,10 +27,10 @@ const MENU = [
     [['Guides', '', 'Free to read, step by step.', [
       ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
     [['Research', 'research.html', 'Built from public filings and government records.', [
-      ['Research library', 'research.html#library'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html']]]],
+      ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
   ], phone: [
     ['Guides', [['The Civic Toolkit', 'civic-toolkit.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
-    ['Research', [['Research library', 'research.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html']]],
+    ['Research', [['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]],
   ] },
   { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
     [['Courses', '', 'Self-paced, written lessons.', [
