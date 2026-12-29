@@ -1,6 +1,6 @@
 # AshCapps Media
 
-> AshCapps Media LLC is a boutique consulting firm based in Jupiter, Florida, working with nonprofits, small businesses and founders across the United States. Founder Ashley Capps has over 25 years of experience working in nonprofits, has raised more than $22 million and has helped more than 100 nonprofits. Every engagement starts with a discovery call and a written proposal with a fixed scope and fixed price.
+> AshCapps Media LLC is a boutique consulting firm based in Jupiter, Florida, working with nonprofits, small businesses and founders across the United States. Founder Ashley Capps has over 25 years of experience working in nonprofits, has raised more than $22 million and has helped more than 100 nonprofits. Work starts with a free 15-minute call. If it is a good fit, the client gets a written proposal with one set price before any work begins.
 
 ## Services
 
@@ -30,4 +30,7 @@
 
 ## Contact
 
-- Book a free call or send a note through the contact form at https://ashcapps.co/#contact
+- Book a free 15-minute call: https://ashcapps.co/call
+- Send a note through the contact form: https://ashcapps.co/#contact
+- Based in Jupiter, Florida. Works with clients in Palm Beach and Martin counties and across the country by video call.
+- Free weekly grants email and newsletter: https://ashcapps.substack.com
