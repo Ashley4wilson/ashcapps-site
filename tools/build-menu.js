@@ -106,7 +106,7 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
     if (/class="back/.test(html)) html = swap(html, /<nav class="back crumbs"[\s\S]*?<\/nav>|<a class="back"[^>]*>[\s\S]*?<\/a>/, crumbs, 'link back', page);
     else html = swap(html, /(?=<div class="eyebrow">)/, crumbs + '\n    ', 'place for the page trail', page);
     // The same trail, for search engines
-    const web = to => 'https://ashcapps.co/' + to.replace(/^index\.html/, '');
+    const web = to => 'https://ashcappsmedia.com/' + to.replace(/^index\.html/, '');
     const items = [...trail, [end, page]].map(([name, to], i) =>
       `    {\n     "@type": "ListItem",\n     "position": ${i + 1},\n     "name": ${JSON.stringify(name)},\n     "item": "${web(to)}"\n    }`).join(',\n');
     html = swap(html, /(?<="@type": "BreadcrumbList",\s*"@id": "[^"]*",\s*"itemListElement": \[\n)[\s\S]*?(?=\n   \])/, items, 'search engine trail', page);

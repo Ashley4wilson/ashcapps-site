@@ -21,6 +21,7 @@ const WORDS = [
   [/\bI handle (?:everything|the entire setup)\b/i, '"I handle everything"'],
   [/\bI don['’]t advise\. I do the work\b/i, '"I don\'t advise. I do the work."'],
   [/\bFind it\. Fund it\. Build it\b/i, '"Find it. Fund it. Build it."'],
+  [/\bashcapps\.com?\b/i, 'the old web address (use ashcappsmedia.com)'],
 ];
 // ---------------------------------
 
@@ -94,9 +95,9 @@ function checkPages(files) {
     const markup = noCss.replace(/<script\b[\s\S]*?<\/script>/gi, ' ');
     const links = [...markup.matchAll(/\s(?:href|src|poster)=["']([^"']+)/g)].map(m => m[1]);
     for (const m of markup.matchAll(/\ssrcset=["']([^"']+)/g)) if (!m[1].startsWith('data:')) links.push(...m[1].split(',').map(s => s.trim().split(/\s+/)[0]));
-    for (const m of markup.matchAll(/https:\/\/(?:www\.)?ashcapps\.co(\/[^"'\s<>]*)/g)) links.push(m[1]);
+    for (const m of markup.matchAll(/https:\/\/(?:www\.)?ashcappsmedia\.com(\/[^"'\s<>]*)/g)) links.push(m[1]);
     for (let a of new Set(links)) {
-      a = plain(a).replace(/^https:\/\/(?:www\.)?ashcapps\.co(?=\/|$)/, '') || '/';
+      a = plain(a).replace(/^https:\/\/(?:www\.)?ashcappsmedia\.com(?=\/|$)/, '') || '/';
       if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(a)) continue;
       let [file, hash] = a.split('#'); file = file.split('?')[0];
       try { file = decodeURIComponent(file); hash = hash && decodeURIComponent(hash); } catch {}
