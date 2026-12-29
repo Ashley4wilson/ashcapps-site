@@ -22,5 +22,5 @@
   document.addEventListener('click', e => { if (current() && !top.contains(e.target)) setTop(null); });
   top.addEventListener('click', e => { if (e.target.closest('a')) setTop(null); });
   top.addEventListener('focusout', e => { if (e.relatedTarget && !top.contains(e.relatedTarget)) setTop(null); });
-  matchMedia('(max-width: 1000px)').addEventListener('change', () => setTop(null));
+  matchMedia('(max-width: 699px)').addEventListener('change', () => setTop(null));
 })();

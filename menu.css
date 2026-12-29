@@ -56,7 +56,15 @@ nav.crumbs{position:static;background:none;-webkit-backdrop-filter:none;backdrop
 
 .mm button:focus-visible,.mp button:focus-visible,.mm a:focus-visible,.mp a:focus-visible,.crumbs a:focus-visible{outline:3px solid #C97C5B;outline-offset:3px;border-radius:4px}
 
-/* Use the phone menu on small screens only */
-@media(min-width:1001px){#topbar .mm{display:block}#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:inline-flex}#topbar .menu-btn,#topbar .sx-mb{display:none}}
-@media(max-width:1000px){#topbar .mm,#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:none}#topbar .menu-btn,#topbar .sx-mb{display:block}}
+/* The phone menu button says Menu, so people know what it opens */
+#topbar .menu-btn,#topbar .sx-mb{width:auto;height:46px;padding:0 18px;align-items:center;gap:10px;font:600 15.5px 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+#topbar .menu-btn::after,#topbar .sx-mb::after{content:"Menu"}
+#topbar .menu-btn span,#topbar .sx-mb span{margin:0}
+#topbar.mm-open .menu-btn,#topbar.mm-open .sx-mb{color:#1A2E40}
+
+/* Wide: topics and the booking button. Medium: topics only. Phones: the Menu button. */
+@media(min-width:700px){#topbar .mm{display:block}#topbar .menu-btn,#topbar .sx-mb{display:none}}
+@media(min-width:941px){#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:inline-flex}}
+@media(max-width:940px){#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:none}.mm-bar{gap:20px}#topbar .bar,#topbar .sx-bar{gap:18px;padding-left:20px;padding-right:20px}.mm-bar>li>button{font-size:15px;gap:7px}.mm-in{padding:22px 20px 30px}.mm-cols>div{padding:0 18px}.mm-group .mm-h{font-size:20px}}
+@media(max-width:699px){#topbar .mm{display:none}#topbar .menu-btn,#topbar .sx-mb{display:flex}}
 @media(prefers-reduced-motion:reduce){.mm-bar>li>button::after{transition:none}}
