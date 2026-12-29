@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1LZRHLDTY"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-C1LZRHLDTY");document.addEventListener("click",function(e){var t=e.target;if(t.closest("#see"))gtag("event","grant_check_complete");var a=t.closest("a[href]");if(!a)return;var h=a.href,n=(a.textContent||"").trim().slice(0,80);if((h.indexOf("calendar.app.google")>-1||h.indexOf("calendly.com")>-1))gtag("event","book_call_click",{link_text:n});else if(h.indexOf("buy.stripe.com")>-1)gtag("event","begin_checkout",{link_text:n});else if(h.indexOf("substack.com")>-1)gtag("event","substack_click",{link_text:n});});document.addEventListener("submit",function(e){var f=e.target;if(f.classList.contains("nl-form"))gtag("event","newsletter_signup");else if(f.id=="contactForm")gtag("event","contact_form_sent");else if(f.id=="sendForm")gtag("event","grant_check_results_sent");});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashley Capps | AshCapps Media</title>
-<meta name="description" content="Links from Ashley Capps of AshCapps Media: book a free call, nonprofit setup, grants, government contracts, free guides and ebooks.">
+<meta name="description" content="Links from Ashley Capps of AshCapps Media: book a free 15-minute call, get grants by email, or buy a guide or course.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,16 @@ a:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
 
 /* Small text colors, brand book page 15: Rust on light, Blush on Navy */
 h2{color:#E9B79F}
+.ge{background:rgba(245,240,232,.06);border:1px solid rgba(245,240,232,.16);border-radius:14px;padding:20px 18px;margin-bottom:10px}
+.ge h2{font:600 18px/1.3 'Inter Tight',sans-serif;color:var(--sand);margin:0 0 6px}
+.ge p{font-size:15px;color:rgba(245,240,232,.82)}
+.ge form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.ge input{flex:1 1 180px;min-width:0;height:48px;padding:0 14px;border:1px solid rgba(245,240,232,.6);border-radius:10px;background:#fff;color:var(--ink);font:400 16px 'Inter Tight',sans-serif}
+.ge button{flex:1 1 140px;height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--ink2);color:#fff;font:600 16px 'Inter Tight',sans-serif;cursor:pointer}
+.ge button:hover{background:#a24f32}
+.ge .fine{font-size:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot.low{margin-top:14px}
 </style>
 <link rel="canonical" href="https://ashcapps.co/links.html">
 <meta name="robots" content="noindex, follow">
@@ -46,7 +56,7 @@ h2{color:#E9B79F}
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ashley Capps | AshCapps Media">
-<meta property="og:description" content="Links from Ashley Capps of AshCapps Media: book a free call, nonprofit setup, grants, government contracts, free guides and ebooks.">
+<meta property="og:description" content="Links from Ashley Capps of AshCapps Media: book a free 15-minute call, get grants by email, or buy a guide or course.">
 <meta property="og:url" content="https://ashcapps.co/links.html">
 <meta property="og:image" content="https://ashcapps.co/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -54,7 +64,7 @@ h2{color:#E9B79F}
 <meta property="og:image:alt" content="AshCapps Media: nonprofit setup, grants, government contracts and communications. Jupiter, Florida.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ashley Capps | AshCapps Media">
-<meta name="twitter:description" content="Links from Ashley Capps of AshCapps Media: book a free call, nonprofit setup, grants, government contracts, free guides and ebooks.">
+<meta name="twitter:description" content="Links from Ashley Capps of AshCapps Media: book a free 15-minute call, get grants by email, or buy a guide or course.">
 <meta name="twitter:image" content="https://ashcapps.co/img/og-card.png">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -81,33 +91,19 @@ main:focus{outline:none}
 <p>Founder of AshCapps Media. We help you start a nonprofit, apply for grants and government contracts, and get your news out. Over 25 years in nonprofits.</p>
 </div>
 
-<a class="l main" href="https://calendar.app.google/ZpVCTYMzuvkgQRvSA" target="_blank" rel="noopener"><span>Book a free call<small>Pick a time that works for you</small></span></a>
+<a class="l main" href="https://calendar.app.google/ZpVCTYMzuvkgQRvSA" target="_blank" rel="noopener"><span>Book a free 15-minute call<small>Pick a time that works for you</small></span></a>
 
-<h2>Work with us</h2>
-<a class="l" href="start-a-nonprofit.html"><span>Start a nonprofit<small>File with your state, write bylaws and apply for 501(c)(3) status</small></span></a>
-<a class="l" href="get-funded.html"><span>Find and apply for grants<small>Research funders, write applications and track them</small></span></a>
-<a class="l" href="government-contracts.html"><span>Get ready for government contracts<small>Set up SAM.gov in 14 steps</small></span></a>
-<a class="l" href="case-studies.html"><span>Client stories<small>Five projects, start to finish</small></span></a>
+<section class="ge" aria-labelledby="ge-h">
+<h2 id="ge-h">Get grants by email</h2>
+<p>We send 3 or 4 grants every Thursday, with the due date, the amount and who can apply. It's free.</p>
+<form class="nl-form" action="https://ashcapps.substack.com/subscribe" method="get" target="_blank" rel="noopener"><label class="vh" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required><button type="submit">Send me grants</button></form>
+<p class="fine">The first one goes out January 21. You finish signing up on Substack. Unsubscribe any time.</p>
+</section>
 
-<h2>Guides</h2>
-<a class="l" href="https://ashcapps.co/shop.html"><span>All guides and templates<small>Ebooks, Google Sheets and Docs templates</small></span></a>
-<a class="l" href="grant-writing-course.html"><img src="img/shop/grant-writing-course-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>Self-paced grant writing course<small>Eight lessons that build your first full application, $97</small></span></a>
-<a class="l" href="fundraising-course.html"><img src="img/shop/fundraising-course-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>Fundraising and PR for small nonprofits<small>Seven lessons that build your one-page fundraising plan, $97</small></span></a>
-<a class="l" href="https://buy.stripe.com/14A9AT1ro8Gjd1s7r84AU0B?client_reference_id=links" target="_blank" rel="noopener"><img src="img/shop/launchpad-toolkit-bundle-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>Both ebooks, save $15<small>The Launchpad and the Toolkit together, $89</small></span></a>
-<a class="l" href="https://buy.stripe.com/8x25kD5HEbSvaTk7r84AU0x?client_reference_id=links" target="_blank" rel="noopener"><img src="img/shop/nonprofit-operators-toolkit-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>The Nonprofit Operator's Toolkit<small>Ebook: run the money, the board and the corporation</small></span></a>
-<a class="l" href="https://buy.stripe.com/5kQ3cv8TQ6yb4uW12K4AU0y?client_reference_id=links" target="_blank" rel="noopener"><img src="img/shop/grant-writers-launchpad-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>The Grant Writer's Launchpad<small>Ebook: from blank page to finished proposal</small></span></a>
-<a class="l" href="https://buy.stripe.com/5kQ3cv3zwf4HgdEcLs4AU0z?client_reference_id=links" target="_blank" rel="noopener"><img src="img/shop/grant-donor-tracker-kit-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>Grant and Donor Tracker Kit<small>Google Sheets template: every grant, deadline and donor</small></span></a>
-<a class="l" href="https://buy.stripe.com/fZu28r4DA6yb3qSfXE4AU0A?client_reference_id=links" target="_blank" rel="noopener"><img src="img/shop/form-1023-ez-checklist-thumb.jpg" width="192" height="192" loading="lazy" alt=""><span>Form 1023-EZ Line-by-Line Checklist<small>Google Docs: file for 501(c)(3) status</small></span></a>
-<a class="l" href="join-a-government-board.html"><span>How to Join a Government Board<small>Free guide to local, state and federal openings</small></span></a>
-<a class="l" href="reporting-guide.html"><span>Why Reporting Matters<small>Free guide with 28 federal complaint channels</small></span></a>
-<a class="l" href="research.html"><span>Research<small>White papers from public records</small></span></a>
+<a class="l" href="shop.html"><span>Buy a guide or course<small>Grant writing, fundraising and running a nonprofit</small></span></a>
 
-<h2>More</h2>
-<a class="l" href="press.html"><span>Press and media</span></a>
-<a class="l" href="index.html"><span>Visit the website</span></a>
-<a class="l" href="index.html#contact"><span>Send us a note</span></a>
-
-<p class="foot"><a href="https://www.linkedin.com/in/ashcapps" target="_blank" rel="noopener">LinkedIn</a> &middot; Jupiter, Florida &middot; <a href="privacy.html">Privacy</a></p>
+<p class="foot"><a href="index.html">See our services and client stories</a></p>
+<p class="foot low"><a href="https://www.linkedin.com/in/ashcapps" target="_blank" rel="noopener">LinkedIn</a> &middot; Jupiter, Florida &middot; <a href="privacy.html">Privacy</a></p>
 </main>
 <script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
 document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
