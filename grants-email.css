@@ -1,0 +1,20 @@
+/* Sign-up for the weekly grants email. The email box and button reuse the newsletter styles (.nl) */
+.nl.ge{background:#fff;padding:88px 0;border-bottom:1px solid rgba(26,46,64,.12)}
+.nl.ge .nl-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px 72px}
+.nl.ge h2{font-size:clamp(34px,4vw,52px);max-width:13em;text-wrap:balance}
+.nl.ge h2+p{font-size:18px;max-width:32em;margin-top:18px}
+.nl.ge .nl-form{margin-top:28px;max-width:500px}
+.nl .nl-form input{min-width:0}
+.nl.ge .nl-form input{border-color:rgba(26,46,64,.55)}
+.nl.ge .nl-form button{background:#B55A3A;color:#fff}
+.nl.ge .nl-form button:hover{background:#9A4A2F}
+.nl.ge .nl-fine{font-size:15px;max-width:33em;margin-top:16px}
+.ge-card{background:#1A2E40;color:#F5F0E8;border-radius:8px;padding:32px 34px 30px;font:16px/1.5 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+.nl .ge-card p{color:#E9B79F;font-size:15px;font-weight:600;margin:0}
+.ge-card h3{font:300 clamp(26px,2.4vw,32px)/1.15 'Newsreader',Georgia,serif;color:#F5F0E8;margin:8px 0 20px;text-wrap:balance}
+.ge-card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.ge-card dt,.ge-card dd{margin:0;padding:11px 0;border-top:1px solid rgba(245,240,232,.2)}
+.ge-card dt{padding-right:24px;color:rgba(245,240,232,.78)}
+.ge-card dd{font-weight:600}
+@media (max-width:860px){.nl.ge{padding:64px 0}.nl.ge .nl-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.nl.ge .nl-form button{flex:1 1 100%}.ge-card{padding:26px 22px 22px}}
