@@ -6,7 +6,21 @@
 <title>Book a free 15-minute call | AshCapps Media</title>
 <meta name="description" content="Pick a time for a free 15-minute call with Ashley Capps.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://calendar.app.google/ZpVCTYMzuvkgQRvSA">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C1LZRHLDTY"></script>
+<script>
+/* Count the visit, then open the booking page. If Google Analytics is slow or blocked, open it after 1 second anyway. */
+(function(){
+  var to="https://calendar.app.google/ZpVCTYMzuvkgQRvSA",left=false;
+  function go(){if(left)return;left=true;location.replace(to)}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  gtag("js",new Date());
+  gtag("config","G-C1LZRHLDTY");
+  gtag("event","book_call_click",{link_text:"ashcapps.co/call",event_callback:go});
+  setTimeout(go,1000);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://calendar.app.google/ZpVCTYMzuvkgQRvSA"></noscript>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>body{font:18px/1.6 -apple-system,Helvetica,Arial,sans-serif;background:#FBF8F3;color:#15232F;margin:0;padding:80px 24px;text-align:center}a{color:#1A2E40;font-weight:600}</style>
 </head>
