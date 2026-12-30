@@ -43,7 +43,7 @@ main:focus{outline:none}
 <main><svg class="m" aria-hidden="true"><use href="#ac-mark"/></svg>
 <h1 id="h">Opening your course</h1><p id="msg" role="status">This takes a few seconds.</p>
 <form id="f" hidden><label for="code">Your access code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the course</button>
-<p style="margin-top:28px">Your code is on the page you saw after you paid. Can't find it? <a href="../index.html#contact">Send us a note</a> and we will help.</p><p>Don't have the course yet? <a href="../fundraising-course.html">See what is in it</a>.</p></form>
+<p style="margin-top:28px">Your code is in the email you got after you paid. Can't find it? <a href="../index.html#contact">Send us a note</a> and we will help.</p><p>Don't have the course yet? <a href="../fundraising-course.html">See what is in it</a>.</p></form>
 <noscript><p>Please turn on JavaScript to open the course.</p></noscript></main>
 <script>
 {
@@ -54,21 +54,21 @@ let file;
 async function open(code) {
   $('msg').textContent = 'Opening your course. This takes a few seconds.';
   try {
-    if (!file) { const r = await fetch('lessons.bin?v=9bec5a9e80'); if (!r.ok) throw 0; file = await r.arrayBuffer(); }
+    if (!file) { const r = await fetch('lessons.bin?v=1a9eb322b1'); if (!r.ok) throw 0; file = await r.arrayBuffer(); }
   } catch { return ask('The course did not load. Check your internet connection and try again.'); }
   let html;
   try {
     const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)), 'AES-GCM', false, ['decrypt']);
     html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.slice(0, 12) }, key, file.slice(12)));
-  } catch { return ask('That code did not work. Check it against your confirmation page and try again.'); }
+  } catch { return ask('That code did not work. Check it against your email and try again.'); }
   store.set(code);
   if (tidy(location.hash) === code) history.replaceState(null, '', location.pathname);
   document.open(); document.write(html); document.close();
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); const c = tidy($('code').value); c ? open(c) : ask('Type or paste your access code.'); });
-// The link from the confirmation page carries the code. A lesson address (#lesson-3) does not.
+// A link can carry the code after the #. A lesson address (#lesson-3) does not.
 const h = tidy(location.hash), code = h.length >= 24 ? h : store.get();
-if (code) $('code').value = code, open(code); else ask('Paste the access code from your confirmation page.');
+if (code) $('code').value = code, open(code); else ask('Paste the access code from your email.');
 }
 </script><script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
 document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
