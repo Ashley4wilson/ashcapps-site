@@ -19,7 +19,7 @@ a.link,a.go,.gw-alt,.r-two,.f-more,.act a,.gx-more a,.press-more a,.press-groups
 #research .r-card:not(.r-feature) .t{margin-bottom:6px}
 #research .r-card:not(.r-feature) h3{margin-bottom:0}
 #research .r-card:not(.r-feature) p{display:none}
-#research .r-grid+.r-sub{margin-top:32px}
+#research .r-grid+.r-sub,#research .r-row+.r-sub{margin-top:32px}
 
 /* Footer links: same spacing to the eye, taller to the finger */
 .af-foot li{margin:0}
