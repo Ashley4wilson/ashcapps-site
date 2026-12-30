@@ -2,7 +2,7 @@
 // The hours, days off and limits are not here: they are in the private "Booking settings" Google Sheet.
 (() => {
   const box = document.getElementById('book'), API = box.dataset.api;
-  let slots = [], minutes = 15, day = '', month = '', change = null, typed = {}, notice = '';
+  let slots = [], forms = [], minutes = 15, day = '', month = '', change = null, typed = {}, notice = '';
   let zone = 'America/New_York';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || zone; } catch (e) {}
 
@@ -48,7 +48,7 @@
     try {
       const r = await ask();
       if (!r.ok) throw new Error(r.message);
-      slots = r.slots; minutes = r.minutes;
+      slots = r.slots; minutes = r.minutes; forms = r.forms;
       pick();
     } catch (e) { backup(); }
   }
@@ -100,11 +100,22 @@
   };
 
   // ---- Details ----
+  const list = (id, first, options, now) => el('select', { id, name: id }, el('option', { value: '' }, first), ...options.map(o => el('option', { value: o, selected: o === now }, o)));
   function form(s) {
     const field = (name, label, tag, more) => el('div', {}, el('label', { htmlFor: 'bk_' + name }, label), el(tag, { id: 'bk_' + name, name, required: true, value: typed[name] || '', ...more }));
     const err = el('p', { className: 'bk-err', role: 'alert' }), send = el('button', { type: 'submit', className: 'sx-btn' }, 'Book this call');
+    // The two questions under this list follow what the person picks. They can be skipped.
+    const more = el('div', { className: 'bk-more' });
+    const need = list('need', 'Choose one', forms.map(x => x.need), typed.need);
+    const questions = () => {
+      const k = forms.find(x => x.need === need.value);
+      more.replaceChildren(...(k ? k.ask : []).map((a, i) => { const id = 'answer' + i, old = typed.need === need.value ? typed[id] || '' : ''; return el('div', {}, el('label', { htmlFor: id }, a.q + ' (optional)'), a.pick ? list(id, 'Choose one', a.pick, old) : el('input', { id, name: id, maxLength: 300, value: old })); }));
+    };
+    need.addEventListener('change', questions); questions();
     const f = el('form', { noValidate: true },
       el('div', { className: 'bk-two' }, field('name', 'Your name', 'input', { autocomplete: 'name', maxLength: 80 }), field('email', 'Email', 'input', { type: 'email', autocomplete: 'email', maxLength: 200 })),
+      el('div', {}, el('label', { htmlFor: 'bk_org' }, 'Organization or business (optional)'), el('input', { id: 'bk_org', name: 'org', autocomplete: 'organization', maxLength: 120, value: typed.org || '' })),
+      el('div', {}, el('label', { htmlFor: 'need' }, 'What do you need help with?'), need), more,
       field('topic', 'What would you like to talk about?', 'textarea', { maxLength: 1000 }),
       el('div', { className: 'bk-hp', 'aria-hidden': 'true' }, el('label', { htmlFor: 'bk_website' }, 'Leave this empty'), el('input', { id: 'bk_website', name: 'website', tabIndex: -1, autocomplete: 'off' })),
       err, el('div', { className: 'bk-row' }, send, el('button', { type: 'button', className: 'bk-text', onclick: () => { keep(); pick(); } }, 'Pick another time')),
@@ -118,10 +129,11 @@
       keep(); err.textContent = '';
       if (!typed.name.trim()) return wrong('name', 'Please add your name.');
       if (!/^\S+@\S+\.\S{2,}$/.test(typed.email.trim())) return wrong('email', 'Please check your email address.');
+      if (!typed.need) return wrong('need', 'Please choose what you need help with.');
       if (!typed.topic.trim()) return wrong('topic', 'Please tell us what you would like to talk about.');
       send.disabled = true; send.textContent = 'Booking your call';
       let r;
-      try { r = await ask({ action: 'book', start: s, ...typed }); }
+      try { r = await ask({ action: 'book', start: s, ...typed, answers: [typed.answer0, typed.answer1] }); }
       catch (x) { r = { message: 'We could not tell if your booking went through. Please check your email for a confirmation before you try again.' }; }
       if (r.ok) { typed = {}; count('call_booked'); return done('Your call is booked', r); }
       if (r.code === 'taken') { notice = r.message; return refresh(s); }
