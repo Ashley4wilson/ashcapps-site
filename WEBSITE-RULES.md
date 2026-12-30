@@ -17,7 +17,7 @@ Read this before changing any page. These are the choices already made for this 
 - What we sell is called courses, ebooks and templates, and lives in the Shop.
 - Free pages about grants (readiness quiz, what a grant writer costs, beginner classes) sit with the Grants service.
 - On the home page the shop section and the Research section stay apart, with Our work between them.
-- The grant readiness page is called the grant readiness quiz, or the free grant quiz. It stays prominent: in the menu, at the top of the home page and in the footer.
+- Buttons to the grant readiness quiz say "See if you're ready for grants". Do not call it the "free grant quiz". It is not a link in the header. It stays prominent at the top of the home page and in the footer.
 
 ## Settled facts
 
