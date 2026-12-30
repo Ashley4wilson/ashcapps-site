@@ -13,10 +13,11 @@
 .card>.s-buy:hover{background:#9A4A2F;color:#fff}
 .card>.s-buy:focus-visible{outline:3px solid #15232F;outline-offset:3px}
 .s-pick{list-style:none;margin:0;padding:0;border-top:1px solid rgba(26,46,64,.2)}
-.s-pick li{display:grid;grid-template-columns:minmax(0,1fr) 64px 132px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(26,46,64,.14)}
+.s-pick li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px 132px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(26,46,64,.14)}
+.s-pick img{display:block;width:72px;height:72px;border-radius:8px}
 .s-pick h3{font:400 21px/1.25 'Newsreader',Georgia,serif;color:#15232F;margin:0 0 3px}
 .s-pick p{margin:0;font-size:16px;line-height:1.5;color:#2c3c4a}
 .s-pick b{font-size:18px;text-align:right;color:#15232F}
 .s-pick a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#B55A3A;color:#fff;font-weight:600;font-size:15.5px;text-decoration:none}
 .s-pick a:hover{background:#9A4A2F}.s-pick a:focus-visible{outline:3px solid #15232F;outline-offset:3px}
-@media(max-width:620px){.s-pick li{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.s-pick li>div{grid-column:1/-1}.s-pick b{text-align:left}.s-pick a{padding:0 22px}.s-band{padding-top:40px;padding-bottom:40px}}
+@media(max-width:620px){.s-pick li{grid-template-columns:72px minmax(0,1fr) auto;gap:10px 16px}.s-pick li>div{grid-column:2/-1}.s-pick b{grid-column:2;text-align:left}.s-pick a{padding:0 22px}.s-band{padding-top:40px;padding-bottom:40px}}
