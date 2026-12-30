@@ -1,0 +1,57 @@
+/* Shopping cart, see cart.js */
+.c-add{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1.5px solid #9A4A2F;border-radius:999px;background:#fff;color:#9A4A2F;font:600 15.5px 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.c-add:hover{background:#F5F0E8}
+.c-add.on{background:#1A2E40;border-color:#1A2E40;color:#fff}
+.c-add.on::before{content:"";width:6px;height:11px;margin:-3px 9px 0 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.c-add:focus-visible,.c-box button:focus-visible,.c-box a:focus-visible{outline:3px solid #15232F;outline-offset:3px}
+.c-pair{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.c-pair .c-add{min-height:48px;padding:0 24px;font-size:16px}
+.card>.c-pair{margin-top:22px}
+.c-pair>.s-buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;background:#B55A3A;color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.c-pair>.s-buy:hover{background:#9A4A2F;color:#fff}
+.c-pair>.s-buy:focus-visible{outline:3px solid #15232F;outline-offset:3px}
+.c-pair>.sx-btn{margin-top:0}
+.s-pick li:has(.c-two){grid-template-columns:72px minmax(0,1fr) 56px 268px}
+.c-two{display:flex;gap:10px}
+.c-two>*{flex:1 1 0}
+.c-card>.c-hit{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.c-hit:focus-visible{outline:3px solid #9A4A2F;outline-offset:-3px;border-radius:8px}
+.c-card .c-hit .gx-body{padding-bottom:12px}
+.c-card>.c-add{margin:0 20px 20px;padding:0 10px}
+@media(max-width:960px){.gx-grid.seven .c-card:last-child{flex-direction:column;align-items:stretch}.gx-grid.seven .c-card:last-child .c-hit{flex-direction:row;align-items:center}.gx-grid.seven .c-card:last-child .c-add{margin-top:16px}}
+@media(max-width:560px){.c-card>.c-add{margin:0 14px 14px;font-size:15px}}
+@media(max-width:760px){.s-pick li:has(.c-two){grid-template-columns:72px minmax(0,1fr);gap:10px 16px}.s-pick li:has(.c-two) b{grid-column:1;text-align:center}.c-two{max-width:320px}}
+@media(max-width:620px){.c-two{max-width:none}.s-pick .c-two a,.c-two .c-add{padding:0 6px;font-size:15px}.c-pair>*{flex:1 1 auto}}
+
+/* The cart button at the top. It shows once something is in the cart. */
+.c-top{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:0;background:none;border:0;border-radius:999px;color:#F5F0E8;cursor:pointer}
+.c-top[hidden]{display:none}
+#topbar.solid .c-top,#topbar.mm-open .c-top{color:#1A2E40}
+.c-top b{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#B55A3A;color:#fff;font:700 13px/20px 'Inter Tight',Arial,sans-serif;text-align:center}
+.c-top:focus-visible{outline:3px solid #C97C5B;outline-offset:2px}
+@media(max-width:699px){.c-top{margin-left:auto}}
+@media(max-width:359px){#topbar .bar:has(.c-top:not([hidden])),#topbar .sx-bar:has(.c-top:not([hidden])){gap:3px;padding-left:12px;padding-right:12px}.c-top:not([hidden])~.menu-btn,.c-top:not([hidden])~.sx-mb{padding:0 12px!important;gap:7px!important}.c-top{width:36px}}
+
+/* The cart */
+.c-lock{overflow:hidden}
+.c-box{box-sizing:border-box;width:min(440px,100vw);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;padding:22px 24px 32px;border:0;background:#FBF8F3;color:#15232F;font:400 16px/1.5 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;overflow-y:auto;overscroll-behavior:contain}
+.c-box::backdrop{background:rgba(21,35,47,.6)}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.c-box h2{margin:0;font:400 30px/1.2 'Newsreader',Georgia,serif;outline:0}
+.c-x{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.c-box ul{list-style:none;margin:0;padding:0}
+.c-box>ul>li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0 8px;border-top:1px solid rgba(26,46,64,.16)}
+.c-box img{display:block;width:64px;height:64px;border-radius:8px}
+.c-box h3{margin:0;font:600 16px/1.35 'Inter Tight',-apple-system,Helvetica,Arial,sans-serif}
+.c-box li button{min-height:44px;padding:0;border:0;background:none;color:#9A4A2F;font:600 15px 'Inter Tight',Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.c-notes p{margin:0 0 10px;padding:10px 14px;border-left:4px solid #C97C5B;border-radius:6px;background:#F1E8DB}
+.c-foot[hidden]{display:none}
+.c-sum{display:flex;justify-content:space-between;margin:0 0 14px;padding-top:16px;border-top:1px solid rgba(26,46,64,.3);font-size:20px}
+.c-pay{display:block;width:100%;min-height:52px;border:0;border-radius:999px;background:#B55A3A;color:#fff;font:600 17px 'Inter Tight',Arial,sans-serif;cursor:pointer}
+.c-pay:hover{background:#9A4A2F}
+.c-pay:disabled{background:#4A6475;cursor:wait}
+.c-oops p{margin:14px 0 4px;font-weight:600}
+.c-oops a{display:block;padding:9px 0;color:#9A4A2F;font-weight:600}
+.c-fine{margin:14px 0 0;font-size:15px;color:#4A6475}
+.c-keep{display:block;width:100%;min-height:48px;margin-top:14px;border:1.5px solid #1A2E40;border-radius:999px;background:none;color:#1A2E40;font:600 16px 'Inter Tight',Arial,sans-serif;cursor:pointer}
+.c-said{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
