@@ -16,6 +16,7 @@ Every change is saved in the history, so any edit can be undone.
 ## Pages
 
 - index.html: home page
+- services.html: all services on one page. When a service is added, dropped or renamed, change its card here too
 - start-a-nonprofit.html: nonprofit setup page. The IRS processing times in its questions were copied from irs.gov on December 30, 2026, and go out of date
 - government-contracts.html: government contract readiness page
 - research.html: research library
