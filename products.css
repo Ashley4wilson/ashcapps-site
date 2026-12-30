@@ -5,6 +5,7 @@
 .gx-head p a{color:#9A4A2F;font-weight:600}
 .gx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .gx-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gx-grid.four.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gx-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,46,64,.14);border-radius:8px;overflow:hidden;color:#15232F;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
 .gx-card:focus-visible{outline:3px solid #C97C5B;outline-offset:3px}
 .gx-card img{display:block;width:100%;height:auto}
@@ -19,7 +20,7 @@
 .gx-more{margin:28px 0 0;font-size:17px}
 .gx-more a{color:inherit;font-weight:600;text-decoration:none;border-bottom:2px solid #C97C5B;padding-bottom:2px}
 @media(hover:hover) and (pointer:fine){.gx-card:hover{transform:translateY(-4px);box-shadow:0 8px 16px -8px rgba(21,35,47,.14),0 24px 48px -24px rgba(21,35,47,.28)}}
-@media(max-width:960px){.gx-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.gx-grid.four,.gx-grid.four.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.gx-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}.gx-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.gx-grid.four{gap:12px}.gx-grid.four .gx-body{padding:14px 14px 16px}.gx-grid.four h3{font-size:17px}.gx-grid.four .gx-tag{font-size:12.5px;margin-bottom:6px}}
 
