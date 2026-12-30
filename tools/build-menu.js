@@ -30,10 +30,13 @@ const MENU = [
     [['What the records show', 'research.html#library', 'Free to read, built from public filings and government records.', [
       ['Florida fish limits', 'florida-fish-guide.html'], ['Pay below minimum wage', 'subminimum-wage.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
     [['Take part in government', 'research.html#take-part', 'Free to read, step by step.', [
-      ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
+      ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
+     ['Understand nonprofits', 'research.html#nonprofits', 'Free to read, for board members, new staff and donors.', [
+      ['New to a nonprofit board?', 'nonprofit-board-members.html'], ['How to read a 990', 'how-nonprofits-work.html']]]],
   ], phone: [
     ['Look it up', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Pay below minimum wage', 'subminimum-wage.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['All research', 'research.html#library']]],
     ['Take part in government', [['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
+    ['Understand nonprofits', [['New to a nonprofit board?', 'nonprofit-board-members.html'], ['How to read a 990', 'how-nonprofits-work.html']]],
     ['Hire us', [['Hire Ashley to research a topic', 'research.html#hire']]],
   ] },
   { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
@@ -65,7 +68,7 @@ const MENU = [
 const FOOTER = [
   ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Team grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html']]],
   ['Shop', [['Self-paced grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html'], ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Fundraising Event and Marketing Kit', 'shop.html#events'], ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Everything in the shop', 'shop.html']]],
-  ['Research', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Pay below minimum wage', 'subminimum-wage.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html'], ['All research', 'research.html']]],
+  ['Research', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Pay below minimum wage', 'subminimum-wage.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html'], ['New to a nonprofit board?', 'nonprofit-board-members.html'], ['How to read a 990', 'how-nonprofits-work.html'], ['All research', 'research.html']]],
   ['Company', [['About', 'about.html'], ['Our work', 'case-studies.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
 ];
 
@@ -77,6 +80,7 @@ const PLACE = {
   'grant-writing-for-beginners.html': ['services', 'Which class is right for you?'],
   'grant-writer-cost.html': ['services', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
+  'nonprofit-board-members.html': ['free', 'New to a nonprofit board?'], 'how-nonprofits-work.html': ['free', 'How to read a 990'],
   'florida-fish-guide.html': ['free', 'Florida fish limits'],
   'subminimum-wage.html': ['free', 'Pay below minimum wage'],
   'water-quality-dubois-park.html': ['free', 'Water quality at Dubois Park'],

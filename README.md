@@ -16,7 +16,7 @@ Every change is saved in the history, so any edit can be undone.
 ## Pages
 
 - index.html: home page
-- start-a-nonprofit.html: nonprofit setup page
+- start-a-nonprofit.html: nonprofit setup page. The IRS processing times in its questions were copied from irs.gov on December 30, 2026, and go out of date
 - government-contracts.html: government contract readiness page
 - research.html: research library
 - grant-writing-for-beginners.html: Grant Writing Classes for Beginners guide. Its class prices were checked December 30, 2026
@@ -24,6 +24,8 @@ Every change is saved in the history, so any edit can be undone.
 - florida-fish-guide.html: Can I Eat the Fish I Catch in Florida guide. Its lookup reads florida-fish-data.js, copied from the Florida Department of Health's search tool and 2021 guide on December 30, 2026. Check both again if the state changes its limits
 - subminimum-wage.html: Who Can Legally Pay Less Than Minimum Wage guide. Its lookup reads subminimum-wage-data.js, a copy of the Labor Department's list dated December 1, 2026. The department puts out a new list every month
 - join-a-government-board.html: How to Join a Government Board guide
+- nonprofit-board-members.html: What Does a Nonprofit Board Member Do guide
+- how-nonprofits-work.html: How Nonprofits Work and How to Read a 990 guide. The IRS filing limits and due dates were checked December 30, 2026
 - reporting-guide.html: Why Reporting Matters guide
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - call.html: ashcappsmedia.com/call, the free-call booking page (with booking.js and booking.css). booking-popup.js opens the same booking in a pop-up on every other page. Hours and days off are set in the private "Booking settings" Google Sheet, which also holds the script that books the calls. Its address is in booking.js
