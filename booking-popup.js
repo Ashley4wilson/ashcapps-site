@@ -27,7 +27,7 @@
     pop.addEventListener('close', () => {
       document.documentElement.classList.remove('bk-lock'); document.body.style.paddingRight = '';
       if (history.state && history.state.booking) history.back();
-      const back = opener && opener.offsetParent && !opener.closest('[inert]') ? opener : document.querySelector('.sx-mb');
+      const back = opener && opener.offsetParent && !opener.closest('[inert]') ? opener : document.querySelector('.sx-mb, .menu-btn');
       if (back) back.focus({ preventScroll: true });
     });
     // The Back button on a phone closes the window, not the page
