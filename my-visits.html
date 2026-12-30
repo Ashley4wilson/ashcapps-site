@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't count my visits | AshCapps Media</title>
+<meta name="description" content="Leave this browser out of the visitor counts for ashcappsmedia.com.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>body{font:18px/1.6 -apple-system,Helvetica,Arial,sans-serif;background:#FBF8F3;color:#15232F;margin:0;padding:80px 24px;text-align:center}main{max-width:34em;margin:0 auto}h1{font-size:28px;line-height:1.25;margin:0 0 12px}button{font:600 18px/1 inherit;font-family:inherit;min-height:48px;padding:14px 22px;margin:12px 0;border:0;border-radius:10px;background:#1A2E40;color:#fff;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #B55A3A;outline-offset:3px}a{color:#1A2E40;font-weight:600}</style>
+</head>
+<body>
+<main>
+<h1 id="state" aria-live="polite">Checking this browser</h1>
+<p id="note">This page needs JavaScript to work.</p>
+<p><button id="flip" type="button" hidden></button></p>
+<p><a href="/">Go to the home page</a></p>
+</main>
+<script>
+/* Opening this page leaves this browser out of Google Analytics. Every page with the Analytics tag checks ac_no_count first. */
+(function(){
+  var k="ac_no_count",h=document.getElementById("state"),n=document.getElementById("note"),b=document.getElementById("flip");
+  function show(){
+    var off=!!localStorage.getItem(k);
+    h.textContent=off?"Your visits are not counted":"Your visits are counted";
+    n.textContent=off?"This browser is left out of our visitor counts. Open this page once in each browser you use, on your phone too.":"This browser is included in our visitor counts.";
+    b.textContent=off?"Count my visits again":"Don't count my visits";
+    b.hidden=false;
+  }
+  try{
+    localStorage.setItem(k,"1");show();
+    b.addEventListener("click",function(){if(localStorage.getItem(k))localStorage.removeItem(k);else localStorage.setItem(k,"1");show()});
+  }catch(e){h.textContent="This browser didn't save the setting";n.textContent="Try again outside a private window."}
+})();
+</script>
+</body>
+</html>
