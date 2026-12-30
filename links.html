@@ -7,9 +7,9 @@
 <title>Ashley Capps | AshCapps Media</title>
 <meta name="description" content="Links from Ashley Capps of AshCapps Media: book a free 15-minute call, get grants by email, or buy an ebook, template or course.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{--navy:#1A2E40;--sand:#F5F0E8;--terra:#C97C5B;--ink2:#B55A3A;--ink:#15232F}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -112,5 +112,6 @@ main:focus{outline:none}
 </main>
 <script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
 document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
+<script defer src="booking-popup.js"></script>
 </body>
 </html>
