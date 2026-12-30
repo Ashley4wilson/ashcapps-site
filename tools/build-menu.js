@@ -25,11 +25,11 @@ const MENU = [
       ['Search the toolkit', 'civic-toolkit.html#find'], ['Follow federal money', 'civic-toolkit.html#follow-federal-money'],
       ['Check a nonprofit', 'civic-toolkit.html#check-a-nonprofit'], ['Request records', 'civic-toolkit.html#request-records-and-comment-on-rules']]]],
     [['Guides', '', 'Free to read, step by step.', [
-      ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
+      ['Learn grant writing', 'grant-writing-for-beginners.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
     [['Research', 'research.html', 'Built from public filings and government records.', [
       ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
   ], phone: [
-    ['Guides', [['The Civic Toolkit', 'civic-toolkit.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
+    ['Guides', [['The Civic Toolkit', 'civic-toolkit.html'], ['Learn grant writing', 'grant-writing-for-beginners.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
     ['Research', [['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]],
   ] },
   { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
@@ -61,6 +61,8 @@ const PLACE = {
   'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Grant writing classes'],
   'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
   'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['free', 'Grant readiness check'],
+  'grant-writing-for-beginners.html': ['free', 'Learn grant writing'],
+  'grant-writer-cost.html': ['free', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
   'water-quality-dubois-park.html': ['free', 'Water quality at Dubois Park'],
   'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
