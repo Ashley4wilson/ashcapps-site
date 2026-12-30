@@ -5,6 +5,17 @@
   if (!small.matches) return;
   const $ = s => [...document.querySelectorAll(s)], undo = [];
 
+  // The floating "Book a free call" button steps aside when a Buy button or a form box is behind it
+  const call = document.querySelector('#fab, #sxFab');
+  if (call) {
+    const under = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => under[e.isIntersecting ? 'add' : 'delete'](e.target));
+      call.classList.toggle('pf-aside', under.size > 0);
+    }, { rootMargin: '-86% 0px 0px -45%' });
+    $('main a[href*="buy.stripe.com"], main input, main select, main textarea, main form button').forEach(x => io.observe(x));
+  }
+
   // Hide everything after the first few, behind a button
   const more = (sel, keep, label) => {
     const rest = $(sel).slice(keep);

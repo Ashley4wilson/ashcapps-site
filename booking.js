@@ -1,7 +1,11 @@
-// The booking page (call.html). It asks a private script for open times and sends it bookings, new times and cancellations.
+// Booking a call, on its own page (call.html) and in the pop-up that booking-popup.js opens on every other page. It asks a private script for open times and sends it bookings, new times and cancellations.
 // The hours, days off and limits are not here: they are in the private "Booking settings" Google Sheet.
-(() => {
-  const box = document.getElementById('book'), API = box.dataset.api;
+// box is the element to fill. popup is the pop-up window around it, if there is one. In a pop-up, links open a new tab so nobody loses the page.
+window.startBooking = (box, popup) => {
+  // API is the address that reads the calendar and saves bookings. BACKUP is the page people get if it does not answer.
+  const API = 'https://script.google.com/macros/s/AKfycbySNQqE4BllPFnAwuVkGv8v7ocEkSx03Fuh1xOa3C1xkuJt4z5f1n3DQSiHpCIgxAsm/exec';
+  const BACKUP = 'https://calendar.app.google/ZpVCTYMzuvkgQRvSA';
+  const away = popup ? { target: '_blank', rel: 'noopener' } : {};
   let slots = [], forms = [], minutes = 15, day = '', month = '', change = null, typed = {}, notice = '';
   let zone = 'America/New_York';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || zone; } catch (e) {}
@@ -22,9 +26,9 @@
   // Shows a new screen. On every screen after the first, the heading gets the focus so screen readers announce it.
   let shown = false;
   function show(...kids) {
-    box.replaceChildren(...kids);
+    box.replaceChildren(...kids); picking = false;
     const h = box.querySelector('h2');
-    if (shown && h) { h.tabIndex = -1; h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
+    if (shown && h) { h.tabIndex = -1; h.focus({ preventScroll: true }); if (popup) popup.scrollTop = 0; else if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
     shown = true;
   }
 
@@ -41,8 +45,9 @@
   const backup = () => show(
     el('h2', {}, 'Our calendar did not load'),
     el('p', {}, 'You can still book. Use our backup calendar, or try this page again.'),
-    el('div', { className: 'bk-row' }, el('a', { className: 'sx-btn', href: box.dataset.backup }, 'Open the backup calendar'), el('button', { type: 'button', className: 'bk-text', onclick: load }, 'Try again')));
+    el('div', { className: 'bk-row' }, el('a', { className: 'sx-btn', href: BACKUP, ...away }, 'Open the backup calendar'), el('button', { type: 'button', className: 'bk-text', onclick: load }, 'Try again')));
 
+  let picking = false;       // True while only the calendar, or its error, is on screen
   async function load() {
     wait('Looking for open times.');
     try {
@@ -50,13 +55,13 @@
       if (!r.ok) throw new Error(r.message);
       slots = r.slots; minutes = r.minutes; forms = r.forms;
       pick();
-    } catch (e) { backup(); }
+    } catch (e) { backup(); picking = true; }
   }
 
   // ---- Pick a day and a time ----
   function pick(focus) {
     if (!slots.length) return show(el('h2', {}, 'No open times right now'), el('p', {}, 'Send us a note and we will find a time with you.'),
-      el('div', { className: 'bk-row' }, el('a', { className: 'sx-btn', href: 'index.html#contact' }, 'Send a note')));
+      el('div', { className: 'bk-row' }, el('a', { className: 'sx-btn', href: '/index.html#contact', ...away }, 'Send a note')));
     const days = new Map();
     slots.forEach(s => { const k = key(s); days.has(k) ? days.get(k).push(s) : days.set(k, [s]); });
     if (!days.has(day)) day = [...days.keys()][0];
@@ -90,6 +95,7 @@
         el('div', { className: 'bk-zone' }, el('label', { htmlFor: 'bkZone' }, 'Times are shown in'),
           el('select', { id: 'bkZone', onchange: e => { zone = e.target.value; day = month = ''; pick('bkZone'); } }, ...zones.map(z => el('option', { value: z, selected: z === zone }, `${zoneName(days.get(day)[0], z)} (${fmt(Date.now(), { hour: 'numeric', minute: '2-digit' }, z)} now)`)))),
         change && el('div', { className: 'bk-row' }, el('button', { type: 'button', className: 'bk-text', onclick: manage }, 'Keep my current time')))));
+    picking = !change;
     const f = focus && document.getElementById(focus);
     if (f && !f.disabled) f.focus({ preventScroll: true });
   }
@@ -100,7 +106,7 @@
   };
 
   // ---- Details ----
-  const list = (id, first, options, now) => el('select', { id, name: id }, el('option', { value: '' }, first), ...options.map(o => el('option', { value: o, selected: o === now }, o)));
+  const list = (id, first, options, now) => el('select', { id: 'bk_' + id, name: id }, el('option', { value: '' }, first), ...options.map(o => el('option', { value: o, selected: o === now }, o)));
   function form(s) {
     const field = (name, label, tag, more) => el('div', {}, el('label', { htmlFor: 'bk_' + name }, label), el(tag, { id: 'bk_' + name, name, required: true, value: typed[name] || '', ...more }));
     const err = el('p', { className: 'bk-err', role: 'alert' }), send = el('button', { type: 'submit', className: 'sx-btn' }, 'Book this call');
@@ -109,17 +115,17 @@
     const need = list('need', 'Choose one', forms.map(x => x.need), typed.need);
     const questions = () => {
       const k = forms.find(x => x.need === need.value);
-      more.replaceChildren(...(k ? k.ask : []).map((a, i) => { const id = 'answer' + i, old = typed.need === need.value ? typed[id] || '' : ''; return el('div', {}, el('label', { htmlFor: id }, a.q + ' (optional)'), a.pick ? list(id, 'Choose one', a.pick, old) : el('input', { id, name: id, maxLength: 300, value: old })); }));
+      more.replaceChildren(...(k ? k.ask : []).map((a, i) => { const id = 'answer' + i, old = typed.need === need.value ? typed[id] || '' : ''; return el('div', {}, el('label', { htmlFor: 'bk_' + id }, a.q + ' (optional)'), a.pick ? list(id, 'Choose one', a.pick, old) : el('input', { id: 'bk_' + id, name: id, maxLength: 300, value: old })); }));
     };
     need.addEventListener('change', questions); questions();
     const f = el('form', { noValidate: true },
       el('div', { className: 'bk-two' }, field('name', 'Your name', 'input', { autocomplete: 'name', maxLength: 80 }), field('email', 'Email', 'input', { type: 'email', autocomplete: 'email', maxLength: 200 })),
       el('div', {}, el('label', { htmlFor: 'bk_org' }, 'Organization or business (optional)'), el('input', { id: 'bk_org', name: 'org', autocomplete: 'organization', maxLength: 120, value: typed.org || '' })),
-      el('div', {}, el('label', { htmlFor: 'need' }, 'What do you need help with?'), need), more,
+      el('div', {}, el('label', { htmlFor: 'bk_need' }, 'What do you need help with?'), need), more,
       field('topic', 'What would you like to talk about?', 'textarea', { maxLength: 1000 }),
       el('div', { className: 'bk-hp', 'aria-hidden': 'true' }, el('label', { htmlFor: 'bk_website' }, 'Leave this empty'), el('input', { id: 'bk_website', name: 'website', tabIndex: -1, autocomplete: 'off' })),
       err, el('div', { className: 'bk-row' }, send, el('button', { type: 'button', className: 'bk-text', onclick: () => { keep(); pick(); } }, 'Pick another time')),
-      el('p', { className: 'bk-fine' }, 'We use this only to set up your call. Read our ', el('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, 'privacy page'), '.'));
+      el('p', { className: 'bk-fine' }, 'We use this only to set up your call. Read our ', el('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, 'privacy page'), '.'));
     const keep = () => { typed = Object.fromEntries(new FormData(f)); };
     const wrong = (name, text) => { err.textContent = text; const i = f.elements[name]; if (i) { i.setAttribute('aria-invalid', 'true'); i.focus(); } };
     f.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
@@ -152,7 +158,7 @@
     if (r.link) change = null;
     show(el('h2', {}, title), chosen(r.start),
       el('p', { style: 'margin-top:20px' }, r.mailed === false ? 'We could not send your confirmation email, so please save the video link below.' : 'We sent the details to your email, with a calendar file and a link to change or cancel. If you don\'t see it in a few minutes, check your spam folder.'),
-      el('div', { className: 'bk-row' }, r.video && el('a', { className: 'bk-text', href: r.video, target: '_blank', rel: 'noopener' }, 'Your video link'), r.link && el('a', { className: 'bk-text', href: r.link.replace(/^[^#]*/, ''), onclick: e => { e.preventDefault(); history.replaceState(null, '', e.currentTarget.href); start(); } }, 'Change or cancel')));
+      el('div', { className: 'bk-row' }, r.video && el('a', { className: 'bk-text', href: r.video, target: '_blank', rel: 'noopener' }, 'Your video link'), r.link && el('a', { className: 'bk-text', href: r.link.replace(/^[^#]*/, ''), onclick: e => { e.preventDefault(); const h = e.currentTarget.hash; if (!popup) history.replaceState(null, '', h); start(h); } }, 'Change or cancel')));
   }
 
   // ---- Change or cancel, from the private link in the email ----
@@ -165,7 +171,7 @@
     } catch (e) { missing('We could not load your call. Please try again in a few minutes.'); }
   }
   const missing = text => { change = null; show(el('h2', {}, 'Your call'), el('p', {}, text), el('div', { className: 'bk-row' }, el('button', { type: 'button', className: 'sx-btn', onclick: fresh }, 'Book a call'))); };
-  const fresh = () => { change = null; history.replaceState(null, '', location.pathname + location.search); load(); };
+  const fresh = () => { change = null; if (!popup) history.replaceState(null, '', location.pathname + location.search); load(); };
 
   function manage() {
     show(el('h2', {}, 'Your call'), chosen(change.start),
@@ -192,10 +198,13 @@
     return r;
   });
 
-  function start() {
-    const m = location.hash.match(/^#change=([\w]+)\.([a-f0-9]+)$/);
+  function start(hash) {
+    const m = (hash || '').match(/^#change=([\w]+)\.([a-f0-9]+)$/);
     m ? open(m[1], m[2]) : load();
   }
-  addEventListener('hashchange', () => { if (/^#change=/.test(location.hash)) start(); });
-  start();
-})();
+  start(popup ? '' : location.hash);
+  if (!popup) addEventListener('hashchange', () => { if (/^#change=/.test(location.hash)) start(location.hash); });
+  // The pop-up calls this when it opens again: fresh times on the calendar, but a half-filled form stays as it was
+  return () => { if (picking) load(); };
+};
+if (document.getElementById('book')) startBooking(document.getElementById('book'));

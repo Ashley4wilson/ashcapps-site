@@ -26,3 +26,5 @@
 })();
 // Keep the copyright year current
 document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max(new Date().getFullYear(), +y.textContent); });
+// "Book a free call" opens in a pop-up, see booking-popup.js
+{ const s = document.createElement('script'); s.src = new URL('booking-popup.js', document.currentScript.src); document.head.append(s); }

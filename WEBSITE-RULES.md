@@ -17,13 +17,13 @@ Read this before changing any page. These are the choices already made for this 
 - What we sell is called courses, ebooks and templates, and lives in the Shop.
 - Free pages about grants (readiness quiz, what a grant writer costs, beginner classes) sit with the Grants service.
 - On the home page the shop section and the Research section stay apart, with Our work between them.
-- The grant readiness page is called the grant readiness quiz, or the free grant quiz. It stays prominent: in the menu, at the top of the home page and in the footer.
+- Buttons to the grant readiness quiz say "See if you're ready for grants". Do not call it the "free grant quiz". It is not a link in the header. It stays prominent at the top of the home page and in the footer.
 
 ## Settled facts
 
 - Over 25 years of nonprofit experience.
 - The company name in text is AshCapps Media. Keep LLC on the copyright line and in the legal pages.
-- Free calls are 15 minutes. Every "Book a free call" button goes to https://ashcappsmedia.com/call.
+- Free calls are 15 minutes. Every "Book a free call" button links to https://ashcappsmedia.com/call. On our own pages, booking-popup.js opens that link as a pop-up on the same page, so write the link as `href="/call"`.
 - The $750 research report includes a 30-minute call.
 - The Start a nonprofit page does not show a setup price.
 - Checking out nonprofits for funders is not a service.

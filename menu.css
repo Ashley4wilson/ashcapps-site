@@ -68,13 +68,6 @@ nav.crumbs{display:block;position:static;background:none;-webkit-backdrop-filter
 @media(max-width:940px){#topbar .bar>.btn,#topbar .sx-bar>.sx-btn{display:none}.mm-bar{gap:20px}#topbar .bar,#topbar .sx-bar{gap:18px;padding-left:20px;padding-right:20px}.mm-bar>li>button{font-size:15px;gap:7px}.mm-in{padding:22px 20px 30px}.mm-cols>div{padding:0 18px}.mm-group .mm-h{font-size:20px}}
 @media(max-width:699px){#topbar .mm{display:none}#topbar .menu-btn,#topbar .sx-mb{display:flex}}
 @media(prefers-reduced-motion:reduce){.mm-bar>li>button::after{transition:none}}
-/* The quiz link in the menu, and the quiz button at the bottom of the page */
-.mm-bar{align-items:center}
-.mm-link{display:block;padding:12px 0;color:var(--mm-sand);font:600 15.5px var(--mm-sans);white-space:nowrap;text-decoration:underline;text-decoration-color:#C97C5B;text-decoration-thickness:2px;text-underline-offset:6px}
-.mm-link:hover,.mm-link[aria-current]{color:#E9B79F}
-#topbar.solid .mm-link,#topbar.mm-open .mm-link{color:var(--mm-navy)}
-#topbar.solid .mm-link:hover,#topbar.mm-open .mm-link:hover,#topbar.solid .mm-link[aria-current]{color:var(--mm-ink)}
-@media(max-width:940px){.mm-link{font-size:15px}}
-.mp>li>a.mp-link{display:block;padding:14px 0;border:0;font:400 23px/1.25 var(--mm-serif);color:#E9B79F;text-decoration:none}
+/* The quiz button at the bottom of the page */
 .af-foot .af-quiz{display:table;margin-top:14px;padding:11px 20px;border:1.5px solid rgba(245,240,232,.6);border-radius:999px;color:#F5F0E8;font-weight:600;text-decoration:none}
 .af-foot .af-quiz:hover{border-color:#F5F0E8}

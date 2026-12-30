@@ -45,17 +45,20 @@ a.link,a.go,.gw-alt,.r-two,.f-more,.act a,.gx-more a,.press-more a,.press-groups
 .pf-on .jump{display:none}
 
 /* The Civic Toolkit: topics start closed, and a search opens the ones that match */
-.pf-on .side{display:none}
-.pf-on .cols{gap:0}
-.pf-on .t{margin-bottom:0;border-bottom:1px solid rgba(26,46,64,.3)}
-.pf-on .t .th{position:relative;padding:18px 0;border-bottom:0}
-.pf-on .t .th .pf-b::before{content:"";position:absolute;inset:0}
-.pf-on .t .th .pf-b::after{display:none}
-.pf-on .t .ti{font-size:16px;margin-top:4px}
-.pf-on .t .pf:not([hidden]){padding-bottom:26px}
-.pf-on .t .tn::after{content:"+";display:block;font:400 24px/1 'Inter Tight',Arial,sans-serif;color:#9A4A2F;margin-top:4px}
-.pf-on .t:has([aria-expanded=true]) .tn::after{content:"\2212"}
+.pf-on .ct .side{display:none}
+.pf-on .ct .cols{gap:0}
+.pf-on .ct .t{margin-bottom:0;border-bottom:1px solid rgba(26,46,64,.3)}
+.pf-on .ct .t .th{position:relative;padding:18px 0;border-bottom:0}
+.pf-on .ct .t .th .pf-b::before{content:"";position:absolute;inset:0}
+.pf-on .ct .t .th .pf-b::after{display:none}
+.pf-on .ct .t .ti{font-size:16px;margin-top:4px}
+.pf-on .ct .t .pf:not([hidden]){padding-bottom:26px}
+.pf-on .ct .t .tn::after{content:"+";display:block;font:400 24px/1 'Inter Tight',Arial,sans-serif;color:#9A4A2F;margin-top:4px}
+.pf-on .ct .t:has([aria-expanded=true]) .tn::after{content:"\2212"}
 
 /* "Show more" buttons */
 .pm-off{display:none !important}
 .pm-b{display:block;width:100%;min-height:48px;margin-top:16px;padding:0 20px;background:none;border:1.5px solid #9A4A2F;border-radius:999px;color:#9A4A2F;font:600 16px 'Inter Tight',Arial,sans-serif;cursor:pointer}
+
+/* The floating "Book a free call" button steps aside for Buy buttons and forms */
+#fab.pf-aside,#sxFab.pf-aside{opacity:0;visibility:hidden}
