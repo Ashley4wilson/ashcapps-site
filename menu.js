@@ -24,3 +24,5 @@
   top.addEventListener('focusout', e => { if (e.relatedTarget && !top.contains(e.relatedTarget)) setTop(null); });
   matchMedia('(max-width: 699px)').addEventListener('change', () => setTop(null));
 })();
+// Keep the copyright year current
+document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max(new Date().getFullYear(), +y.textContent); });
