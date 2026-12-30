@@ -11,6 +11,13 @@ Read this before changing any page. These are the choices already made for this 
 - Do not promise results. Say "apply for grants", not "win grants".
 - After a free call, the wording is "if we're a good fit, you get a written proposal".
 
+## Names for free and paid things
+
+- Free pages go under Research. Do not call that section, or its menu, "guides".
+- What we sell is called courses, ebooks and templates, and lives in the Shop.
+- Free pages about grants (readiness check, what a grant writer costs, beginner classes) sit with the Grants service.
+- On the home page the shop section and the Research section stay apart, with Our work between them.
+
 ## Settled facts
 
 - Over 25 years of nonprofit experience.
