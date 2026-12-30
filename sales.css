@@ -21,3 +21,7 @@
 .s-pick a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#B55A3A;color:#fff;font-weight:600;font-size:15.5px;text-decoration:none}
 .s-pick a:hover{background:#9A4A2F}.s-pick a:focus-visible{outline:3px solid #15232F;outline-offset:3px}
 @media(max-width:620px){.s-pick li{grid-template-columns:72px minmax(0,1fr) auto;gap:10px 16px}.s-pick li>div{grid-column:2/-1}.s-pick b{grid-column:2;text-align:left}.s-pick a{padding:0 22px}.s-band{padding-top:40px;padding-bottom:40px}}
+/* Shop support email button, filled in by sales.js */
+.s-support button{min-height:44px;padding:8px 20px;border:1px solid #1A2E40;border-radius:999px;background:#fff;color:#15232F;font:600 15.5px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.s-support button:hover{background:#F5F0E8}
+.s-support a{color:#9A4A2F;font-weight:600;overflow-wrap:anywhere}

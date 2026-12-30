@@ -21,6 +21,7 @@ const WORDS = [
   [/\bI handle (?:everything|the entire setup)\b/i, '"I handle everything"'],
   [/\bI don['’]t advise\. I do the work\b/i, '"I don\'t advise. I do the work."'],
   [/\bFind it\. Fund it\. Build it\b/i, '"Find it. Fund it. Build it."'],
+  [/[\w.+-]+@ashcappsmedia\.com/i, 'an email address spam bots can read (use the s-support button in sales.js)'],
   [/\bashcapps\.com?\b/i, 'the old web address (use ashcappsmedia.com)'],
 ];
 // ---------------------------------

@@ -25,6 +25,7 @@ Read this before changing any page. These are the choices already made for this 
 ## Privacy
 
 - Never put a phone number or personal email address on the site.
+- Shop support is the one email address the site may show, and only on the shop, course and thank-you pages. It appears when someone presses the button that sales.js adds to `<span class="s-support">`. Do not type it into a page, because spam bots collect addresses from pages.
 - Keep client names private.
 - This repository is public. Anything saved here, on any branch, can be read by anyone.
 
