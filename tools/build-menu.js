@@ -39,7 +39,7 @@ const MENU = [
       ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]],
      ['Plan a fundraising event', 'shop.html#events', 'Tasks, sponsors, promotion and money in one sheet.', [['Fundraising Event and Marketing Kit', 'shop.html#events']]]],
     [['Start and run a nonprofit', 'shop.html#nonprofit', 'Checklists and a handbook for your board.', [
-      ['Form 1023-EZ checklist', 'shop.html#nonprofit'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
+      ['Start a Nonprofit Tracker', 'shop.html#nonprofit'], ['Form 1023-EZ checklist', 'shop.html#nonprofit'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
   ], phone: [
     ['Courses', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
     ['Guides and templates', [['For grants', 'shop.html#grants'], ['For events', 'shop.html#events'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
