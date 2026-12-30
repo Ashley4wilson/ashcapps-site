@@ -161,6 +161,8 @@ async function open(code) {
   } catch { return ask('That code did not work. Check it against your email and try again.'); }
   store.set(code);
   if (tidy(location.hash) === code) history.replaceState(null, '', location.pathname);
+  // On phones the course name beside the logo is hidden, so the logo link carries a name for screen readers
+  html = html.replace('<a href="#start"><svg', '<a href="#start" aria-label="Course start page"><svg');
   document.open(); document.write(html); document.close();
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); const c = tidy($('code').value); c ? open(c) : ask('Type or paste your access code.'); });

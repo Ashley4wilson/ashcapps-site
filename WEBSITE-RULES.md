@@ -36,6 +36,16 @@ Read this before changing any page. These are the choices already made for this 
 - The phone menu keeps keyboard focus inside it until it closes, then returns to the menu button.
 - Edit the menu in tools/build-menu.js, then run `node tools/build-menu.js`. Do not edit it by hand on a page.
 
+## Accessibility
+
+The site is built to WCAG 2.1 AA, the standard the Justice Department uses for government websites under the ADA.
+
+- Every picture has a plain description, or an empty one if it is only decoration.
+- Text is at least 4.5 to 1 against its background, or 3 to 1 for large text.
+- A table or box that scrolls sideways can be reached with the keyboard (`tabindex="0" role="region"` and a label).
+- A video has captions, and a written version of what it shows sits next to it.
+- PDFs we give out have tags, a title, a language and bookmarks if they are long.
+
 ## Before publishing
 
 - Run `node tools/site-check.js`.

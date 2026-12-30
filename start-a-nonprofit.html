@@ -543,7 +543,7 @@ main:focus{outline:none}
 <div><b>5</b><span>business days to your packet</span></div>
 </div>
 </div>
-<div class="track" aria-label="Example of a setup checklist">
+<div class="track" role="group" aria-label="Example of a setup checklist">
 <div class="top"><b>Your nonprofit setup</b><span>4 of 5 done</span></div>
 <div class="bar"><i></i></div>
 <ul id="checks"></ul>
@@ -671,7 +671,7 @@ main:focus{outline:none}
 <script>
 {
 const steps=[["Board chosen","Done",1],["Board Governance Packet delivered","Done",1],["State paperwork filed","Done",1],["Tax ID number issued","Done",1],["IRS application submitted","Next",0]];
-const tick='<svg viewBox="0 0 13 13"><path d="M2.5 6.8l2.7 2.6 5.3-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tick='<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2.5 6.8l2.7 2.6 5.3-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.getElementById('checks').innerHTML=steps.map(([t,w,d])=>'<li><span class="ck'+(d?'':' open')+'">'+(d?tick:'')+'</span><span>'+t+'</span><small>'+w+'</small></li>').join('');
 }
 </script>
