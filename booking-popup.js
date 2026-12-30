@@ -1,5 +1,5 @@
 // Opens booking in a pop-up when someone presses a link to /call, so they stay on the page they were reading.
-// Without this file, in an old browser, or with "open in new tab", the link goes to the booking page as usual.
+// Without this file, in an old browser, or with "open in new tab", the link goes to the booking page. Never a new tab: the links lose their target here.
 (() => {
   const PAGE = '/call', BASE = document.currentScript.src;
   if (!window.HTMLDialogElement || document.getElementById('book')) return;
@@ -48,5 +48,5 @@
     e.preventDefault(); opener = a;
     load().then(open).catch(() => { location.href = PAGE; });
   });
-  document.querySelectorAll(`a[href="${PAGE}"]`).forEach(a => a.setAttribute('aria-haspopup', 'dialog'));
+  document.querySelectorAll(`a[href="${PAGE}"]`).forEach(a => { a.setAttribute('aria-haspopup', 'dialog'); a.removeAttribute('target'); });
 })();
