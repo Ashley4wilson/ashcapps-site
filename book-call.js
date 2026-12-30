@@ -1,15 +1,16 @@
-// Opens booking in a pop-up when someone presses a link to /call, so they stay on the page they were reading.
-// Without this file, in an old browser, or with "open in new tab", the link goes to the booking page. Never a new tab: the links lose their target here.
+// Opens booking in a panel at the side when someone presses a link to /call, so they stay on the page they were reading.
+// tools/build-menu.js puts a few lines in the top of each page that load this file and remember a press made before it arrives.
+// Without it, in an old browser, or with "open in new tab", the link goes to the booking page.
 (() => {
   const PAGE = '/call', BASE = document.currentScript.src;
-  if (!window.HTMLDialogElement || document.getElementById('book')) return;
+  if (!window.HTMLDialogElement ) return;
   const linkFrom = t => t.closest && t.closest(`a[href="${PAGE}"]`);
 
-  // The booking files load once, when someone first reaches for a booking button
+  // The booking files load once
   let files;
   const load = () => files = files || Promise.all([
-    new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('booking.css?v=2', BASE); l.onload = ok; l.onerror = no; document.head.append(l); }),
-    new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('booking.js?v=2', BASE); s.onload = ok; s.onerror = no; document.head.append(s); })
+    new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('booking.css?v=3', BASE); l.onload = ok; l.onerror = no; document.head.append(l); }),
+    new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('booking.js?v=3', BASE); s.onload = ok; s.onerror = no; document.head.append(s); })
   ]);
   for (const e of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(e, x => { if (linkFrom(x.target)) load().catch(() => {}); }, { passive: true });
 
@@ -20,7 +21,7 @@
     pop.innerHTML = '<div class="bk-bar"><p class="bk-title" id="bkTitle">Book a free 15-minute call</p><button type="button" class="bk-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="bk"></div>';
     document.body.append(pop);
     pop.querySelector('.bk-x').addEventListener('click', () => pop.close());
-    // A press on the dark area around the window closes it. What was typed is still there if they open it again.
+    // A press on the page beside the panel closes it. What was typed is still there if they open it again.
     let outside = false;
     pop.addEventListener('pointerdown', e => { outside = e.target === pop; });
     pop.addEventListener('click', e => { if (outside && e.target === pop) pop.close(); });
@@ -45,8 +46,15 @@
   document.addEventListener('click', e => {
     const a = linkFrom(e.target);
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); opener = a;
-    load().then(open).catch(() => { location.href = PAGE; });
+    e.preventDefault(); bookCall(a);
   });
-  document.querySelectorAll(`a[href="${PAGE}"]`).forEach(a => { a.setAttribute('aria-haspopup', 'dialog'); a.removeAttribute('target'); });
+  window.bookCall = a => { opener = a; load().then(open).catch(() => { location.href = PAGE; }); };
+  if (window.bookSoon) bookCall(window.bookSoon);
+
+  // Once the page has loaded, get the booking files and the open times ready, so the panel fills right away
+  const ready = () => {
+    document.querySelectorAll(`a[href="${PAGE}"]`).forEach(a => a.setAttribute('aria-haspopup', 'dialog'));
+    if (!(navigator.connection && navigator.connection.saveData)) load().then(() => bookingTimes()).catch(() => {});
+  };
+  document.readyState === 'complete' ? ready() : addEventListener('load', ready);
 })();

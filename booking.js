@@ -1,10 +1,35 @@
-// Booking a call, on its own page (call.html) and in the pop-up that booking-popup.js opens on every other page. It asks a private script for open times and sends it bookings, new times and cancellations.
+// Booking a call, on its own page (call.html) and in the side panel that book-call.js opens on every other page. It asks a private script for open times and sends it bookings, new times and cancellations.
 // The hours, days off and limits are not here: they are in the private "Booking settings" Google Sheet.
-// box is the element to fill. popup is the pop-up window around it, if there is one. In a pop-up, links open a new tab so nobody loses the page.
+// box is the element to fill. popup is the panel around it, if there is one. In the panel, links open a new tab so nobody loses the page.
+{
+// API is the address that reads the calendar and saves bookings. BACKUP is the page people get if it does not answer.
+const API = 'https://script.google.com/macros/s/AKfycbySNQqE4BllPFnAwuVkGv8v7ocEkSx03Fuh1xOa3C1xkuJt4z5f1n3DQSiHpCIgxAsm/exec';
+const BACKUP = 'https://calendar.app.google/ZpVCTYMzuvkgQRvSA';
+
+async function ask(body) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 45000);
+  try {
+    // Plain text on purpose: the script can't answer the extra question browsers ask before sending JSON
+    const r = await fetch(API, body ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: stop.signal } : { signal: stop.signal });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+// The open times take the script a second or more, so the last answer is kept for 10 minutes, also from page to page.
+// The script checks the calendar again before it books, so an old answer can't double-book.
+const KEEP = 'bk_times';
+let asking;
+const saved = () => { try { const s = JSON.parse(sessionStorage.getItem(KEEP)); return s && Date.now() - s.at < 6e5 ? s : null; } catch (e) { return null; } };
+const forget = () => { try { sessionStorage.removeItem(KEEP); } catch (e) {} };
+const askTimes = () => asking = asking || ask().then(r => {
+  if (!r.ok) throw new Error(r.message);
+  try { sessionStorage.setItem(KEEP, JSON.stringify({ at: Date.now(), r })); } catch (e) {}
+  return r;
+}).finally(() => { asking = null; });
+// book-call.js calls this when a page has loaded, before anyone presses a button
+window.bookingTimes = () => saved() ? null : askTimes();
+
 window.startBooking = (box, popup) => {
-  // API is the address that reads the calendar and saves bookings. BACKUP is the page people get if it does not answer.
-  const API = 'https://script.google.com/macros/s/AKfycbySNQqE4BllPFnAwuVkGv8v7ocEkSx03Fuh1xOa3C1xkuJt4z5f1n3DQSiHpCIgxAsm/exec';
-  const BACKUP = 'https://calendar.app.google/ZpVCTYMzuvkgQRvSA';
   const away = popup ? { target: '_blank', rel: 'noopener' } : {};
   let slots = [], forms = [], minutes = 15, day = '', month = '', change = null, typed = {}, notice = '';
   let zone = 'America/New_York';
@@ -32,15 +57,6 @@ window.startBooking = (box, popup) => {
     shown = true;
   }
 
-  async function ask(body) {
-    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 45000);
-    try {
-      // Plain text on purpose: the script can't answer the extra question browsers ask before sending JSON
-      const r = await fetch(API, body ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: stop.signal } : { signal: stop.signal });
-      return await r.json();
-    } finally { clearTimeout(t); }
-  }
-
   const wait = text => show(el('p', { className: 'bk-wait', role: 'status' }, text));
   const backup = () => show(
     el('h2', {}, 'Our calendar did not load'),
@@ -48,14 +64,21 @@ window.startBooking = (box, popup) => {
     el('div', { className: 'bk-row' }, el('a', { className: 'sx-btn', href: BACKUP, ...away }, 'Open the backup calendar'), el('button', { type: 'button', className: 'bk-text', onclick: load }, 'Try again')));
 
   let picking = false;       // True while only the calendar, or its error, is on screen
+  const use = r => { slots = r.slots; minutes = r.minutes; forms = r.forms; };
   async function load() {
+    const old = saved();
+    if (old) { use(old.r); pick(); if (Date.now() - old.at > 6e4) freshen(); return; }
     wait('Looking for open times.');
+    try { use(await askTimes()); pick(); }
+    catch (e) { backup(); picking = true; }
+  }
+  // Swaps in newer times behind the calendar, without moving anyone's place
+  async function freshen() {
     try {
-      const r = await ask();
-      if (!r.ok) throw new Error(r.message);
-      slots = r.slots; minutes = r.minutes; forms = r.forms;
-      pick();
-    } catch (e) { backup(); picking = true; }
+      const r = await askTimes(), same = String(r.slots) === String(slots);
+      use(r);
+      if (picking && !same) { const a = document.activeElement; pick(box.contains(a) && a.id || undefined); }
+    } catch (e) {}
   }
 
   // ---- Pick a day and a time ----
@@ -149,12 +172,13 @@ window.startBooking = (box, popup) => {
   }
 
   async function refresh(gone) {
-    slots = slots.filter(x => x !== gone);
-    try { const r = await ask(); if (r.ok) slots = r.slots.filter(x => x !== gone); } catch (e) {}
+    slots = slots.filter(x => x !== gone); forget();
+    try { slots = (await askTimes()).slots.filter(x => x !== gone); } catch (e) {}
     pick();
   }
 
   function done(title, r) {
+    forget();
     if (r.link) change = null;
     show(el('h2', {}, title), chosen(r.start),
       el('p', { style: 'margin-top:20px' }, r.mailed === false ? 'We could not send your confirmation email, so please save the video link below.' : 'We sent the details to your email, with a calendar file and a link to change or cancel. If you don\'t see it in a few minutes, check your spam folder.'),
@@ -194,7 +218,7 @@ window.startBooking = (box, popup) => {
   });
   const confirmCancel = () => sure('Cancel this call?', change.start, 'Yes, cancel it', ['Keep my call', manage], async () => {
     const r = await ask({ action: 'cancel', id: change.id, token: change.token });
-    if (r.ok) missing('Your call is canceled. You can book another one any time.');
+    if (r.ok) forget(), missing('Your call is canceled. You can book another one any time.');
     return r;
   });
 
@@ -204,7 +228,8 @@ window.startBooking = (box, popup) => {
   }
   start(popup ? '' : location.hash);
   if (!popup) addEventListener('hashchange', () => { if (/^#change=/.test(location.hash)) start(location.hash); });
-  // The pop-up calls this when it opens again: fresh times on the calendar, but a half-filled form stays as it was
+  // The panel calls this when it opens again: fresh times on the calendar, but a half-filled form stays as it was
   return () => { if (picking) load(); };
 };
 if (document.getElementById('book')) startBooking(document.getElementById('book'));
+}

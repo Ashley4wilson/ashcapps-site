@@ -29,8 +29,6 @@ document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max
 // The floating "Book a free call" button steps aside while someone types
 document.addEventListener('focusin', e => document.body.classList.toggle('typing', e.target.matches('input:not([type=radio]):not([type=checkbox]), textarea, select')));
 document.addEventListener('focusout', () => document.body.classList.remove('typing'));
-// "Book a free call" opens in a pop-up, see booking-popup.js
-{ const s = document.createElement('script'); s.src = new URL('booking-popup.js', document.currentScript.src); document.head.append(s); }
 // The shopping cart, see cart.js. Only where something can be bought, or when the cart already holds something.
 { let has; try { has = localStorage.getItem('ac_cart'); } catch {}
   if (has || document.querySelector('main a[href*="buy.stripe.com"]')) { const s = document.createElement('script'); s.src = new URL('cart.js', document.currentScript.src); document.head.append(s); } }

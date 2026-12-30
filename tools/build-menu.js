@@ -123,7 +123,7 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
   // Footer. menu.js keeps the copyright year current.
   const foot = FOOTER.map(([h, links]) => `<div><h2>${esc(h)}</h2>${list(links)}</div>`).join('');
   html = swap(html, /<div><h2>Services<\/h2>[\s\S]*?(?=<\/div>\s*<div class="af-fine">)/, foot, 'footer links', page);
-  html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}"${page === 'call.html' ? '' : ' target="_blank" rel="noopener"'}>Book a free call</a>${link(["See if you're ready for grants", 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
+  html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}">Book a free call</a>${link(["See if you're ready for grants", 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
   html = swap(html, /&copy; (?:<span data-year>)?\d{4}(?:<\/span>)? AshCapps/, `&copy; <span data-year>${new Date().getFullYear()}</span> AshCapps`, 'copyright year', page);
 
   if (topic) {
@@ -141,6 +141,12 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
   const base = page === '404.html' ? '/' : '';
   if (!html.includes('menu.css')) html = html.replace('</head>', () => `<link rel="stylesheet" href="${base}menu.css">\n<script defer src="${base}menu.js"></script>\n</head>`);
   if (!html.includes('phone.css')) html = html.replace('</head>', () => `<link rel="stylesheet" href="${base}phone.css" media="(max-width:699px)">\n<script defer src="${base}phone.js"></script>\n</head>`);
+  // "Book a free call" slides out at the side, see book-call.js. The first script catches a press made before that file arrives.
+  if (page !== 'call.html') {
+    const book = `<script>addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="/call"]');if(!a||window.bookCall||window.noBook||!window.HTMLDialogElement||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();window.bookSoon=a},true)</script><script async src="${base}book-call.js" onerror="noBook=1;if(window.bookSoon)location.href='/call'"></script>\n`;
+    html = html.replace(/<script>addEventListener\("click",function\(e\)\{var a=e\.target\.closest&&[^\n]*book-call\.js[^\n]*\n/, '').replace(/(?=<meta name="viewport")/, () => book);
+    if (!html.includes('book-call.js')) throw new Error(page + ': could not find the place for the booking script');
+  }
   fs.writeFileSync(file, html);
 }
 console.log('Menu written to ' + (Object.keys(PLACE).length + OTHER.length) + ' pages.');
