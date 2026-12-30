@@ -1,6 +1,6 @@
 // Locks the paid course so it can sit in this public repo.
 // Usage: COURSE_CODE=... node tools/lock-course.js <folder with the readable course: index.html and img/> [output folder, default course]
-// Never commit a readable course or its code. Each code is in its Stripe payment link's confirmation message.
+// Never commit a readable course or its code. Buyers get the code by email; add each new code, with its lessons.bin version, to the delivery script's private code file before publishing.
 const fs = require('fs'), path = require('path'), { webcrypto: c } = require('crypto');
 (async () => {
   const src = process.argv[2], code = (process.env.COURSE_CODE || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
