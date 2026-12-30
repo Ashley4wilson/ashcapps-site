@@ -11,7 +11,7 @@ const MENU = [
     [['Start a nonprofit', 'start-a-nonprofit.html', 'We file the paperwork and give your board the documents to run it.', [
       ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
     [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
-      ["What's included", 'get-funded.html#included'], ['Free grant readiness check', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
+      ["What's included", 'get-funded.html#included'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
      ['Grant writing classes', 'training.html', 'We teach your team to find grants and write applications.', [
       ['Compare beginner classes', 'grant-writing-for-beginners.html']]]],
     [['Government contracts', 'government-contracts.html', 'We get you registered so agencies can find you and pay you.', [
@@ -20,7 +20,7 @@ const MENU = [
       ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
   ], phone: [
     ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Grant writing classes', 'training.html']]],
-    ['Free help with grants', [['Grant readiness check', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Compare beginner classes', 'grant-writing-for-beginners.html']]],
+    ['Free help with grants', [['What a grant writer costs', 'grant-writer-cost.html'], ['Compare beginner classes', 'grant-writing-for-beginners.html']]],
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
   ] },
   { id: 'free', name: 'Research', all: ['All research', 'research.html'], cols: [
@@ -43,7 +43,7 @@ const MENU = [
       ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]],
      ['Plan a fundraising event', 'shop.html#events', 'Tasks, sponsors, promotion and money in one sheet.', [['Fundraising Event and Marketing Kit', 'shop.html#events']]]],
     [['Start and run a nonprofit', 'shop.html#nonprofit', 'Checklists and a handbook for your board.', [
-      ['Start a Nonprofit Tracker', 'shop.html#nonprofit'], ['Form 1023-EZ checklist', 'shop.html#nonprofit'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
+      ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Form 1023-EZ Checklist', 'shop.html#checklist'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
   ], phone: [
     ['Courses', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
     ['Ebooks and templates', [['For grants', 'shop.html#grants'], ['For events', 'shop.html#events'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
@@ -61,11 +61,22 @@ const MENU = [
   ] },
 ];
 
+// A plain link at the end of the menu, with no panel
+const EXTRA = ['Free grant quiz', 'grant-ready.html'];
+
+// ---- The bottom of every page ----
+const FOOTER = [
+  ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html']]],
+  ['Shop', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html'], ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Fundraising Event and Marketing Kit', 'shop.html#events'], ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Everything in the shop', 'shop.html']]],
+  ['Research', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html'], ['All research', 'research.html']]],
+  ['Company', [['About', 'about.html'], ['Our work', 'case-studies.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
+];
+
 // Where each page sits: [topic, name shown at the end]. A page that is its topic's own page has no name.
 const PLACE = {
   'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Grant writing classes'],
   'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
-  'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness check'],
+  'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness quiz'],
   'grant-writing-for-beginners.html': ['services', 'Compare beginner classes'],
   'grant-writer-cost.html': ['services', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
@@ -100,12 +111,18 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
     `<li>${btn(t, 'mm')}<div class="mm-panel" id="mm-${t.id}" hidden><div class="mm-in">${link(t.all, 'mm-all')}<div class="mm-cols">` +
     t.cols.map(c => '<div>' + c.map(([h, to, about, links]) =>
       `<div class="mm-group"><p class="mm-h">${to ? link([h, to]) : esc(h)}</p>${about ? `<p>${esc(about)}</p>` : ''}${list(links)}</div>`).join('') + '</div>').join('') +
-    '</div></div></div></li>').join('\n') + '\n</ul></nav>';
+    '</div></div></div></li>').join('\n') + `\n<li>${link(EXTRA, 'mm-link')}</li>\n</ul></nav>`;
   const phone = '<ul class="mp">\n' + MENU.map(t =>
-    `<li>${btn(t, 'mp')}<div class="mp-sub" id="mp-${t.id}" hidden>${t.phone.map(([h, links]) => (h ? `<p>${esc(h)}</p>` : '') + list(links)).join('')}</div></li>`).join('\n') + '\n</ul>';
+    `<li>${btn(t, 'mp')}<div class="mp-sub" id="mp-${t.id}" hidden>${t.phone.map(([h, links]) => (h ? `<p>${esc(h)}</p>` : '') + list(links)).join('')}</div></li>`).join('\n') + `\n<li>${link(EXTRA, 'mp-link')}</li>\n</ul>`;
 
   html = swap(html, /<nav class="mm"[\s\S]*?<\/nav>|<div class="sx-nav"[\s\S]*?<\/ul><\/div>|<nav aria-label="Main">[\s\S]*?<\/nav>/, top, 'top menu', page);
   html = swap(html, /(?<=<aside class="(?:sx-)?drawer"[^>]*>\s*<button[^>]*>&times;<\/button>\s*)<ul[\s\S]*?<\/ul>(?=\s*<a class="(?:sx-)?btn)/, phone, 'phone menu', page);
+
+  // Footer. menu.js keeps the copyright year current.
+  const foot = FOOTER.map(([h, links]) => `<div><h2>${esc(h)}</h2>${list(links)}</div>`).join('');
+  html = swap(html, /<div><h2>Services<\/h2>[\s\S]*?(?=<\/div>\s*<div class="af-fine">)/, foot, 'footer links', page);
+  html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}"${page === 'call.html' ? '' : ' target="_blank" rel="noopener"'}>Book a free call</a>${link(['Take the free grant quiz', 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
+  html = swap(html, /&copy; (?:<span data-year>)?\d{4}(?:<\/span>)? AshCapps/, `&copy; <span data-year>${new Date().getFullYear()}</span> AshCapps`, 'copyright year', page);
 
   if (topic) {
     const t = MENU.find(x => x.id === topic);

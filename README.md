@@ -30,9 +30,9 @@ Every change is saved in the history, so any edit can be undone.
 - my-visits.html: ashcappsmedia.com/my-visits, open it once in a browser to leave that browser out of Google Analytics
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
 
-## Menu
+## Menu and footer
 
-The menu is the same on every page. To change it, ask Claude, or edit the list at the top of tools/build-menu.js and run `node tools/build-menu.js`. menu.css sets how it looks and menu.js opens and closes it.
+The menu and the links at the bottom are the same on every page. To change it, ask Claude, or edit the lists at the top of tools/build-menu.js and run `node tools/build-menu.js`. menu.css sets how it looks and menu.js opens and closes it.
 
 ## Safety check
 

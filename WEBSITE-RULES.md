@@ -15,8 +15,9 @@ Read this before changing any page. These are the choices already made for this 
 
 - Free pages go under Research. Do not call that section, or its menu, "guides".
 - What we sell is called courses, ebooks and templates, and lives in the Shop.
-- Free pages about grants (readiness check, what a grant writer costs, beginner classes) sit with the Grants service.
+- Free pages about grants (readiness quiz, what a grant writer costs, beginner classes) sit with the Grants service.
 - On the home page the shop section and the Research section stay apart, with Our work between them.
+- The grant readiness page is called the grant readiness quiz, or the free grant quiz. It stays prominent: in the menu, at the top of the home page and in the footer.
 
 ## Settled facts
 
@@ -41,7 +42,7 @@ Read this before changing any page. These are the choices already made for this 
 - Buttons show a navy outline with a light gap when someone reaches them with the keyboard.
 - Borders on form boxes are #7C8894 or darker.
 - The phone menu keeps keyboard focus inside it until it closes, then returns to the menu button.
-- Edit the menu in tools/build-menu.js, then run `node tools/build-menu.js`. Do not edit it by hand on a page.
+- Edit the menu and footer in tools/build-menu.js, then run `node tools/build-menu.js`. Do not edit it by hand on a page.
 
 ## Accessibility
 
