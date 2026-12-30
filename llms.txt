@@ -4,6 +4,7 @@
 
 ## Services
 
+- [All services](https://ashcappsmedia.com/services.html): every service on one page.
 - [Start a nonprofit](https://ashcappsmedia.com/start-a-nonprofit.html): state filing, bylaws and board governance packet, EIN, and the IRS 501(c)(3) application (Form 1023-EZ or Form 1023). In 2026 we helped founders in six states set up new nonprofits, and all six now hold 501(c)(3) status.
 - [Grants and fundraising](https://ashcappsmedia.com/get-funded.html): funder research, grant applications, a grant tracker, online giving setup and monthly fundraising work.
 - [Government contracts](https://ashcappsmedia.com/government-contracts.html): SAM.gov registration, UEI and CAGE code, SBA certifications and contract searches, in 14 steps.

@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 // Each topic: name, the link at the top of its panel, and columns of groups.
 // Each group: [heading, heading link or '', one line about it or '', [[link words, address], ...]]
 const MENU = [
-  { id: 'services', name: 'Services', all: ['All services', 'index.html#services'], cols: [
+  { id: 'services', name: 'Services', all: ['All services', 'services.html'], cols: [
     [['Start a nonprofit', 'start-a-nonprofit.html', 'We file the paperwork and give your board the documents to run it.', [
       ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
     [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
@@ -19,6 +19,7 @@ const MENU = [
     ['Communications and PR', 'communications-pr.html', 'We help you tell people what you do and get it in the news.', [
       ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
   ], phone: [
+    ['', [['All services', 'services.html']]],
     ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Team grant writing classes', 'training.html']]],
     ['Free help with grants', [['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Which class is right for you?', 'grant-writing-for-beginners.html']]],
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
@@ -66,7 +67,7 @@ const MENU = [
 
 // ---- The bottom of every page ----
 const FOOTER = [
-  ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Team grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html']]],
+  ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Team grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['All services', 'services.html']]],
   ['Shop', [['Self-paced grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html'], ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Fundraising Event and Marketing Kit', 'shop.html#events'], ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Everything in the shop', 'shop.html']]],
   ['Research', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Pay below minimum wage', 'subminimum-wage.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html'], ['New to a nonprofit board?', 'nonprofit-board-members.html'], ['How to read a 990', 'how-nonprofits-work.html'], ['All research', 'research.html']]],
   ['Company', [['About', 'about.html'], ['Our work', 'case-studies.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
@@ -74,6 +75,7 @@ const FOOTER = [
 
 // Where each page sits: [topic, name shown at the end]. A page that is its topic's own page has no name.
 const PLACE = {
+  'services.html': ['services'],
   'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Team grant writing classes'],
   'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
   'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness quiz'],
