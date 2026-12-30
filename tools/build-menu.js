@@ -12,15 +12,15 @@ const MENU = [
       ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
     [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
       ["What's included", 'get-funded.html#included'], ['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
-     ['Grant writing classes', 'training.html', 'We teach your team to find grants and write applications.', [
-      ['Compare beginner classes', 'grant-writing-for-beginners.html']]]],
+     ['Team grant writing classes', 'training.html', 'We teach your team to find grants and write applications.', [
+      ['Which class is right for you?', 'grant-writing-for-beginners.html']]]],
     [['Government contracts', 'government-contracts.html', 'We get you registered so agencies can find you and pay you.', [
       ['The 14 steps', 'government-contracts.html#steps'], ['What we need from you', 'government-contracts.html#need']]],
     ['Communications and PR', 'communications-pr.html', 'We help you tell people what you do and get it in the news.', [
       ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
   ], phone: [
-    ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Grant writing classes', 'training.html']]],
-    ['Free help with grants', [['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Compare beginner classes', 'grant-writing-for-beginners.html']]],
+    ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Team grant writing classes', 'training.html']]],
+    ['Free help with grants', [['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Which class is right for you?', 'grant-writing-for-beginners.html']]],
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
   ] },
   { id: 'free', name: 'Research', all: ['All research', 'research.html'], cols: [
@@ -38,14 +38,14 @@ const MENU = [
   ] },
   { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
     [['Courses', '', 'Self-paced, written lessons.', [
-      ['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]]],
+      ['Self-paced grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]]],
     [['Find and apply for grants', 'shop.html#grants', 'Do it yourself with an ebook and a tracker.', [
       ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]],
      ['Plan a fundraising event', 'shop.html#events', 'Tasks, sponsors, promotion and money in one sheet.', [['Fundraising Event and Marketing Kit', 'shop.html#events']]]],
     [['Start and run a nonprofit', 'shop.html#nonprofit', 'Checklists and a handbook for your board.', [
       ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Form 1023-EZ Checklist', 'shop.html#checklist'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
   ], phone: [
-    ['Courses', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
+    ['Courses', [['Self-paced grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
     ['Ebooks and templates', [['For grants', 'shop.html#grants'], ['For events', 'shop.html#events'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
   ] },
   { id: 'about', name: 'About', all: ['About Ashley Capps', 'about.html'], cols: [
@@ -63,23 +63,23 @@ const MENU = [
 
 // ---- The bottom of every page ----
 const FOOTER = [
-  ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html']]],
-  ['Shop', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html'], ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Fundraising Event and Marketing Kit', 'shop.html#events'], ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Everything in the shop', 'shop.html']]],
+  ['Services', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html'], ['Team grant writing classes', 'training.html'], ['What a grant writer costs', 'grant-writer-cost.html']]],
+  ['Shop', [['Self-paced grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html'], ['Start a Nonprofit Tracker', 'shop.html#nonprofit-tracker'], ['Fundraising Event and Marketing Kit', 'shop.html#events'], ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Everything in the shop', 'shop.html']]],
   ['Research', [['The Civic Toolkit', 'civic-toolkit.html'], ['Florida fish limits', 'florida-fish-guide.html'], ['Water quality at Dubois Park', 'water-quality-dubois-park.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html'], ['All research', 'research.html']]],
   ['Company', [['About', 'about.html'], ['Our work', 'case-studies.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
 ];
 
 // Where each page sits: [topic, name shown at the end]. A page that is its topic's own page has no name.
 const PLACE = {
-  'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Grant writing classes'],
+  'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Team grant writing classes'],
   'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
   'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness quiz'],
-  'grant-writing-for-beginners.html': ['services', 'Compare beginner classes'],
+  'grant-writing-for-beginners.html': ['services', 'Which class is right for you?'],
   'grant-writer-cost.html': ['services', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
   'florida-fish-guide.html': ['free', 'Florida fish limits'],
   'water-quality-dubois-park.html': ['free', 'Water quality at Dubois Park'],
-  'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
+  'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Self-paced grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
   'about.html': ['about'], 'case-studies.html': ['about', 'Our work'], 'press.html': ['about', 'Press'],
 };
 const OTHER = ['index.html', 'privacy.html', 'call.html', '404.html'];   // have the menu, but no place in a topic

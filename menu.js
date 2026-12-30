@@ -26,5 +26,8 @@
 })();
 // Keep the copyright year current
 document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max(new Date().getFullYear(), +y.textContent); });
+// The floating "Book a free call" button steps aside while someone types
+document.addEventListener('focusin', e => document.body.classList.toggle('typing', e.target.matches('input:not([type=radio]):not([type=checkbox]), textarea, select')));
+document.addEventListener('focusout', () => document.body.classList.remove('typing'));
 // "Book a free call" opens in a pop-up, see booking-popup.js
 { const s = document.createElement('script'); s.src = new URL('booking-popup.js', document.currentScript.src); document.head.append(s); }
