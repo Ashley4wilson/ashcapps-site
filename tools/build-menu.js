@@ -69,7 +69,7 @@ const PLACE = {
   'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
   'about.html': ['about'], 'case-studies.html': ['about', 'Our work'], 'press.html': ['about', 'Press'],
 };
-const OTHER = ['index.html', 'privacy.html', '404.html'];   // have the menu, but no place in a topic
+const OTHER = ['index.html', 'privacy.html', 'call.html', '404.html'];   // have the menu, but no place in a topic
 // ------------------
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
