@@ -30,6 +30,11 @@ Every change is saved in the history, so any edit can be undone.
 - my-visits.html: ashcappsmedia.com/my-visits, open it once in a browser to leave that browser out of Google Analytics
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout
 
+## Phones
+
+- phone.css and phone.js only act on screens under 700 pixels wide. They shorten long pages: sections in the Civic Toolkit, the water quality brief and the reporting directory open with a tap, and the home page shows three quotes and a "Show more" button. A search or a link to a closed section opens it.
+- fonts.css and the fonts folder hold the site's two fonts, so pages do not wait for another website.
+
 ## Menu and footer
 
 The menu and the links at the bottom are the same on every page. To change it, ask Claude, or edit the lists at the top of tools/build-menu.js and run `node tools/build-menu.js`. menu.css sets how it looks and menu.js opens and closes it.

@@ -135,6 +135,7 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
   }
   const base = page === '404.html' ? '/' : '';
   if (!html.includes('menu.css')) html = html.replace('</head>', () => `<link rel="stylesheet" href="${base}menu.css">\n<script defer src="${base}menu.js"></script>\n</head>`);
+  if (!html.includes('phone.css')) html = html.replace('</head>', () => `<link rel="stylesheet" href="${base}phone.css" media="(max-width:699px)">\n<script defer src="${base}phone.js"></script>\n</head>`);
   fs.writeFileSync(file, html);
 }
 console.log('Menu written to ' + (Object.keys(PLACE).length + OTHER.length) + ' pages.');
