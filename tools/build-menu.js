@@ -11,7 +11,7 @@ const MENU = [
     [['Start a nonprofit', 'start-a-nonprofit.html', 'We file the paperwork and give your board the documents to run it.', [
       ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
     [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
-      ["What's included", 'get-funded.html#included'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
+      ["What's included", 'get-funded.html#included'], ['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
      ['Grant writing classes', 'training.html', 'We teach your team to find grants and write applications.', [
       ['Compare beginner classes', 'grant-writing-for-beginners.html']]]],
     [['Government contracts', 'government-contracts.html', 'We get you registered so agencies can find you and pay you.', [
@@ -20,7 +20,7 @@ const MENU = [
       ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
   ], phone: [
     ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Grant writing classes', 'training.html']]],
-    ['Free help with grants', [['What a grant writer costs', 'grant-writer-cost.html'], ['Compare beginner classes', 'grant-writing-for-beginners.html']]],
+    ['Free help with grants', [['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Compare beginner classes', 'grant-writing-for-beginners.html']]],
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
   ] },
   { id: 'free', name: 'Research', all: ['All research', 'research.html'], cols: [
@@ -60,9 +60,6 @@ const MENU = [
     ['', [['Our work', 'case-studies.html'], ['Ashley Capps', 'about.html'], ['Press', 'press.html'], ['Newsletter', 'https://ashcapps.substack.com'], ['Contact', 'index.html#contact']]],
   ] },
 ];
-
-// A plain link at the end of the menu, with no panel
-const EXTRA = ['Free grant quiz', 'grant-ready.html'];
 
 // ---- The bottom of every page ----
 const FOOTER = [
@@ -111,9 +108,9 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
     `<li>${btn(t, 'mm')}<div class="mm-panel" id="mm-${t.id}" hidden><div class="mm-in">${link(t.all, 'mm-all')}<div class="mm-cols">` +
     t.cols.map(c => '<div>' + c.map(([h, to, about, links]) =>
       `<div class="mm-group"><p class="mm-h">${to ? link([h, to]) : esc(h)}</p>${about ? `<p>${esc(about)}</p>` : ''}${list(links)}</div>`).join('') + '</div>').join('') +
-    '</div></div></div></li>').join('\n') + `\n<li>${link(EXTRA, 'mm-link')}</li>\n</ul></nav>`;
+    '</div></div></div></li>').join('\n') + '\n</ul></nav>';
   const phone = '<ul class="mp">\n' + MENU.map(t =>
-    `<li>${btn(t, 'mp')}<div class="mp-sub" id="mp-${t.id}" hidden>${t.phone.map(([h, links]) => (h ? `<p>${esc(h)}</p>` : '') + list(links)).join('')}</div></li>`).join('\n') + `\n<li>${link(EXTRA, 'mp-link')}</li>\n</ul>`;
+    `<li>${btn(t, 'mp')}<div class="mp-sub" id="mp-${t.id}" hidden>${t.phone.map(([h, links]) => (h ? `<p>${esc(h)}</p>` : '') + list(links)).join('')}</div></li>`).join('\n') + '\n</ul>';
 
   html = swap(html, /<nav class="mm"[\s\S]*?<\/nav>|<div class="sx-nav"[\s\S]*?<\/ul><\/div>|<nav aria-label="Main">[\s\S]*?<\/nav>/, top, 'top menu', page);
   html = swap(html, /(?<=<aside class="(?:sx-)?drawer"[^>]*>\s*<button[^>]*>&times;<\/button>\s*)<ul[\s\S]*?<\/ul>(?=\s*<a class="(?:sx-)?btn)/, phone, 'phone menu', page);
@@ -121,7 +118,7 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
   // Footer. menu.js keeps the copyright year current.
   const foot = FOOTER.map(([h, links]) => `<div><h2>${esc(h)}</h2>${list(links)}</div>`).join('');
   html = swap(html, /<div><h2>Services<\/h2>[\s\S]*?(?=<\/div>\s*<div class="af-fine">)/, foot, 'footer links', page);
-  html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}"${page === 'call.html' ? '' : ' target="_blank" rel="noopener"'}>Book a free call</a>${link(['Take the free grant quiz', 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
+  html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}"${page === 'call.html' ? '' : ' target="_blank" rel="noopener"'}>Book a free call</a>${link(["See if you're ready for grants", 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
   html = swap(html, /&copy; (?:<span data-year>)?\d{4}(?:<\/span>)? AshCapps/, `&copy; <span data-year>${new Date().getFullYear()}</span> AshCapps`, 'copyright year', page);
 
   if (topic) {
