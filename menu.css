@@ -78,3 +78,7 @@ nav.crumbs{display:block;position:static;background:none;-webkit-backdrop-filter
 .mp>li>a.mp-link{display:block;padding:14px 0;border:0;font:400 23px/1.25 var(--mm-serif);color:#E9B79F;text-decoration:none}
 .af-foot .af-quiz{display:table;margin-top:14px;padding:11px 20px;border:1.5px solid rgba(245,240,232,.6);border-radius:999px;color:#F5F0E8;font-weight:600;text-decoration:none}
 .af-foot .af-quiz:hover{border-color:#F5F0E8}
+
+/* Floating booking button: fully off screen until it shows, and hidden while someone types */
+.fab:not(.show),.sx-fab:not(.show){visibility:hidden}
+body.typing .fab,body.typing .sx-fab{visibility:hidden}
