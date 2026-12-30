@@ -21,6 +21,7 @@ Every change is saved in the history, so any edit can be undone.
 - research.html: research library
 - grant-writing-for-beginners.html: Grant Writing Classes for Beginners guide. Its class prices were checked December 30, 2026
 - grant-writer-cost.html: How Much Does a Grant Writer Cost guide. Its prices were checked December 30, 2026
+- florida-fish-guide.html: Can I Eat the Fish I Catch in Florida guide. Its lookup reads florida-fish-data.js, copied from the Florida Department of Health's search tool and 2021 guide on December 30, 2026. Check both again if the state changes its limits
 - join-a-government-board.html: How to Join a Government Board guide
 - reporting-guide.html: Why Reporting Matters guide
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
