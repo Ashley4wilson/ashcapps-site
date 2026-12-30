@@ -16,6 +16,8 @@ if(!/facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp\/|Tele
   function go(){if(left)return;left=true;location.replace(to)}
   /* A button on this site already counted the click, so don't count it twice. */
   if(document.referrer.indexOf(location.origin+"/")===0)return go();
+  /* Skips devices that opened /my-visits. */
+  try{if(localStorage.getItem("ac_no_count"))window["ga-disable-G-C1LZRHLDTY"]=true}catch(e){}
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments)}
   gtag("js",new Date());
