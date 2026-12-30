@@ -27,10 +27,10 @@ const MENU = [
     [['Guides', '', 'Free to read, step by step.', [
       ['Learn grant writing', 'grant-writing-for-beginners.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]]],
     [['Research', 'research.html', 'Built from public filings and government records.', [
-      ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
+      ['Florida fish guide', 'florida-fish-guide.html'], ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]]],
   ], phone: [
     ['Guides', [['The Civic Toolkit', 'civic-toolkit.html'], ['Learn grant writing', 'grant-writing-for-beginners.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Grant readiness check', 'grant-ready.html'], ['Join a government board', 'join-a-government-board.html'], ['Why Reporting Matters', 'reporting-guide.html']]],
-    ['Research', [['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]],
+    ['Research', [['Florida fish guide', 'florida-fish-guide.html'], ['Research library', 'research.html#library'], ['Hire Ashley to research a topic', 'research.html#hire']]],
   ] },
   { id: 'shop', name: 'Shop', all: ['Everything in the shop', 'shop.html'], cols: [
     [['Courses', '', 'Self-paced, written lessons.', [
@@ -65,6 +65,7 @@ const PLACE = {
   'grant-writing-for-beginners.html': ['free', 'Learn grant writing'],
   'grant-writer-cost.html': ['free', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
+  'florida-fish-guide.html': ['free', 'Florida fish guide'],
   'water-quality-dubois-park.html': ['free', 'Water quality at Dubois Park'],
   'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
   'about.html': ['about'], 'case-studies.html': ['about', 'Our work'], 'press.html': ['about', 'Press'],
