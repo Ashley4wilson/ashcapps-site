@@ -3,7 +3,7 @@
 // One item goes to its own Stripe page. Two or more go to one Stripe checkout made by the Product delivery script.
 // A new product or price has to change in three places: here, in the Product delivery script, and in Stripe.
 (() => {
-  const API = '';
+  const API = 'https://script.google.com/macros/s/AKfycbyQI0uHzg5tDUhaJiGfTiQcaPnhdqIlKPWGWixTa_W6_tEXkIGFGlVvywJYCEKl7JKL/exec';
   const KEEP = 14 * 864e5;          // Forget a cart nobody has touched for two weeks
   const BASE = document.currentScript.src, at = f => new URL(f, BASE).href;
   const ITEMS = {                   // key: [name, price, code in the Stripe link, small picture]
