@@ -36,12 +36,13 @@ const MENU = [
     [['Courses', '', 'Self-paced, written lessons.', [
       ['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]]],
     [['Find and apply for grants', 'shop.html#grants', 'Do it yourself with a guide and a tracker.', [
-      ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]]],
+      ["The Grant Writer's Launchpad", 'shop.html#grants'], ['Grant and Donor Tracker Kit', 'shop.html#grants']]],
+     ['Plan a fundraising event', 'shop.html#events', 'Tasks, sponsors, promotion and money in one sheet.', [['Fundraising Event and Marketing Kit', 'shop.html#events']]]],
     [['Start and run a nonprofit', 'shop.html#nonprofit', 'Checklists and a handbook for your board.', [
       ['Form 1023-EZ checklist', 'shop.html#nonprofit'], ["The Nonprofit Operator's Toolkit", 'shop.html#nonprofit'], ['Get both ebooks', 'shop.html#bundle']]]],
   ], phone: [
     ['Courses', [['Grant writing course', 'grant-writing-course.html'], ['Fundraising and PR course', 'fundraising-course.html']]],
-    ['Guides and templates', [['For grants', 'shop.html#grants'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
+    ['Guides and templates', [['For grants', 'shop.html#grants'], ['For events', 'shop.html#events'], ['For running a nonprofit', 'shop.html#nonprofit'], ['Everything in the shop', 'shop.html']]],
   ] },
   { id: 'about', name: 'About', all: ['About Ashley Capps', 'about.html'], cols: [
     [['Our work', 'case-studies.html', 'Five client stories, from before to after.', [
