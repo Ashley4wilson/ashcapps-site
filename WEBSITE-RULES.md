@@ -1,0 +1,41 @@
+# Website rules
+
+Read this before changing any page. These are the choices already made for this site.
+
+## Voice
+
+- Say "we" for the company. Research pages with a byline can say "I" or use Ashley's name.
+- The firm is boutique. Do not call it small.
+- Use plain words. Explain a government term the first time a page uses it (SAM.gov, UEI, H-2B, 990).
+- No em dashes.
+- Do not promise results. Say "apply for grants", not "win grants".
+- After a free call, the wording is "if we're a good fit, you get a written proposal".
+
+## Settled facts
+
+- Over 25 years of nonprofit experience.
+- The company name in text is AshCapps Media. Keep LLC on the copyright line and in the legal pages.
+- Free calls are 15 minutes. Every "Book a free call" button goes to https://ashcappsmedia.com/call.
+- The $750 research report includes a 30-minute call.
+- The Start a nonprofit page does not show a setup price.
+- Checking out nonprofits for funders is not a service.
+- The free grants email goes out on Thursdays through Substack.
+
+## Privacy
+
+- Never put a phone number or personal email address on the site.
+- Keep client names private.
+- This repository is public. Anything saved here, on any branch, can be read by anyone.
+
+## Buttons, forms and the menu
+
+- Buttons show a navy outline with a light gap when someone reaches them with the keyboard.
+- Borders on form boxes are #7C8894 or darker.
+- The phone menu keeps keyboard focus inside it until it closes, then returns to the menu button.
+- Edit the menu in tools/build-menu.js, then run `node tools/build-menu.js`. Do not edit it by hand on a page.
+
+## Before publishing
+
+- Run `node tools/site-check.js`.
+- The page list is in README.md.
+- The live site publishes from the main branch, about two minutes after a merge.
