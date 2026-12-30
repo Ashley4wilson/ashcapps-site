@@ -20,6 +20,7 @@ Every change is saved in the history, so any edit can be undone.
 - government-contracts.html: government contract readiness page
 - research.html: research library
 - grant-writing-for-beginners.html: Grant Writing Classes for Beginners guide. Its class prices were checked December 30, 2026
+- grant-writer-cost.html: How Much Does a Grant Writer Cost guide. Its prices were checked December 30, 2026
 - join-a-government-board.html: How to Join a Government Board guide
 - reporting-guide.html: Why Reporting Matters guide
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
