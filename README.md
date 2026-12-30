@@ -25,7 +25,7 @@ Every change is saved in the history, so any edit can be undone.
 - join-a-government-board.html: How to Join a Government Board guide
 - reporting-guide.html: Why Reporting Matters guide
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
-- call.html: ashcappsmedia.com/call, the free-call booking page (with booking.js and booking.css). Hours and days off are set in the private "Booking settings" Google Sheet, which also holds the script that books the calls. data-api is that script's address
+- call.html: ashcappsmedia.com/call, the free-call booking page (with booking.js and booking.css). booking-popup.js opens the same booking in a pop-up on every other page. Hours and days off are set in the private "Booking settings" Google Sheet, which also holds the script that books the calls. Its address is in booking.js
 - tiktok.html: ashcappsmedia.com/tiktok, opens links.html with a label so Google Analytics can count visits from TikTok
 - my-visits.html: ashcappsmedia.com/my-visits, open it once in a browser to leave that browser out of Google Analytics
 - thanks-toolkit.html and thanks-launchpad.html: pages buyers see after checkout

@@ -109,5 +109,6 @@ main:focus{outline:none}
 </main>
 <script id="a11y-js">(function(){var m=document.querySelector('main'),s=document.querySelector('.skip-link');if(m){if(!m.id)m.id='main';m.setAttribute('tabindex','-1');if(s)s.setAttribute('href','#'+m.id)}else if(s){s.remove()}
 document.querySelectorAll('[aria-hidden][id$="rawer"],.sx-drawer,.drawer').forEach(function(d){function sync(back){if(d.getAttribute('aria-hidden')==='true'){var a=document.activeElement,was=back&&(!a||a===document.body||d.contains(a));d.setAttribute('inert','');if(was){var b=document.querySelector('[aria-controls="'+d.id+'"],.sx-mb,.mb');if(b)b.focus()}}else{d.removeAttribute('inert')}}sync(false);new MutationObserver(function(){sync(true)}).observe(d,{attributes:true,attributeFilter:['aria-hidden']})})})();</script>
+<script defer src="booking-popup.js"></script>
 </body>
 </html>
