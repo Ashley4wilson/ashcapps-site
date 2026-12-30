@@ -27,7 +27,7 @@ Every change is saved in the history, so any edit can be undone.
 - join-a-government-board.html: How to Join a Government Board guide
 - nonprofit-board-members.html: What Does a Nonprofit Board Member Do guide
 - how-nonprofits-work.html: How Nonprofits Work and How to Read a 990 guide. The IRS filing limits and due dates were checked December 30, 2026
-- reporting-guide.html: Why Reporting Matters guide
+- reporting-guide.html: Why Reporting Matters guide. Its 34 places to report, deadlines and numbers were checked December 30, 2026. The research page, home page and llms.txt repeat that count
 - civic-toolkit.html: The Civic Toolkit, a searchable list of public record sources
 - call.html: ashcappsmedia.com/call, the free-call booking page (with booking.js and booking.css). book-call.js opens the same booking in a side panel on every other page. Hours and days off are set in the private "Booking settings" Google Sheet, which also holds the script that books the calls. Its address is in booking.js
 - tiktok.html: ashcappsmedia.com/tiktok, opens links.html with a label so Google Analytics can count visits from TikTok
@@ -36,7 +36,7 @@ Every change is saved in the history, so any edit can be undone.
 
 ## Phones
 
-- phone.css and phone.js only act on screens under 700 pixels wide. They shorten long pages: sections in the Civic Toolkit, the water quality brief and the reporting directory open with a tap, and the home page shows three quotes and a "Show more" button. A search or a link to a closed section opens it.
+- phone.css and phone.js only act on screens under 700 pixels wide. They shorten long pages: sections in the Civic Toolkit and the water quality brief open with a tap, and the home page shows three quotes and a "Show more" button. A search or a link to a closed section opens it.
 - fonts.css and the fonts folder hold the site's two fonts, so pages do not wait for another website.
 
 ## Menu and footer
