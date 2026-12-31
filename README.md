@@ -21,6 +21,7 @@ Every change is saved in the history, so any edit can be undone.
 - government-contracts.html: government contract readiness page
 - research.html: research library
 - grant-writing-for-beginners.html: Grant Writing Classes for Beginners guide. Its class prices were checked December 30, 2026
+- choose-a-nonprofit-name.html: How to Choose a Nonprofit Name guide, step 1 of 8 for starting a nonprofit. The other seven steps are listed on it but have no pages yet. Linked from start-a-nonprofit.html
 - grant-writer-cost.html: How Much Does a Grant Writer Cost guide. Its prices were checked December 30, 2026
 - florida-fish-guide.html: Can I Eat the Fish I Catch in Florida guide. Its lookup reads florida-fish-data.js, copied from the Florida Department of Health's search tool and 2021 guide on December 30, 2026. Check both again if the state changes its limits
 - subminimum-wage.html: Who Can Legally Pay Less Than Minimum Wage guide. Its lookup reads subminimum-wage-data.js, a copy of the Labor Department's list dated December 1, 2026. The department puts out a new list every month

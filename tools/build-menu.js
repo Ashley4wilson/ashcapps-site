@@ -74,12 +74,14 @@ const FOOTER = [
 ];
 
 // Where each page sits: [topic, name shown at the end]. A page that is its topic's own page has no name.
+// A page that belongs to another page adds that page in the middle: [topic, name, [link words, address]].
 const PLACE = {
   'services.html': ['services'],
   'start-a-nonprofit.html': ['services', 'Start a nonprofit'], 'get-funded.html': ['services', 'Grants'], 'training.html': ['services', 'Team grant writing classes'],
   'government-contracts.html': ['services', 'Government contracts'], 'communications-pr.html': ['services', 'Communications and PR'],
   'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness quiz'],
   'grant-writing-for-beginners.html': ['services', 'Which class is right for you?'],
+  'choose-a-nonprofit-name.html': ['services', 'Choose your name', ['Start a nonprofit', 'start-a-nonprofit.html']],
   'grant-writer-cost.html': ['services', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
   'nonprofit-board-members.html': ['free', 'New to a nonprofit board?'], 'how-nonprofits-work.html': ['free', 'How to read a 990'],
@@ -101,7 +103,7 @@ const swap = (html, rx, to, what, page) => {
 for (const page of [...Object.keys(PLACE), ...OTHER]) {
   const file = path.join(ROOT, page), home = page === 'index.html';
   let html = fs.readFileSync(file, 'utf8');
-  const [topic, last] = PLACE[page] || [];
+  const [topic, last, parent] = PLACE[page] || [];
   const link = ([words, to], cls) => {
     const out = /^https:/.test(to);
     // The 404 page can show up at any address, so its links start from the top of the site.
@@ -130,7 +132,7 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
 
   if (topic) {
     const t = MENU.find(x => x.id === topic);
-    const trail = [['Home', 'index.html'], ...(last ? [[t.name, t.all[1]]] : [])], end = last || t.name;
+    const trail = [['Home', 'index.html'], ...(parent ? [parent] : last ? [[t.name, t.all[1]]] : [])], end = last || t.name;
     const crumbs = `<nav class="back crumbs" aria-label="You are here"><ol>${trail.map(l => `<li>${link(l)}</li>`).join('')}<li aria-current="page">${esc(end)}</li></ol></nav>`;
     if (/class="back/.test(html)) html = swap(html, /<nav class="back crumbs"[\s\S]*?<\/nav>|<a class="back"[^>]*>[\s\S]*?<\/a>/, crumbs, 'link back', page);
     else html = swap(html, /(?=<div class="eyebrow">)/, crumbs + '\n    ', 'place for the page trail', page);
