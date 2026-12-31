@@ -98,6 +98,15 @@ const PLACE = {
   'shop.html': ['shop'], 'grant-writing-course.html': ['shop', 'Self-paced grant writing course'], 'fundraising-course.html': ['shop', 'Fundraising and PR course'],
   'about.html': ['about'], 'case-studies.html': ['about', 'Our work'], 'press.html': ['about', 'Press'],
 };
+// Company profiles, shown at the bottom of every page and listed for search engines. The links page has its own copy.
+const FOLLOW = [
+  ['Instagram', 'https://www.instagram.com/ashcappsmedia/'],
+  ['TikTok', 'https://www.tiktok.com/@ashcappsmedia'],
+  ['Facebook', 'https://www.facebook.com/AshCappsMedia/'],
+  ['YouTube', 'https://www.youtube.com/@AshCapps'],
+  ['LinkedIn', 'https://www.linkedin.com/company/84807528'],
+  ['Substack', 'https://ashcapps.substack.com'],
+];
 const OTHER = ['index.html', 'privacy.html', 'call.html', '404.html'];   // have the menu, but no place in a topic
 // ------------------
 
@@ -134,6 +143,11 @@ for (const page of [...Object.keys(PLACE), ...OTHER]) {
   // Footer. menu.js keeps the copyright year current.
   const foot = FOOTER.map(([h, links]) => `<div><h2>${esc(h)}</h2>${list(links)}</div>`).join('');
   html = swap(html, /<div><h2>Services<\/h2>[\s\S]*?(?=<\/div>\s*<div class="af-fine">)/, foot, 'footer links', page);
+  const follow = `<div class="af-follow"><h2 id="follow">Follow AshCapps Media</h2><ul aria-labelledby="follow">${FOLLOW.map(l => `<li>${link(l)}</li>`).join('')}</ul></div>`;
+  html = html.replace(/<div class="af-follow">[\s\S]*?<\/div>\n/, '');
+  html = swap(html, /(?=<div class="af-fine">)/, follow + '\n', 'last footer line', page);
+  // The company's profiles, for search engines. Ashley's own profile has its own list and is left alone.
+  html = html.replace(/("sameAs": \[\n)[^\]]*"https:\/\/ashcapps\.substack\.com"[^\]]*(\n   \])/, (m, a, z) => a + FOLLOW.map(([, to]) => `    "${to}"`).join(',\n') + z);
   html = swap(html, /<a class="af-btn" href="([^"]*)"[^>]*>Book a free call<\/a>(?:<a class="af-quiz"[^>]*>[^<]*<\/a>)?/, `<a class="af-btn" href="${page === 'call.html' ? '#book' : '/call'}">Book a free call</a>${link(["See if you're ready for grants", 'grant-ready.html'], 'af-quiz')}`, 'footer buttons', page);
   html = swap(html, /&copy; (?:<span data-year>)?\d{4}(?:<\/span>)? AshCapps/, `&copy; <span data-year>${new Date().getFullYear()}</span> AshCapps`, 'copyright year', page);
 
