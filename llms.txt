@@ -5,7 +5,7 @@
 ## Services
 
 - [All services](https://ashcappsmedia.com/services.html): every service on one page.
-- [Start a nonprofit](https://ashcappsmedia.com/start-a-nonprofit.html): state filing, bylaws and board governance packet, EIN, and the IRS 501(c)(3) application (Form 1023-EZ or Form 1023). In 2026 we helped founders in six states set up new nonprofits, and all six now hold 501(c)(3) status.
+- [Start a nonprofit](https://ashcappsmedia.com/start-a-nonprofit.html): state filing, bylaws and board governance packet, EIN, and the IRS 501(c)(3) application (Form 1023-EZ or Form 1023).
 - [Grants and fundraising](https://ashcappsmedia.com/get-funded.html): funder research, grant applications, a grant tracker, online giving setup and monthly fundraising work.
 - [Government contracts](https://ashcappsmedia.com/government-contracts.html): SAM.gov registration, UEI and CAGE code, SBA certifications and contract searches, in 14 steps.
 - [Communications and PR](https://ashcappsmedia.com/communications-pr.html): press releases, pitching stories to reporters, event publicity and social media plans.
@@ -21,6 +21,14 @@
 
 - [Research](https://ashcappsmedia.com/research.html): white papers written from public filings and government records.
 - [Grant Writing Classes for Beginners](https://ashcappsmedia.com/grant-writing-for-beginners.html): a free guide comparing free and paid beginner classes, with first-week steps and how to start with no experience.
+- [How to Choose a Nonprofit Name](https://ashcappsmedia.com/choose-a-nonprofit-name.html): a free guide to picking a name and checking it with your state, the IRS and the trademark office before you file.
+- [How to Choose a Nonprofit Board](https://ashcappsmedia.com/choose-a-nonprofit-board.html): How many board members a new nonprofit needs, what the president, treasurer and secretary do, and how to handle family on the board.
+- [How to Write a Nonprofit Mission and Purpose](https://ashcappsmedia.com/nonprofit-mission-statement.html): How to write a clear mission statement for a new nonprofit, and the purpose wording the IRS looks for in your state papers.
+- [How to File Nonprofit Articles of Incorporation](https://ashcappsmedia.com/nonprofit-articles-of-incorporation.html): What goes in your nonprofit's articles of incorporation, the two pieces of wording the IRS looks for, and how to file with your state.
+- [How to Get an EIN for a Nonprofit](https://ashcappsmedia.com/nonprofit-ein.html): How to get a free tax ID number (EIN) for a new nonprofit, what to have ready, who should apply, and why to wait for your state first.
+- [Nonprofit Bylaws and Your First Board Meeting](https://ashcappsmedia.com/nonprofit-bylaws.html): What to decide in your nonprofit's bylaws, why to adopt a conflict of interest policy, and what to vote on at your first board meeting.
+- [How to Apply for 501(c)(3) Status](https://ashcappsmedia.com/apply-for-501c3-status.html): How to apply for 501(c)(3) tax-exempt status: Form 1023-EZ or Form 1023, the IRS fees, the 27-month deadline and how long approval takes.
+- [Charity Registration: Before You Ask for Donations](https://ashcappsmedia.com/charity-registration.html): When a new nonprofit has to register with the state before asking for donations, who to contact, and what a donation receipt needs to say.
 - [What a Grant Writer Costs](https://ashcappsmedia.com/grant-writer-cost.html): a free guide to typical grant writing fees, why percentage fees are a warning sign, and when to hire or write it yourself.
 - [How to Join a Government Board](https://ashcappsmedia.com/join-a-government-board.html): a free guide to finding and applying for open seats on local, state and federal boards.
 - [What Does a Nonprofit Board Member Do?](https://ashcappsmedia.com/nonprofit-board-members.html): a free plain-language guide for new nonprofit board members: the three jobs, the legal duties, what to read first, money questions to ask and the first 90 days.
@@ -39,5 +47,5 @@
 
 - Book a free 15-minute call: https://ashcappsmedia.com/call
 - Send a note through the contact form: https://ashcappsmedia.com/#contact
-- Based in Jupiter, Florida. Works with clients in Palm Beach and Martin counties and across the country by video call.
+- Works with clients across the country by video call.
 - Free weekly grants email and newsletter: https://ashcapps.substack.com

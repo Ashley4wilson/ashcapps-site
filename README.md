@@ -21,6 +21,14 @@ Every change is saved in the history, so any edit can be undone.
 - government-contracts.html: government contract readiness page
 - research.html: research library
 - grant-writing-for-beginners.html: Grant Writing Classes for Beginners guide. Its class prices were checked December 30, 2026
+- choose-a-nonprofit-name.html: How to Choose a Nonprofit Name guide, step 1 of 8 for starting a nonprofit. The eight step pages link to each other. Linked from start-a-nonprofit.html and the Services menu
+- choose-a-nonprofit-board.html: How to Choose a Nonprofit Board guide, step 2 of 8 for starting a nonprofit
+- nonprofit-mission-statement.html: How to Write a Nonprofit Mission and Purpose guide, step 3 of 8 for starting a nonprofit
+- nonprofit-articles-of-incorporation.html: How to File Nonprofit Articles of Incorporation guide, step 4 of 8 for starting a nonprofit
+- nonprofit-ein.html: How to Get an EIN for a Nonprofit guide, step 5 of 8 for starting a nonprofit
+- nonprofit-bylaws.html: Nonprofit Bylaws and Your First Board Meeting guide, step 6 of 8 for starting a nonprofit
+- apply-for-501c3-status.html: How to Apply for 501(c)(3) Status guide, step 7 of 8 for starting a nonprofit
+- charity-registration.html: Charity Registration: Before You Ask for Donations guide, step 8 of 8 for starting a nonprofit
 - grant-writer-cost.html: How Much Does a Grant Writer Cost guide. Its prices were checked December 30, 2026
 - florida-fish-guide.html: Can I Eat the Fish I Catch in Florida guide. Its lookup reads florida-fish-data.js, copied from the Florida Department of Health's search tool and 2021 guide on December 30, 2026. Check both again if the state changes its limits
 - subminimum-wage.html: Who Can Legally Pay Less Than Minimum Wage guide. Its lookup reads subminimum-wage-data.js, a copy of the Labor Department's list dated December 1, 2026. The department puts out a new list every month
