@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const MENU = [
   { id: 'services', name: 'Services', all: ['All services', 'services.html'], cols: [
     [['Start a nonprofit', 'start-a-nonprofit.html', 'We file the paperwork and give your board the documents to run it.', [
-      ["What's included", 'start-a-nonprofit.html#included'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
+      ["What's included", 'start-a-nonprofit.html#included'], ['Do it yourself in 8 steps', 'choose-a-nonprofit-name.html'], ['Common questions', 'start-a-nonprofit.html#faq']]]],
     [['Grants', 'get-funded.html', 'We find grants that fit your work and write the applications.', [
       ["What's included", 'get-funded.html#included'], ['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Common questions', 'get-funded.html#faq']]],
      ['Team grant writing classes', 'training.html', 'We teach your team to find grants and write applications.', [
@@ -20,7 +20,7 @@ const MENU = [
       ["What's included", 'communications-pr.html#included'], ['A sample press release', 'communications-pr.html#sample']]]],
   ], phone: [
     ['', [['All services', 'services.html']]],
-    ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Team grant writing classes', 'training.html']]],
+    ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Do it yourself in 8 steps', 'choose-a-nonprofit-name.html'], ['Grants', 'get-funded.html'], ['Team grant writing classes', 'training.html']]],
     ['Free help with grants', [['Are you ready for grants?', 'grant-ready.html'], ['What a grant writer costs', 'grant-writer-cost.html'], ['Which class is right for you?', 'grant-writing-for-beginners.html']]],
     ['For small businesses and nonprofits', [['Government contracts', 'government-contracts.html'], ['Communications and PR', 'communications-pr.html']]],
   ] },
@@ -82,6 +82,13 @@ const PLACE = {
   'research.html': ['free'], 'civic-toolkit.html': ['free', 'The Civic Toolkit'], 'grant-ready.html': ['services', 'Grant readiness quiz'],
   'grant-writing-for-beginners.html': ['services', 'Which class is right for you?'],
   'choose-a-nonprofit-name.html': ['services', 'Choose your name', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'choose-a-nonprofit-board.html': ['services', 'Choose your board', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'nonprofit-mission-statement.html': ['services', 'Write your mission', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'nonprofit-articles-of-incorporation.html': ['services', 'File with your state', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'nonprofit-ein.html': ['services', 'Get your tax ID number', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'nonprofit-bylaws.html': ['services', 'Bylaws and first meeting', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'apply-for-501c3-status.html': ['services', 'Apply to the IRS', ['Start a nonprofit', 'start-a-nonprofit.html']],
+  'charity-registration.html': ['services', 'Register for donations', ['Start a nonprofit', 'start-a-nonprofit.html']],
   'grant-writer-cost.html': ['services', 'What a grant writer costs'],
   'join-a-government-board.html': ['free', 'Join a government board'], 'reporting-guide.html': ['free', 'Why Reporting Matters'],
   'nonprofit-board-members.html': ['free', 'New to a nonprofit board?'], 'how-nonprofits-work.html': ['free', 'How to read a 990'],
