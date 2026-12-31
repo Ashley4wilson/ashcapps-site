@@ -27,7 +27,8 @@ Read this before changing any page. These are the choices already made for this 
 - The $750 research report includes a 30-minute call.
 - The Start a nonprofit page does not show a setup price.
 - Checking out nonprofits for funders is not a service.
-- LA Times, The Times of London, The Daily Mail and New York Lifestyles stay listed as press, without links.
+- New York Lifestyles stays listed as press, without a link.
+- LA Times, The Sunday Times and the Daily Mail are credited as writers who came on Ashley's tours, not as outlets that ran a story.
 - The free grants email goes out on Thursdays through Substack.
 
 ## Privacy
