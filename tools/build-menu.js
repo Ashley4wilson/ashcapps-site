@@ -17,7 +17,7 @@ const MENU = [
     [['Government contracts', 'government-contracts.html', 'We get you registered so agencies can find you and pay you.', [
       ['The 14 steps', 'government-contracts.html#steps'], ['What we need from you', 'government-contracts.html#need']]],
     ['Communications and PR', 'communications-pr.html', 'We help you tell people what you do and get it in the news.', [
-      ["What's included", 'communications-pr.html#included'], ['A sample press release', 'press.html#sample']]]],
+      ["What's included", 'communications-pr.html#included'], ['A sample press release', 'communications-pr.html#sample']]]],
   ], phone: [
     ['', [['All services', 'services.html']]],
     ['For nonprofits', [['Start a nonprofit', 'start-a-nonprofit.html'], ['Grants', 'get-funded.html'], ['Team grant writing classes', 'training.html']]],
