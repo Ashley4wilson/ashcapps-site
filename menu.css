@@ -72,6 +72,14 @@ nav.crumbs{display:block;position:static;background:none;-webkit-backdrop-filter
 .af-foot .af-quiz{display:table;margin-top:14px;padding:11px 20px;border:1.5px solid rgba(245,240,232,.6);border-radius:999px;color:#F5F0E8;font-weight:600;text-decoration:none}
 .af-foot .af-quiz:hover{border-color:#F5F0E8}
 
+/* Company profiles, in a row above the copyright line */
+.af-foot .af-follow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin-top:40px}
+.af-foot .af-follow h2{margin:0}
+.af-foot .af-follow ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
+.af-foot .af-follow li{margin:0}
+.af-foot .af-follow li a{display:block;padding:8px 0}
+.af-foot .af-follow+.af-fine{margin-top:26px}
+
 /* Floating booking button: fully off screen until it shows, and hidden while someone types */
 .fab:not(.show),.sx-fab:not(.show){visibility:hidden}
 body.typing .fab,body.typing .sx-fab{visibility:hidden}
