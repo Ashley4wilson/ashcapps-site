@@ -62,3 +62,12 @@ a.link,a.go,.gw-alt,.r-two,.f-more,.act a,.gx-more a,.press-more a,.press-groups
 
 /* The floating "Book a free call" button steps aside for Buy buttons and forms */
 #fab.pf-aside,#sxFab.pf-aside{opacity:0;visibility:hidden}
+
+/* About page topics: links and rows sized for a fingertip */
+.acc .in a{position:relative}
+.acc .in a::before{content:"";position:absolute;inset:-8px -6px}
+.acc summary{min-height:56px;padding:18px 0}
+
+/* The words under the big numbers at the top of a page: easier to read */
+.sx-hero .facts span{font-size:14px !important}
+@media(max-width:350px){.sx-hero .facts b{font-size:19px !important}}
