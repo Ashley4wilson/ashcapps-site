@@ -604,6 +604,38 @@ main:focus{outline:none}
 .t-terra .who{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style>/* Home page, January 2027: one story, one next step */
+.hero .hm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(32px,6vw,88px);align-items:center;position:relative;z-index:1;padding-bottom:88px}
+.hm-photo{justify-self:end;width:100%;max-width:360px}
+.hm-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50% 50% 14px 14px}
+.hm-photo figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:rgba(245,240,232,.86)}
+.st3{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.st3 li{counter-increment:s;border-top:2px solid var(--navy);padding-top:20px}
+.st3 li::before{content:counter(s);display:block;font:300 44px/1 var(--serif);color:#9A4A2F;margin-bottom:12px}
+.st3 b{display:block;font:400 25px/1.2 var(--serif);margin-bottom:8px}
+.cs{background:var(--navy);color:var(--sand)}
+.cs .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,88px);align-items:center}
+.cs h2 em{color:#E9B79F}.cs p{font-size:18px;margin-top:18px;max-width:36em;color:rgba(245,240,232,.9)}
+.cs a{color:#E9B79F;font-weight:600;text-underline-offset:4px}
+.cs .big{font:300 clamp(64px,9vw,120px)/1 var(--serif);color:#fff}
+.cs figure{margin-top:34px;padding-top:26px;border-top:1px solid var(--line-d)}
+.cs blockquote{font:300 27px/1.35 var(--serif)}.cs figcaption{margin-top:12px;font-size:15px;color:rgba(245,240,232,.8)}
+.nd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.nd a{display:block;padding:26px 0;border-top:1px solid rgba(26,46,64,.25);text-decoration:none}
+.nd b{display:block;font:400 26px/1.25 var(--serif)}.nd span{display:block;margin-top:8px;font-size:16.5px;color:var(--slate)}
+.nd a:hover b{text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:5px}
+.me{background:#EFE6D9}.me .wrap{max-width:980px}
+.me blockquote{font:300 clamp(27px,3.3vw,42px)/1.3 var(--serif)}
+.me p{margin-top:22px;font-size:17px}.me a{color:#9A4A2F;font-weight:600;text-underline-offset:4px}
+.kw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px}
+.kw figure{border-top:2px solid var(--navy);padding:20px 0 8px}
+.kw blockquote{font:400 21px/1.42 var(--serif)}.kw figcaption{margin-top:12px;font-size:15px;color:var(--slate)}
+.kw-m{margin-top:28px}.kw-m summary{cursor:pointer;font-weight:600;color:#9A4A2F;padding:12px 0}.kw-m .kw{margin-top:16px}
+.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+.lk h3{font-size:27px;margin-bottom:10px}.lk p{font-size:16.5px;color:var(--slate)}.lk a{color:#9A4A2F;font-weight:600;text-underline-offset:4px}.lk p+p{margin-top:12px}
+@media(max-width:860px){.hero .hm,.cs .wrap,.nd,.kw,.lk,.st3{grid-template-columns:minmax(0,1fr)}.hero .hm{padding-bottom:56px}.hm-photo{justify-self:start;max-width:230px}.st3{gap:24px;margin-top:28px}.cs figure{margin-top:24px}}
+.vh-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
 <link rel="stylesheet" href="menu.css">
 <script defer src="menu.js"></script>
 <link rel="stylesheet" href="grants-email.css">
@@ -649,26 +681,59 @@ main:focus{outline:none}
 <section class="hero">
   <div class="spot" aria-hidden="true"></div>
   <svg class="ring draw" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="260"/></svg>
-  <div class="wrap hero-grid">
+  <div class="wrap hm">
     <div>
       <div class="kicker">ASHCAPPS MEDIA</div>
-      <h1><span>Start a nonprofit. Apply for grants and government contracts.</span> <em>Get the word out.</em></h1>
-      <p class="lede">Start a nonprofit, find grants, get ready for government contracts, or get your story to reporters. We file the paperwork, research funders and write with you.</p>
+      <h1><span>You didn't start this to fill out forms.</span> <em>We can help with that part.</em></h1>
+      <p class="lede">We help people start nonprofits, apply for grants, get ready for government contracts and get their work in the news. You talk with a real person, and Ashley leads every project.</p>
       <div class="ctas">
         <a class="btn btn-terra" href="/call">Book a free 15-minute call</a>
         <a class="btn btn-ghost" href="grant-ready.html">See if you're ready for grants</a>
       </div>
     </div>
-    <div class="asks">
-      <a href="start-a-nonprofit.html"><b>&ldquo;I want to start a nonprofit. What do I file?&rdquo;</b><span>File with your state, get a tax ID, apply to the IRS and write bylaws</span></a>
-      <a href="get-funded.html"><b>&ldquo;We need money. Who do we ask?&rdquo;</b><span>Find funders, write applications and meet deadlines</span></a>
-      <a href="government-contracts.html"><b>&ldquo;SAM.gov makes no sense to me.&rdquo;</b><span>It is the federal site where businesses register to bid. We register you, get your ID numbers and help you find a first contract</span></a>
-      <a href="communications-pr.html"><b>&ldquo;Nobody knows what we do.&rdquo;</b><span>Write press releases, pitch reporters and publicize events</span></a>
-      <a href="nonprofit-board-members.html"><b>&ldquo;I just joined a nonprofit board. Now what?&rdquo;</b><span>Free: what the job is, what to read and what to ask</span></a>
-      <a href="civic-toolkit.html"><b>&ldquo;I want to see what my government is doing.&rdquo;</b><span>Free: look up spending, records and rules, and find where to speak up</span></a>
+    <figure class="hm-photo"><img src="img/ashley-capps.jpg" width="900" height="900" alt="Ashley Capps, founder of AshCapps Media"><figcaption>Ashley Capps, founder. Over 25 years in nonprofits.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>It starts with a 15-minute call</h2>
+    <ol class="st3">
+      <li><b>Talk with us.</b> Tell us what you're trying to do and where you're stuck. We decide together whether we're a good fit.</li>
+      <li><b>Get it in writing.</b> You see what we'll do and what it will cost, at a fixed price, before any work starts.</li>
+      <li><b>We get to work.</b> Once you say yes, we start and keep you posted at every step.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec cs" id="work">
+  <div class="wrap">
+    <div>
+      <h2>They had fed their neighbors for 28 years. <em>Nobody was applying for grants.</em></h2>
+      <p>At an all-volunteer food pantry in Central Florida, monthly giveaways drew up to 1,000 cars. Volunteers also served weekly meals for 500 people. Donations came through one button on the website.</p>
+      <p>In August 2026 we read through the pantry's tax filings, ranked the foundations that fit and wrote its application to the Duke Energy Foundation. In November the answer came back: yes.</p>
+      <p><a href="case-studies.html#pantry">Read the whole story</a> or <a href="case-studies.html">see all five</a>. We keep client names private.</p>
+    </div>
+    <div>
+      <div class="big">$20,000</div>
+      <p>for fresh food, for the more than 1,500 households the pantry serves each month.</p>
+      <figure><blockquote>&ldquo;Congratulations. All due to your knowledge and experience.&rdquo;</blockquote><figcaption>The food pantry's director, to Ashley</figcaption></figure>
     </div>
   </div>
-  <div class="wrap"><div class="hero-foot"><span>New:</span><a href="florida-fish-guide.html">Can I eat the fish I catch in Florida?</a><a href="shop.html#nonprofit-tracker">Start a Nonprofit Tracker</a><a href="shop.html#events">Fundraising Event and Marketing Kit</a></div></div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Does one of these sound like you?</h2></div>
+    <div class="nd">
+      <a href="start-a-nonprofit.html"><b>&ldquo;I want to start a nonprofit. What do I file?&rdquo;</b><span>We file the paperwork and give your board the documents to run it.</span></a>
+      <a href="get-funded.html"><b>&ldquo;We need money. Who do we ask?&rdquo;</b><span>We find grants that fit your work and write the applications.</span></a>
+      <a href="government-contracts.html"><b>&ldquo;SAM.gov makes no sense to me.&rdquo;</b><span>It's the federal site where businesses register to bid. We get you registered and help you find contracts that fit.</span></a>
+      <a href="communications-pr.html"><b>&ldquo;Nobody knows what we do.&rdquo;</b><span>We write press releases, pitch reporters and publicize events.</span></a>
+      <a href="training.html"><b>&ldquo;Our team wants to write its own grants.&rdquo;</b><span>We teach your staff and board to find grants and write applications.</span></a>
+      <a href="/call"><b>&ldquo;I'm not sure what I need.&rdquo;</b><span>That's fine. Book a free call and we'll work it out together.</span></a>
+    </div>
+  </div>
 </section>
 
 <section class="rq" id="quiz" aria-labelledby="rq-h">
@@ -691,122 +756,43 @@ main:focus{outline:none}
 document.querySelectorAll('[data-first]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('quizFirst', a.dataset.first); } catch (e) {} }));
 </script>
 
-<section class="sec" id="services">
+<section class="sec me" id="founder">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>How we help</h2>
-      <p>We start every project with a call. Then we put in writing what we'll do and what it will cost, at a fixed price.</p>
-    </div>
-    <div class="bento">
-
-      <article class="tile t-big">
-        <div class="who">For founders and boards</div>
-        <h3>Start a nonprofit</h3>
-        <p>We file the paperwork and give your board the documents to run it.</p>
-        <ol class="steps-mini">
-          <li>File with your state and get a tax ID number</li>
-          <li>Apply to the IRS for tax-exempt status</li>
-          <li>Write your bylaws and board handbook</li>
-        </ol>
-        <div class="act"><a href="start-a-nonprofit.html">See what's included</a></div>
-      </article>
-
-      <article class="tile t-terra">
-        <div class="who">For small businesses and nonprofits</div>
-        <h3>Get ready for government contracts</h3>
-        <p>We get you registered so agencies can find you and pay you. Then we help you find contracts that fit.</p>
-        <details><summary>What's included</summary><ul>
-          <li>Register on SAM.gov and get your UEI and CAGE code</li>
-          <li>Apply for small business certifications through the SBA</li>
-          <li>Find open contracts that fit your work</li>
-        </ul></details>
-        <div class="act"><a href="government-contracts.html">See the 14 steps</a></div>
-      </article>
-
-      <article class="tile t-third">
-        <div class="who">For nonprofits</div>
-        <h3>Get funded</h3>
-        <p>We find grants that fit your work and write the applications.</p>
-        <details><summary>What's included</summary><ul>
-          <li>Find the right grants</li>
-          <li>Write the applications</li>
-          <li>Track deadlines and reports</li>
-        </ul></details>
-        <p class="also">Free: <a href="grant-ready.html">see if you're ready for grants</a> or read <a href="grant-writer-cost.html">what a grant writer costs</a>.</p>
-        <div class="act"><a href="get-funded.html">Get a grant plan</a></div>
-      </article>
-
-      <article class="tile t-third">
-        <div class="who">For nonprofits and businesses</div>
-        <h3>Communications and PR</h3>
-        <p>We help you tell people what you do and get it in the news.</p>
-        <details><summary>What's included</summary><ul>
-          <li>Write press releases and pitch reporters</li>
-          <li>Plan and write social media posts</li>
-        </ul></details>
-        <div class="act"><a href="communications-pr.html">Plan your communications</a></div>
-      </article>
-
-      <article class="tile t-half">
-        <div class="who">For boards, staff and community groups</div>
-        <h3>Grant writing classes for your team</h3>
-        <p>We teach your team to find grants that fit and write applications funders want to read.</p>
-        <details><summary>What's included</summary><ul>
-          <li>Find and research funders</li>
-          <li>Write and submit the application</li>
-          <li>The Grant Writer's Launchpad ebook</li>
-        </ul></details>
-        <p class="also">Free: <a href="grant-writing-for-beginners.html">see which beginner class is right for you</a>.</p>
-        <div class="act"><a href="training.html">Plan a class</a></div>
-      </article>
-
-      <article class="tile t-half" id="how">
-        <div class="who">How it works</div>
-        <h3>Three steps</h3>
-        <ol class="howlist">
-          <li><b>Talk with us.</b> We learn what you need and decide together whether we're a good fit.</li>
-          <li><b>Get it in writing.</b> We tell you what we'll do and what it will cost before any work starts.</li>
-          <li><b>We get to work.</b> Once you say yes, we start and keep you posted at every step.</li>
-        </ol>
-      </article>
-
-    </div>
-    <p class="gx-more"><a href="services.html">See all services</a></p>
-    <div class="serve">
-      <h3>Who we work with</h3>
-      <ul>
-        <li><b>People starting a nonprofit</b><span>We handle your state filing, tax ID and IRS application. The IRS decides on approval.</span></li>
-        <li><b>Nonprofits and community groups</b><span>We find grants, meet deadlines and write the reports funders ask for.</span></li>
-        <li><b>Small businesses bidding on federal work</b><span>We set up SAM.gov, apply for certifications and search for contracts.</span></li>
-        <li><b>Foundations and businesses</b><span>We train your grantees and handle your communications and PR.</span></li>
-        <li><b>Organizations with news to share</b><span>We write press releases, pitch reporters and publicize your events.</span></li>
-        <li><b>Boards and staff</b><span>We teach grant writing and train boards.</span></li>
-      </ul>
-    </div>
+    <h2 class="vh-h">Why Ashley started this firm</h2>
+    <blockquote>&ldquo;In my old jobs I was told to stay in my lane. But the money, the board, the records and the story you tell are all connected. So in 2013 I went out on my own, and I only work with clients I believe in.&rdquo;</blockquote>
+    <p><b>Ashley Capps</b>, founder. <a href="about.html">Read my story</a></p>
   </div>
 </section>
 
-<section class="sec" id="guides">
+<section class="sec" id="words">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Courses, ebooks and templates</h2>
-      <p>Rather do it yourself? Learn at your own pace, or start from a ready-made template. Pay once and it arrives by email within minutes.</p>
-    </div>
-    <div class="gx-grid">
-<a class="gx-card" href="grant-writing-course.html"><img src="img/course/course-title.jpg" width="1200" height="675" loading="lazy" alt="Grant writing for beginners, a self-paced course"><div class="gx-body"><div class="gx-tag">Self-paced course &middot; $97</div><h3>Write your first grant, one lesson at a time</h3><p>Work through eight written lessons with worksheets. Your answers come together as a full application draft you can copy into Google Docs. The Grant Writer's Launchpad ebook comes with it.</p><div class="gx-go"><span>Start the grant writing course</span></div></div></a>
-<a class="gx-card" href="fundraising-course.html"><img src="img/course/fundraising-title.jpg" width="1200" height="675" loading="lazy" alt="Fundraising and PR for small nonprofits, a self-paced course"><div class="gx-body"><div class="gx-tag">Self-paced course &middot; $97</div><h3>Plan your fundraising year, one lesson at a time</h3><p>Work through seven written lessons on donors, events and local news. Your answers come together as a one-page fundraising plan for the next 12 months.</p><div class="gx-go"><span>Start the fundraising course</span></div></div></a>
-    </div>
-    <h3 class="gx-sub">Ebooks and templates</h3>
-    <div class="gx-grid four seven">
-<a class="gx-card" href="https://buy.stripe.com/aFacN5fie09Ne5w5j04AU0I?client_reference_id=home"><img src="img/shop/start-a-nonprofit-tracker.jpg" srcset="img/shop/start-a-nonprofit-tracker-640.jpg 640w, img/shop/start-a-nonprofit-tracker.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Start a Nonprofit Tracker open on a laptop, showing sample steps and due dates"><div class="gx-body"><div class="gx-tag">New &middot; Spreadsheet &middot; $27</div><h3>Start a Nonprofit Tracker</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/cNifZh7PM8Gj1iK8vc4AU0H?client_reference_id=home"><img src="img/shop/fundraising-event-marketing-kit.jpg" srcset="img/shop/fundraising-event-marketing-kit-640.jpg 640w, img/shop/fundraising-event-marketing-kit.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Event Kit open on a laptop, showing sample tasks and due dates"><div class="gx-body"><div class="gx-tag">New &middot; Spreadsheet &middot; $27</div><h3>Fundraising Event and Marketing Kit</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/5kQ3cv8TQ6yb4uW12K4AU0y?client_reference_id=home"><img src="img/shop/grant-writers-launchpad.jpg" srcset="img/shop/grant-writers-launchpad-640.jpg 640w, img/shop/grant-writers-launchpad.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Grant Writer's Launchpad on a tablet, with sample pages behind it"><div class="gx-body"><div class="gx-tag">Ebook &middot; $37</div><h3>The Grant Writer's Launchpad</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/8x214n2vs4q3aTk8vc4AU0G?client_reference_id=home"><img src="img/shop/grant-donor-tracker-kit.jpg" srcset="img/shop/grant-donor-tracker-kit-640.jpg 640w, img/shop/grant-donor-tracker-kit.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Tracker Kit open on a laptop, showing sample grants and deadlines"><div class="gx-body"><div class="gx-tag">Spreadsheet &middot; $17</div><h3>Grant and Donor Tracker Kit</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/fZu28r4DA6yb3qSfXE4AU0A?client_reference_id=home"><img src="img/shop/form-1023-ez-checklist.jpg" srcset="img/shop/form-1023-ez-checklist-640.jpg 640w, img/shop/form-1023-ez-checklist.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="Pages of the Form 1023-EZ Checklist"><div class="gx-body"><div class="gx-tag">Checklist &middot; $27</div><h3>Form 1023-EZ Line-by-Line Checklist</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/8x25kD5HEbSvaTk7r84AU0x?client_reference_id=home"><img src="img/shop/nonprofit-operators-toolkit.jpg" srcset="img/shop/nonprofit-operators-toolkit-640.jpg 640w, img/shop/nonprofit-operators-toolkit.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Nonprofit Operator's Toolkit on a tablet, with template pages behind it"><div class="gx-body"><div class="gx-tag">Ebook &middot; $67</div><h3>The Nonprofit Operator's Toolkit</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-<a class="gx-card" href="https://buy.stripe.com/14A9AT1ro8Gjd1s7r84AU0B?client_reference_id=home"><img src="img/shop/launchpad-toolkit-bundle.jpg" srcset="img/shop/launchpad-toolkit-bundle-640.jpg 640w, img/shop/launchpad-toolkit-bundle.jpg 1200w" sizes="(max-width:960px) 50vw, 290px" width="1200" height="900" loading="lazy" alt="The Launchpad and the Toolkit ebook covers on two tablets"><div class="gx-body"><div class="gx-tag">Bundle &middot; $89</div><h3>Both ebooks together</h3><div class="gx-go"><span>Buy now</span></div></div></a>
-    </div>
-    <p class="gx-more"><a href="shop.html">See everything in the shop</a></p>
+    <div class="sec-head"><h2>What people tell us</h2></div>
+    <div class="kw"><figure>
+        <blockquote>&ldquo;I walked away feeling like I finally had a roadmap instead of 100 random things floating around in my head.&rdquo;</blockquote>
+        <figcaption>Founder of a new nonprofit</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;Your support and guidance have made a huge difference.&rdquo;</blockquote>
+        <figcaption>Founder of a new health nonprofit</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;It was a wonderful workshop! It refreshed a couple things, but gave me way more to learn and think about.&rdquo;</blockquote>
+        <figcaption>Grant workshop participant</figcaption>
+      </figure></div>
+    <details class="kw-m"><summary>Read five more</summary><div class="kw"><figure>
+        <blockquote>&ldquo;This is so incredibly helpful as always.&rdquo;</blockquote>
+        <figcaption>Founder of a nonprofit for mothers who run businesses</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;I was surprised when the boards said that I was one of the only candidates who read the 990 and mentioned it in the interview.&rdquo;</blockquote>
+        <figcaption>Nonprofit executive candidate, about reading the 990, a nonprofit's yearly tax filing</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;What you shared with me was VERY helpful. I REALLY liked the fact that you know all about starting a nonprofit organization.&rdquo;</blockquote>
+        <figcaption>Founder planning a nonprofit for people without homes</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;I told them that to ease the transition expense I will stop charging for my time the moment they hire you.&rdquo;</blockquote>
+        <figcaption>Fellow consultant, referring a client</figcaption>
+      </figure><figure>
+        <blockquote>&ldquo;Thank you for your video about using the Federal Register to find committees to be part of. I just sent in my resume and CV to nominate myself to be on one.&rdquo;</blockquote>
+        <figcaption>Civic volunteer</figcaption>
+      </figure></div></details>
   </div>
 </section>
 
@@ -817,161 +803,11 @@ document.querySelectorAll('[data-first]').forEach(a => a.addEventListener('click
 <div class="ge-card"><p>What each grant looks like</p><h3>Walmart Spark Good Local Grants</h3><dl><dt>Pays for</dt><dd>Local programs, any cause</dd><dt>Who can apply</dt><dd>Nonprofits, schools and public agencies near a store</dd><dt>Amount</dt><dd>$250 to $5,000</dd><dt>Due</dt><dd>February 1 to April 15, 2027</dd></dl></div>
 </div></section>
 
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Our work</h2>
-      <p>Here's what happened on a few client and community projects. We keep client names private. <a href="case-studies.html" style="color:#9A4A2F;font-weight:700">Read five full case studies</a>.</p>
-    </div>
-    <div class="results">
-      <article class="result">
-        <div class="big">$20,000 grant won</div>
-        <h3>A new grant for an all-volunteer food pantry</h3>
-        <p>This Central Florida food pantry is run entirely by volunteers. We found the right grants and wrote the applications. In November 2026 it won a Duke Energy Foundation grant to buy fresh food for the more than 1,500 households it serves each month. <a href="case-studies.html#pantry">Read the case study</a> or <a href="get-funded.html">see how we find grants</a>.</p>
-      </article>
-      <article class="result">
-        <div class="big">Used by HuffPost</div>
-        <h3>Research on paid social media campaigns</h3>
-        <p>Ashley documented two paid testimonial campaigns from public evidence. HuffPost used her research as a source in its August 2026 story. <a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Read the story</a>.</p>
-      </article>
-      <article class="result">
-        <div class="big">40+</div>
-        <h3>Public art projects in Palm Beach County</h3>
-        <p>We managed each project from start to finish, including murals featured in <a href="https://www.palmbeachillustrated.com/a-guide-to-the-murals-of-rosemary-square/" target="_blank" rel="noopener">Palm Beach Illustrated's guide to the murals of Rosemary Square</a>.</p>
-      </article>
-    </div>
-    <div class="quotes">
-      <figure>
-        <blockquote>Your support and guidance have made a huge difference.</blockquote>
-        <figcaption>Founder of a new health nonprofit</figcaption>
-      </figure>
-      <figure>
-        <blockquote>Congratulations. All due to your knowledge and experience.</blockquote>
-        <figcaption>Food pantry director, after a $20,000 foundation grant</figcaption>
-      </figure>
-      <figure>
-        <blockquote>This is so incredibly helpful as always.</blockquote>
-        <figcaption>Founder of a nonprofit for mothers who run businesses</figcaption>
-      </figure>
-      <figure>
-        <blockquote>I was surprised when the boards said that I was one of the only candidates who read the 990 and mentioned it in the interview.</blockquote>
-        <figcaption>Nonprofit executive candidate, about reading the 990, a nonprofit's yearly tax filing</figcaption>
-      </figure>
-      <figure>
-        <blockquote>It was a wonderful workshop! It refreshed a couple things, but gave me way more to learn and think about.</blockquote>
-        <figcaption>Grant workshop participant</figcaption>
-      </figure>
-      <figure>
-        <blockquote>I walked away feeling like I finally had a roadmap instead of 100 random things floating around in my head.</blockquote>
-        <figcaption>Founder of a new nonprofit</figcaption>
-      </figure>
-      <figure>
-        <blockquote>What you shared with me was VERY helpful. I REALLY liked the fact that you know all about starting a nonprofit organization.</blockquote>
-        <figcaption>Founder planning a nonprofit for people without homes</figcaption>
-      </figure>
-      <figure>
-        <blockquote>I told them that to ease the transition expense I will stop charging for my time the moment they hire you.</blockquote>
-        <figcaption>Fellow consultant, referring a client</figcaption>
-      </figure>
-      <figure>
-        <blockquote>Thank you for your video about using the Federal Register to find committees to be part of. I just sent in my resume and CV to nominate myself to be on one.</blockquote>
-        <figcaption>Civic volunteer</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec research" id="research">
-  <svg class="ring" viewBox="0 0 600 600" aria-hidden="true" style="right:auto;left:-22vw;top:10%;width:min(50vw,640px)"><circle cx="300" cy="300" r="260"/></svg>
-  <div class="wrap" style="position:relative">
-    <div class="sec-head">
-      <h2>Research</h2>
-      <p>Ashley reads public filings and government records and explains what they show in plain language. Most of it is free to read here.</p>
-    </div>
-    <h3 class="r-sub">What the records show</h3>
-    <div class="r-grid">
-      <a class="r-card r-feature" href="florida-fish-guide.html">
-        <div class="t">New</div>
-        <h3>Can I eat the fish I catch in Florida?</h3>
-        <p>Look up a lake, river or stretch of coast and see how many meals of each fish the state says are okay, whether you live in Florida or you're visiting.</p>
-        <svg class="art-seats art-fish" viewBox="58 4 306 226" role="img" aria-label="A fish on a dinner plate next to a calendar with one day marked."><circle cx="190" cy="120" r="98" fill="none" stroke="#C97C5B" stroke-width="9"/><circle cx="190" cy="120" r="80" fill="#F5F0E8"/><circle cx="190" cy="120" r="60" fill="none" stroke="#C5D0D6" stroke-width="2.5"/><g transform="translate(190 119) scale(.92)"><path d="M-62 0C-40-30 6-34 38-10L66-28C60-10 60 10 66 28L38 10C6 34-40 30-62 0Z" fill="#1A2E40"/><path d="M-14-25C-4-42 14-40 22-19Z" fill="#1A2E40"/><path d="M-26-19C-18-8-18 8-26 19" fill="none" stroke="#F5F0E8" stroke-width="3" stroke-linecap="round"/><circle cx="-43" cy="-5" r="4" fill="#F5F0E8"/></g><rect x="272" y="28" width="72" height="70" rx="6" fill="#FBF8F3"/><path d="M272 46V34a6 6 0 0 1 6-6h60a6 6 0 0 1 6 6v12z" fill="#B55A3A"/><g fill="#7C8894"><circle cx="284" cy="58" r="3"/><circle cx="300" cy="58" r="3"/><circle cx="332" cy="58" r="3"/><circle cx="284" cy="72" r="3"/><circle cx="300" cy="72" r="3"/><circle cx="316" cy="72" r="3"/><circle cx="332" cy="72" r="3"/><circle cx="284" cy="86" r="3"/><circle cx="300" cy="86" r="3"/><circle cx="316" cy="86" r="3"/></g><circle cx="316" cy="58" r="5" fill="#B55A3A"/></svg>
-        <span class="go">See the limits</span>
-      </a>
-      <a class="r-card" href="subminimum-wage.html">
-        <div class="t">Did you know?</div>
-        <h3>Some workers can legally be paid less than minimum wage</h3>
-        <p>It has been allowed since 1938 for some workers with disabilities. Look up an employer or a state, and see why people disagree about it.</p>
-      </a>
-      <a class="r-card" href="water-quality-dubois-park.html">
-        <div class="t">Local water</div>
-        <h3>Water quality at Dubois Park</h3>
-        <p>Ashley checked health department, federal permit and river flow records to find out why a public swimming lagoon keeps getting bacteria advisories.</p>
-      </a>
-      <a class="r-card" href="research.html#library">
-        <div class="t">Federal hiring filings</div>
-        <h3>Seasonal worker visas at resorts</h3>
-        <p>Ashley traced federal hiring filings to see which resort and hotel companies hire seasonal workers on H-2B visas, which let employers bring in temporary workers from other countries.</p>
-      </a>
-    </div>
-    <h3 class="r-sub">Look it up and take part yourself</h3>
-    <div class="r-row">
-      <a class="r-card" href="civic-toolkit.html">
-        <div class="t">661 sources</div>
-        <h3>The Civic Toolkit</h3>
-        <p>Find where to check a charity, follow federal money, see who is polluting nearby or comment on a new rule.</p>
-      </a>
-      <a class="r-card" href="join-a-government-board.html">
-        <div class="t">Local, state and federal</div>
-        <h3>How to join a government board</h3>
-        <p>Find and apply for open seats in your county, city, state and the federal government. Includes a sample statement and a checklist.</p>
-      </a>
-      <a class="r-card" href="reporting-guide.html">
-        <div class="t">34 places to report</div>
-        <h3>Why reporting matters</h3>
-        <p>Learn why the government counts every report you file, and find 34 federal places to send one.</p>
-      </a>
-    </div>
-    <h3 class="r-sub">Understand nonprofits</h3>
-    <div class="r-row two">
-      <a class="r-card" href="nonprofit-board-members.html">
-        <div class="t">For board members</div>
-        <h3>New to a nonprofit board?</h3>
-        <p>Learn what the job is, what to read first and which questions to ask at your first meeting.</p>
-      </a>
-      <a class="r-card" href="how-nonprofits-work.html">
-        <div class="t">For new staff and donors</div>
-        <h3>How nonprofits work, and how to read a 990</h3>
-        <p>See who does what, look up almost any nonprofit for free and know which lines to read first.</p>
-      </a>
-    </div>
-    <div class="r-more"><span>We list the sources for each one.</span><a class="btn btn-sand" href="research.html">See all research</a></div>
-  </div>
-</section>
-
-<section class="founder" id="founder">
-  <div class="f-l">
-    <img class="f-photo" src="img/ashley-capps.jpg" width="900" height="900" alt="Ashley Capps, founder of AshCapps Media" loading="lazy" decoding="async">
-    <h2>Ashley Capps</h2>
-    <div class="role">Founder and Principal, AshCapps Media</div>
-    <p>Ashley Capps founded AshCapps Media, a boutique consulting firm that helps people start nonprofits, apply for grants, get ready for government contracts and get their news out. She also writes independently about public filings, government records and platform policy.</p>
-    <p>She has spent over 25 years inside nonprofits as a fundraiser, interim executive director, database consultant and planner. She built a statewide database to track human trafficking cases, and she publishes research. She leads every project.</p>
-    <p><a class="f-more" href="about.html">More about Ashley</a></p>
-  </div>
-  <div class="f-r">
-    <h4 role="heading" aria-level="3">Boards and public service</h4>
-    <ul>
-      <li>Secretary, Board of Directors, Head Above Water Foundation</li>
-      <li>Volunteer Map Editor, U.S. Geological Survey, The National Map Corps</li>
-      <li>Citizen Archivist, U.S. National Archives</li>
-
-    </ul>
-    <h4 role="heading" aria-level="3">Work featured in</h4>
-    <div class="press-groups">
-      <div><h5 role="heading" aria-level="4">Social media and accountability</h5><ul><li><b>NPR</b><a href="https://www.npr.org/2023/03/22/1165272140/tiktok-ceo-congress-hearing-lobbyists-influencers-capitol-hill" target="_blank" rel="noopener">Named for rallying followers to write to members of Congress</a></li><li><b>The Daily Dot</b><a href="https://www.dailydot.com/news/police-support-license-plate-sticker/" target="_blank" rel="noopener">Woman says putting this sticker on your license plate is a &#8216;signal&#8217; to police</a></li><li><b>HuffPost</b><a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">Engagement Farming</a></li><li><b>TechRound</b><a href="https://techround.co.uk/news/google-says-lake-america-apple-says-lake-ontario-should-tech-companies-be-dictating-geography/" target="_blank" rel="noopener">Quoted on who controls the public map data taxpayers pay for</a></li><li><b>AOL</b><a href="https://www.aol.com/articles/aura-farming-why-millions-watching-161318000.html" target="_blank" rel="noopener">Aura Farming</a></li></ul></div>
-      <div><h5 role="heading" aria-level="4">Nonprofits</h5><ul><li><b>Red Sneakers for Oakley</b><a href="https://www.newswire.com/news/red-sneakers-for-oakley-hosts-evening-to-support-food-allergy-21572460" target="_blank" rel="noopener">Fourth Annual Benefit at Club Colette, our press release on Newswire</a></li><li><b>Tampa Bay Times</b><a href="https://www.tampabay.com/news/humaninterest/adoptee-speaks-at-heart-gallery-gala/2180926/" target="_blank" rel="noopener">Adoptee speaks at Heart Gallery gala</a></li></ul></div>
-      <div><h5 role="heading" aria-level="4">Public art and culture</h5><ul><li><b>Palm Beach Illustrated</b><a href="https://www.palmbeachillustrated.com/a-guide-to-the-murals-of-rosemary-square/" target="_blank" rel="noopener">A Guide to the Murals of Rosemary Square</a></li><li><b>Palm Beach Post</b><a href="https://www.palmbeachpost.com/story/news/2020/08/14/lsquoa-win-win-for-artistsrsquo-affordable-studio-space-opens-at-legacy-place/42210815/" target="_blank" rel="noopener">A win-win for artists: affordable studio space opens at Legacy Place</a></li><li><b>Forbes</b><a href="https://www.forbes.com/sites/forbestravelguide/2017/06/16/5-reasons-palm-beach-is-a-cultural-destination/" target="_blank" rel="noopener">5 Reasons Palm Beach Is A Cultural Destination</a></li></ul></div>
-    </div>
-    <p class="press-more">Ashley also led public art tours for writers from the LA Times, The Sunday Times and the Daily Mail. <a href="press.html">See all press</a></p>
+<section class="sec" id="research" style="border-top:1px solid var(--line)">
+  <div class="wrap lk">
+    <div id="guides"><h3>Rather do it yourself?</h3><p>We have self-paced courses, ebooks and templates for grants, fundraising and running a nonprofit.</p><p><a href="shop.html">Visit the shop</a></p></div>
+    <div><h3>In the news</h3><p>HuffPost used Ashley's research as a source in <a href="https://www.huffpost.com/entry/engagement-farming-social-media_l_6a79e3ebe4b0a6d70bb27e17" target="_blank" rel="noopener">its August 2026 story</a>. Ashley's work has also been in NPR, Forbes and the Palm Beach Post.</p><p><a href="press.html">See all press</a></p></div>
+    <div><h3>Free to read</h3><p>Look up public records, learn how to read a 990 or find a government board to join.</p><p><a href="research.html">See the research</a></p></div>
   </div>
 </section>
 
@@ -1017,7 +853,7 @@ document.querySelectorAll('[data-first]').forEach(a => a.addEventListener('click
 <p>Boutique consulting firm for nonprofits, government contracts and communications.</p><a class="af-btn" href="/call">Book a free call</a><a class="af-quiz" href="grant-ready.html">See if you're ready for grants</a></div>
 <div><h2>Services</h2><ul><li><a href="start-a-nonprofit.html">Start a nonprofit</a></li><li><a href="get-funded.html">Grants</a></li><li><a href="government-contracts.html">Government contracts</a></li><li><a href="communications-pr.html">Communications and PR</a></li><li><a href="training.html">Team grant writing classes</a></li><li><a href="grant-writer-cost.html">What a grant writer costs</a></li><li><a href="services.html">All services</a></li></ul></div><div><h2>Shop</h2><ul><li><a href="grant-writing-course.html">Self-paced grant writing course</a></li><li><a href="fundraising-course.html">Fundraising and PR course</a></li><li><a href="shop.html#nonprofit-tracker">Start a Nonprofit Tracker</a></li><li><a href="shop.html#events">Fundraising Event and Marketing Kit</a></li><li><a href="shop.html#grants">The Grant Writer's Launchpad</a></li><li><a href="shop.html">Everything in the shop</a></li></ul></div><div><h2>Research</h2><ul><li><a href="civic-toolkit.html">The Civic Toolkit</a></li><li><a href="florida-fish-guide.html">Florida fish limits</a></li><li><a href="subminimum-wage.html">Pay below minimum wage</a></li><li><a href="water-quality-dubois-park.html">Water quality at Dubois Park</a></li><li><a href="join-a-government-board.html">Join a government board</a></li><li><a href="reporting-guide.html">Why Reporting Matters</a></li><li><a href="nonprofit-board-members.html">New to a nonprofit board?</a></li><li><a href="how-nonprofits-work.html">How to read a 990</a></li><li><a href="research.html">All research</a></li></ul></div><div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="case-studies.html">Our work</a></li><li><a href="press.html">Press</a></li><li><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="#contact">Contact</a></li></ul></div></div>
 <div class="af-follow"><h2 id="follow">Follow AshCapps Media</h2><ul aria-labelledby="follow"><li><a href="https://www.instagram.com/ashcappsmedia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@ashcappsmedia" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/AshCappsMedia/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@AshCapps" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/84807528" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ashcapps.substack.com" target="_blank" rel="noopener">Substack</a></li></ul></div>
-<div class="af-fine"><span>&copy; <span data-year>2026</span> AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</span><a href="privacy.html">Privacy</a></div>
+<div class="af-fine"><span>&copy; <span data-year>2027</span> AshCapps Media LLC &middot; Jupiter, Florida &middot; Serving clients nationally</span><a href="privacy.html">Privacy</a></div>
 </div></footer>
 
 <a class="btn btn-navy fab" id="fab" style="box-shadow:0 0 0 2px var(--sand),0 14px 30px -10px rgba(21,35,47,.55)" href="/call">Book a free call</a>
