@@ -16,8 +16,9 @@ Read this before changing any page. These are the choices already made for this 
 - Free pages go under Research. Do not call that section, or its menu, "guides".
 - What we sell is called courses, ebooks and templates, and lives in the Shop.
 - Free pages about grants (readiness quiz, what a grant writer costs, beginner classes) sit with the Grants service.
-- On the home page the shop section and the Research section stay apart, with Our work between them.
-- Buttons to the grant readiness quiz say "See if you're ready for grants". Do not call it the "free grant quiz". It is not a link in the header. It stays prominent at the top of the home page and in the footer.
+- The home page tells one story with one next step, the free 15-minute call. Order: the promise, how the call works, the food pantry story, which service fits, the readiness quiz, why Ashley started the firm, what people say, the Thursday grants email.
+- The About page is written in the first person, in Ashley's own voice, with Ashley's own photos in `img/about/`. Every photo there is cropped, has no location data, and has a description. Family members are not named.
+- Buttons to the grant readiness quiz say "See if you're ready for grants". Do not call it the "free grant quiz". It is not a link in the header. It has its own section on the home page and stays in the footer.
 
 ## Settled facts
 
